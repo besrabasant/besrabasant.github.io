@@ -66,6 +66,18 @@ html {
 	color: var(--ink);
 	font-family: var(--font-body);
 	scroll-behavior: smooth;
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3L21 15L13 17L17 25L14 26L10 18L5 22Z' fill='%2300f0ff' transform='translate(-1.5,-1)'/%3E%3Cpath d='M5 3L21 15L13 17L17 25L14 26L10 18L5 22Z' fill='%23ff007f' transform='translate(1.5,1)'/%3E%3Cpath d='M5 3L21 15L13 17L17 25L14 26L10 18L5 22Z' fill='%23ffe600' stroke='%23111318' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+a,
+button,
+[role="button"],
+.comic-btn,
+.sfx-sticker,
+.caption-box,
+.tag-pill,
+.theme-toggle {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%2300f0ff' stroke-width='2' transform='translate(-1.5,-1)'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%23ff007f' stroke-width='2' transform='translate(1.5,1)'/%3E%3Ccircle cx='15' cy='15' r='10' fill='%23ffe600' fill-opacity='0.25' stroke='%23111318' stroke-width='2'/%3E%3Cpath d='M15 2V8M15 22V28M2 15H8M22 15H28' stroke='%23111318' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23ff007f' stroke='%23111318' stroke-width='1.5'/%3E%3C/svg%3E") 15 15, pointer !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
