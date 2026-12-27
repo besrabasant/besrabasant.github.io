@@ -1,8 +1,10 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
+import DimensionalPortal from "../components/DimensionalPortal.astro";
 import Footer from "../components/Footer.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
+import SpiderSenseArcs from "../components/SpiderSenseArcs.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
 
@@ -15,8 +17,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 		<GtmBody />
 		<Header />
 
-		<main class="flex-1 flex items-center justify-center px-4 py-20 halftone-bg">
-			<div class="comic-card max-w-xl w-full p-8 sm:p-12 text-center">
+		<main class="relative flex-1 flex items-center justify-center px-4 py-20 halftone-bg overflow-hidden">
+			<div aria-hidden="true" class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
+				<DimensionalPortal />
+			</div>
+			<div class="relative z-10 comic-card max-w-xl w-full p-8 sm:p-12 text-center">
+				<div class="hidden sm:block absolute -top-10 -right-8 pointer-events-none">
+					<SpiderSenseArcs />
+				</div>
 				<div class="flex justify-center items-center gap-3 mb-5">
 					<span class="caption-box">WRONG DIMENSION // 404</span>
 					<span class="sfx-sticker playful-wiggle">ZAP!</span>

@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
+import ComicSpeechBubble from "../components/ComicSpeechBubble.astro";
+import DimensionalPortal from "../components/DimensionalPortal.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import GtmBody from "../components/GtmBody.astro";
@@ -98,6 +100,12 @@ const stack = [
 								</p>
 							</div>
 
+							<div class="mb-7">
+								<ComicSpeechBubble label="TIP // INTERACTIVE MODE">
+									Click anywhere for comic SFX &amp; foley, or hover the dossier!
+								</ComicSpeechBubble>
+							</div>
+
 							<div class="flex flex-wrap items-center gap-4 2xl:gap-5">
 								<a href="/blog" class="comic-btn comic-btn--primary 2xl:text-lg 2xl:px-6 2xl:py-3.5">
 									Read the Blog <span aria-hidden="true">→</span>
@@ -113,6 +121,10 @@ const stack = [
 
 						<!-- Right: Layered Spider-Verse Comic Cover Panel -->
 						<div data-hero-parallax class="lg:col-span-5 relative">
+							<!-- Rotating Dimensional Collider Portal -->
+							<div class="hidden sm:block absolute -bottom-16 -right-14 z-0 opacity-75 pointer-events-none">
+								<DimensionalPortal />
+							</div>
 							<!-- Spider-Sense Lightning Arcs -->
 							<div class="hidden sm:block absolute -top-9 -left-9 z-20 pointer-events-none">
 								<SpiderSenseArcs />

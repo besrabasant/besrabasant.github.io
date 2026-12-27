@@ -1,0 +1,25 @@
+---
+interface Props {
+	label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="relative inline-block bg-[var(--surface)] border-2 border-[var(--border-ink)] shadow-[5px_5px_0_var(--accent-cyan)] px-5 py-3.5 max-w-md -rotate-[0.75deg]">
+	{
+		label && (
+			<span class="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest text-[var(--accent-magenta)] block mb-1">
+				// {label}
+			</span>
+		)
+	}
+	<div class="text-sm sm:text-base text-[var(--ink)] leading-snug">
+		<slot />
+	</div>
+	<!-- Comic speech bubble tail -->
+	<span
+		aria-hidden="true"
+		class="absolute -bottom-3 left-7 w-5 h-5 bg-[var(--surface)] border-r-2 border-b-2 border-[var(--border-ink)] rotate-45"
+	></span>
+</div>
