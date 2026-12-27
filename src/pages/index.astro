@@ -38,13 +38,15 @@ const stack = [
 		<Header />
 
 		<main class="flex-1">
-			<!-- Hero Section -->
-			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)]">
+			<!-- Hero Section: Cinematic Spider-Verse Splash Frame -->
+			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)] comic-panel-cut">
+				<div aria-hidden="true" class="absolute inset-0 hero-atmosphere pointer-events-none"></div>
 				<div aria-hidden="true" class="absolute inset-0 speed-lines pointer-events-none"></div>
+				<div aria-hidden="true" class="absolute inset-0 halftone-vignette opacity-70 pointer-events-none"></div>
 				<SpiderVerseHeroBg />
-				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
+				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-24 sm:pb-28">
 					<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-						<!-- Left: Headline & CTAs -->
+						<!-- Left: Movie Title Card & Narrative Box -->
 						<div class="lg:col-span-7">
 							<div class="flex flex-wrap items-center gap-3 mb-6">
 								<button
@@ -58,18 +60,18 @@ const stack = [
 								<span class="sfx-sticker playful-wiggle cursor-pointer">THWIP!</span>
 							</div>
 
-							<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight mb-6 cmyk-title leading-[1.02]">
+							<h1 class="text-5xl sm:text-6xl lg:text-[5rem] font-bold uppercase tracking-tight mb-6 cmyk-title leading-[0.98] -skew-x-2">
 								Hello, I am <br />
 								<span class="relative inline-block">
 									<span class="relative z-10">Basant Besra.</span>
 									<span
 										aria-hidden="true"
-										class="absolute -left-1 -right-1 bottom-1 h-4 sm:h-5 bg-[var(--accent-yellow)]/85 -z-0 -rotate-1 border border-[#111318]"
+										class="absolute -left-1 -right-1 bottom-1 h-4 sm:h-5 bg-[var(--accent-yellow)]/90 -z-0 -rotate-1 border-2 border-[#111318]"
 									></span>
 								</span>
 							</h1>
 
-							<div class="relative bg-[var(--surface)]/90 border-2 border-[var(--border-ink)] shadow-[5px_5px_0_var(--accent-magenta)] p-4 sm:p-5 mb-8 max-w-xl -rotate-[0.5deg]">
+							<div class="relative bg-[var(--surface)]/95 border-2 border-[var(--border-ink)] shadow-[6px_6px_0_var(--accent-magenta)] p-4 sm:p-5 mb-8 max-w-xl -rotate-[0.6deg]">
 								<p class="text-base sm:text-xl text-[var(--ink)] leading-relaxed m-0">
 									Software Architect &amp; DevOps engineer crafting fast, resilient web systems — currently shipping at{" "}
 									<a
@@ -98,6 +100,11 @@ const stack = [
 
 						<!-- Right: Layered Spider-Verse Comic Cover Panel -->
 						<div class="lg:col-span-5 relative">
+							<!-- Neon Rim-Light Glow -->
+							<div
+								aria-hidden="true"
+								class="absolute -inset-4 bg-gradient-to-tr from-[var(--accent-magenta)]/30 via-transparent to-[var(--accent-cyan)]/35 blur-2xl pointer-events-none"
+							></div>
 							<!-- Cross-hatched Magenta + Cyan Offset Layers -->
 							<div
 								aria-hidden="true"
@@ -105,7 +112,7 @@ const stack = [
 							></div>
 							<div
 								aria-hidden="true"
-								class="hidden sm:block absolute inset-0 -translate-x-2 -translate-y-2 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)] -rotate-1"
+								class="hidden sm:block absolute inset-0 -translate-x-2.5 -translate-y-2.5 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)] -rotate-1"
 							></div>
 							<div class="relative comic-card p-4 sm:p-5 rotate-1 hover:rotate-0 transition-transform">
 								<div class="flex items-center justify-between gap-2 mb-3">
@@ -113,17 +120,17 @@ const stack = [
 									<span class="sfx-sticker sfx-sticker--yellow text-xs cursor-pointer">POW!</span>
 								</div>
 
-								<div class="relative border-2 border-[var(--border-ink)] overflow-hidden bg-[var(--surface-alt)] mb-4">
+								<div class="cmyk-portrait border-2 border-[var(--border-ink)] bg-[var(--surface-alt)] mb-4">
 									<img
 										src="/me.jpg"
 										alt="Basant Besra"
 										width={640}
 										height={420}
-										class="w-full aspect-[16/10] object-cover block contrast-110 saturate-110"
+										class="w-full aspect-[16/10] object-cover block"
 									/>
 									<div
 										aria-hidden="true"
-										class="absolute inset-0 halftone-bg opacity-45 pointer-events-none"
+										class="absolute inset-0 halftone-bg opacity-50 pointer-events-none"
 									></div>
 								</div>
 

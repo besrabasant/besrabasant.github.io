@@ -27,12 +27,12 @@
 		let lastFrame = 0;
 		const waves: { x: number; y: number; r: number; max: number }[] = [];
 
-		// Kirby Krackle clusters (static seeded positions normalized 0..1)
+		// Kirby Krackle clusters
 		const krackles = [
-			{ x: 0.12, y: 0.2, r: 22, color: "magenta" },
-			{ x: 0.88, y: 0.18, r: 28, color: "cyan" },
-			{ x: 0.78, y: 0.82, r: 24, color: "yellow" },
-			{ x: 0.45, y: 0.88, r: 18, color: "magenta" },
+			{ x: 0.1, y: 0.2, r: 24, color: "magenta" },
+			{ x: 0.9, y: 0.18, r: 30, color: "cyan" },
+			{ x: 0.82, y: 0.82, r: 26, color: "yellow" },
+			{ x: 0.42, y: 0.88, r: 20, color: "magenta" },
 		];
 
 		function isDarkMode(): boolean {
@@ -44,7 +44,7 @@
 		function resize() {
 			const rect = canvas!.parentElement?.getBoundingClientRect();
 			width = rect ? rect.width : window.innerWidth;
-			height = rect ? rect.height : 560;
+			height = rect ? rect.height : 620;
 			dpr = Math.min(window.devicePixelRatio || 1, 2);
 			canvas!.width = Math.floor(width * dpr);
 			canvas!.height = Math.floor(height * dpr);
@@ -63,7 +63,7 @@
 			if (targetX > -1000) {
 				const dx = targetX - pointerX;
 				const dy = targetY - pointerY;
-				speed = Math.min(20, Math.hypot(dx, dy) * 0.3);
+				speed = Math.min(22, Math.hypot(dx, dy) * 0.32);
 				pointerX += dx * 0.25;
 				pointerY += dy * 0.25;
 			} else {
@@ -74,12 +74,30 @@
 
 			const dark = isDarkMode();
 			const baseDot = dark ? "rgba(179, 176, 204, 0.22)" : "rgba(17, 19, 24, 0.14)";
-			const cyan = dark ? "rgba(0, 240, 255, 0.8)" : "rgba(0, 168, 204, 0.6)";
-			const magenta = dark ? "rgba(255, 0, 127, 0.8)" : "rgba(230, 0, 103, 0.6)";
-			const yellow = dark ? "rgba(255, 230, 0, 0.7)" : "rgba(255, 212, 0, 0.7)";
+			const cyan = dark ? "rgba(0, 240, 255, 0.85)" : "rgba(0, 168, 204, 0.62)";
+			const magenta = dark ? "rgba(255, 0, 127, 0.85)" : "rgba(230, 0, 103, 0.62)";
+			const yellow = dark ? "rgba(255, 230, 0, 0.78)" : "rgba(255, 212, 0, 0.72)";
 			const ink = dark ? "#070612" : "#111318";
 
-			// 1. Multi-scale Ben-Day halftone gradient field
+			// 1. Perspective Spider-Verse Web / Skyline Grid Lines
+			ctx!.save();
+			ctx!.lineWidth = 1;
+			ctx!.strokeStyle = dark ? "rgba(0, 240, 255, 0.08)" : "rgba(17, 19, 24, 0.06)";
+			const vanishX = width * 0.72;
+			const vanishY = height * 0.48;
+			for (let a = 0; a < 14; a++) {
+				const angle = (Math.PI * 2 * a) / 14 + Math.sin(time * 0.15) * 0.02;
+				ctx!.beginPath();
+				ctx!.moveTo(vanishX, vanishY);
+				ctx!.lineTo(
+					vanishX + Math.cos(angle) * Math.max(width, height),
+					vanishY + Math.sin(angle) * Math.max(width, height)
+				);
+				ctx!.stroke();
+			}
+			ctx!.restore();
+
+			// 2. Multi-scale Ben-Day halftone gradient field
 			const spacing = 20;
 			const cols = Math.ceil(width / spacing) + 1;
 			const rows = Math.ceil(height / spacing) + 1;
@@ -89,16 +107,15 @@
 					const x = c * spacing + (r % 2 === 0 ? 0 : spacing * 0.5);
 					const y = r * spacing;
 
-					// Diagonal comic-shading gradient (larger dots toward corners)
-					const cornerBias = Math.max(0, (x / width - 0.35) * 0.9 + (y / height - 0.4) * 0.6);
+					const cornerBias = Math.max(0, (x / width - 0.3) * 0.9 + (y / height - 0.35) * 0.65);
 					const wave = Math.sin(c * 0.3 + time) * Math.cos(r * 0.3 - time * 0.8);
-					let radius = 1.2 + cornerBias * 2.4 + (wave + 1) * 0.7;
+					let radius = 1.2 + cornerBias * 2.5 + (wave + 1) * 0.7;
 
 					const dist = Math.hypot(x - pointerX, y - pointerY);
-					const influence = dist < 210 ? 1 - dist / 210 : 0;
+					const influence = dist < 220 ? 1 - dist / 220 : 0;
 
 					if (influence > 0) {
-						radius += influence * 3.4;
+						radius += influence * 3.5;
 						const shift = 3 + influence * (6 + speed * 0.45);
 
 						ctx!.fillStyle = cyan;
@@ -126,23 +143,23 @@
 				}
 			}
 
-			// 2. Kirby Krackle energy clusters
+			// 3. Kirby Krackle energy clusters
 			krackles.forEach((k, idx) => {
 				const cx = k.x * width;
 				const cy = k.y * height;
-				const pulse = 1 + Math.sin(time * 1.4 + idx) * 0.14;
+				const pulse = 1 + Math.sin(time * 1.4 + idx) * 0.16;
 				const glowColor = k.color === "cyan" ? cyan : k.color === "yellow" ? yellow : magenta;
 
 				for (let i = 0; i < 6; i++) {
 					const angle = (Math.PI * 2 * i) / 6 + time * 0.25 + idx;
-					const dist = k.r * 0.65 * pulse;
+					const dist = k.r * 0.68 * pulse;
 					const bx = cx + Math.cos(angle) * dist;
 					const by = cy + Math.sin(angle) * dist;
-					const br = (4 + (i % 3) * 2.5) * pulse;
+					const br = (4.5 + (i % 3) * 2.5) * pulse;
 
 					ctx!.fillStyle = glowColor;
 					ctx!.beginPath();
-					ctx!.arc(bx, by, br + 2, 0, Math.PI * 2);
+					ctx!.arc(bx, by, br + 2.5, 0, Math.PI * 2);
 					ctx!.fill();
 
 					ctx!.fillStyle = ink;
@@ -152,22 +169,22 @@
 				}
 			});
 
-			// 3. Click CMYK shockwave rings
+			// 4. Click CMYK shockwave rings
 			for (let i = waves.length - 1; i >= 0; i--) {
 				const w = waves[i];
-				w.r += 22;
+				w.r += 24;
 				const alpha = Math.max(0, 1 - w.r / w.max);
 
-				ctx!.lineWidth = 3;
+				ctx!.lineWidth = 3.5;
 				ctx!.strokeStyle = cyan;
 				ctx!.globalAlpha = alpha;
 				ctx!.beginPath();
-				ctx!.arc(w.x - 4, w.y, w.r, 0, Math.PI * 2);
+				ctx!.arc(w.x - 5, w.y, w.r, 0, Math.PI * 2);
 				ctx!.stroke();
 
 				ctx!.strokeStyle = magenta;
 				ctx!.beginPath();
-				ctx!.arc(w.x + 4, w.y, w.r, 0, Math.PI * 2);
+				ctx!.arc(w.x + 5, w.y, w.r, 0, Math.PI * 2);
 				ctx!.stroke();
 				ctx!.globalAlpha = 1;
 
@@ -201,7 +218,7 @@
 				x: e.clientX - rect.left,
 				y: e.clientY - rect.top,
 				r: 12,
-				max: 280,
+				max: 320,
 			});
 		}
 

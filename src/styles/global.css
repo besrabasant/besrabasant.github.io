@@ -96,10 +96,17 @@ h1, h2, h3, h4, h5, h6 {
 	letter-spacing: -0.02em;
 }
 
-/* Spider-Verse Surface & Graphic Primitives */
+/* Spider-Verse Cinematic Surface & Graphic Primitives */
 .halftone-bg {
 	background-image: radial-gradient(var(--dot-color) 1.75px, transparent 1.75px);
 	background-size: 11px 11px;
+}
+
+.halftone-vignette {
+	background-image:
+		radial-gradient(circle at 50% 50%, transparent 45%, light-dark(rgba(17, 19, 24, 0.14), rgba(0, 0, 0, 0.65)) 100%),
+		radial-gradient(var(--dot-color) 1.8px, transparent 1.8px);
+	background-size: 100% 100%, 10px 10px;
 }
 
 .crosshatch-bg {
@@ -122,13 +129,51 @@ h1, h2, h3, h4, h5, h6 {
 
 .speed-lines {
 	background: repeating-conic-gradient(
-		from 0deg at 72% 45%,
-		transparent 0deg 4deg,
-		light-dark(rgba(17, 19, 24, 0.045), rgba(0, 240, 255, 0.06)) 4deg 5.5deg,
-		transparent 5.5deg 11deg,
-		light-dark(rgba(230, 0, 103, 0.04), rgba(255, 0, 127, 0.055)) 11deg 12.2deg
+		from 0deg at 72% 48%,
+		transparent 0deg 3.5deg,
+		light-dark(rgba(17, 19, 24, 0.06), rgba(0, 240, 255, 0.09)) 3.5deg 5deg,
+		transparent 5deg 10deg,
+		light-dark(rgba(230, 0, 103, 0.055), rgba(255, 0, 127, 0.085)) 10deg 11.5deg
 	);
-	mask-image: radial-gradient(circle at 72% 45%, transparent 18%, black 65%);
+	mask-image: radial-gradient(circle at 72% 48%, transparent 15%, black 70%);
+}
+
+.hero-atmosphere {
+	background:
+		radial-gradient(circle at 75% 45%, light-dark(rgba(0, 168, 204, 0.18), rgba(0, 240, 255, 0.22)) 0%, transparent 48%),
+		radial-gradient(circle at 22% 75%, light-dark(rgba(230, 0, 103, 0.14), rgba(255, 0, 127, 0.24)) 0%, transparent 52%),
+		radial-gradient(circle at 50% 10%, light-dark(rgba(255, 212, 0, 0.12), rgba(110, 40, 255, 0.18)) 0%, transparent 55%);
+}
+
+.comic-panel-cut {
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+}
+
+/* Chromatic Aberration / CMYK Split Portrait */
+.cmyk-portrait {
+	position: relative;
+	overflow: hidden;
+}
+.cmyk-portrait img {
+	filter: contrast(1.18) saturate(1.15);
+}
+.cmyk-portrait::before,
+.cmyk-portrait::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: inherit;
+	pointer-events: none;
+	mix-blend-mode: screen;
+	opacity: 0.45;
+}
+.cmyk-portrait::before {
+	background: radial-gradient(circle at 20% 20%, var(--accent-cyan), transparent 60%);
+	transform: translate(-3px, -2px);
+}
+.cmyk-portrait::after {
+	background: radial-gradient(circle at 80% 80%, var(--accent-magenta), transparent 60%);
+	transform: translate(3px, 2px);
 }
 
 .comic-card {
