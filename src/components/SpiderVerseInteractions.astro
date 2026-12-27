@@ -13,6 +13,9 @@
 		let audioCtx: AudioContext | null = null;
 		let noiseBuffer: AudioBuffer | null = null;
 		let audioUnlocked = false;
+		const glitchAudio = new Audio("/audio/glitch.mp3");
+		glitchAudio.volume = 0.45;
+		glitchAudio.preload = "auto";
 
 		function ensureAudio(): AudioContext | null {
 			try {
@@ -47,55 +50,19 @@
 
 		function playDimensionGlitchSound() {
 			if (reducedMotion || document.visibilityState !== "visible") return;
-			const ctx = ensureAudio();
-			if (!ctx || !audioUnlocked) return;
+			if (!audioUnlocked) return;
 
-			const now = ctx.currentTime;
-			const master = ctx.createGain();
-			master.gain.setValueAtTime(0.26, now);
-			master.connect(ctx.destination);
-
-			// 4 crisp tape-tear / dimensional stutter bursts over ~180ms
-			const bursts = [
-				{ offset: 0, freq: 2400, dur: 0.038, pitch: 440 },
-				{ offset: 0.048, freq: 950, dur: 0.032, pitch: 180 },
-				{ offset: 0.092, freq: 3400, dur: 0.042, pitch: 620 },
-				{ offset: 0.145, freq: 1400, dur: 0.035, pitch: 120 },
-			];
-
-			bursts.forEach((b) => {
-				const t = now + b.offset;
-				const noise = ctx.createBufferSource();
-				noise.buffer = getNoiseBuffer(ctx);
-
-				const filter = ctx.createBiquadFilter();
-				filter.type = "bandpass";
-				filter.frequency.setValueAtTime(b.freq, t);
-				filter.Q.value = 2.4;
-
-				const gain = ctx.createGain();
-				gain.gain.setValueAtTime(0.95, t);
-				gain.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
-
-				noise.connect(filter);
-				filter.connect(gain);
-				gain.connect(master);
-				noise.start(t);
-				noise.stop(t + b.dur + 0.005);
-
-				// Crunchy low-mid pitch tear
-				const osc = ctx.createOscillator();
-				const oscGain = ctx.createGain();
-				osc.type = "sawtooth";
-				osc.frequency.setValueAtTime(b.pitch, t);
-				osc.frequency.exponentialRampToValueAtTime(b.pitch * 0.45, t + b.dur);
-				oscGain.gain.setValueAtTime(0.28, t);
-				oscGain.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
-				osc.connect(oscGain);
-				oscGain.connect(master);
-				osc.start(t);
-				osc.stop(t + b.dur + 0.005);
-			});
+			try {
+				glitchAudio.currentTime = 0;
+				const p = glitchAudio.play();
+				if (p) {
+					p.catch(() => {
+						// Fallback if browser blocks HTMLAudio
+					});
+				}
+			} catch {
+				// Ignore audio errors
+			}
 		}
 
 		function playMovieComicSound(word: string) {
