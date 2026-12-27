@@ -1,11 +1,11 @@
 <div
 	id="scroll-progress-bar"
 	aria-hidden="true"
-	class="fixed top-0 left-0 right-0 h-[3px] z-[9995] origin-left scale-x-0 pointer-events-none bg-gradient-to-r from-[var(--accent-cyan)] via-[var(--accent-magenta)] to-[var(--accent-yellow)]"
+	class="fixed top-0 left-0 right-0 h-[4px] z-[9995] origin-left scale-x-0 pointer-events-none bg-gradient-to-r from-[var(--accent-cyan)] via-[var(--accent-magenta)] to-[var(--accent-yellow)] shadow-[0_0_12px_var(--accent-cyan)]"
 ></div>
 
 <script>
-	import { animate, onScroll, stagger, steps } from "animejs";
+	import { animate, onScroll, steps } from "animejs";
 
 	function initScrollAnimations() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,13 +25,28 @@
 
 		if (reducedMotion) return;
 
-		// 2. Scroll-linked Hero Parallax (Anime.js v5 onScroll sync)
+		// 2. Scroll-linked Hero Parallax & Sticker Tilt (Anime.js onScroll sync)
 		const heroSection = document.querySelector("[data-hero-section]");
 		const heroPanel = document.querySelector("[data-hero-parallax]");
 		if (heroSection && heroPanel) {
 			animate(heroPanel, {
-				translateY: [0, -48],
-				rotate: [1, -1.5],
+				translateY: [0, -56],
+				rotate: [1, -2.5],
+				ease: "linear",
+				autoplay: onScroll({
+					target: heroSection as HTMLElement,
+					enter: "top top",
+					leave: "bottom top",
+					sync: 0.2,
+				}),
+			});
+		}
+
+		document.querySelectorAll<HTMLElement>("[data-hero-shard]").forEach((shard, idx) => {
+			if (!heroSection) return;
+			animate(shard, {
+				translateY: [0, idx % 2 === 0 ? -80 : 70],
+				rotate: idx % 2 === 0 ? [12, 36] : [-12, -34],
 				ease: "linear",
 				autoplay: onScroll({
 					target: heroSection as HTMLElement,
@@ -40,24 +55,38 @@
 					sync: 0.25,
 				}),
 			});
-		}
+		});
 
-		document.querySelectorAll<HTMLElement>("[data-hero-shard]").forEach((shard, idx) => {
+		document.querySelectorAll<HTMLElement>("[data-hero-section] .sfx-sticker").forEach((sticker, idx) => {
 			if (!heroSection) return;
-			animate(shard, {
-				translateY: [0, idx % 2 === 0 ? -70 : 60],
-				rotate: idx % 2 === 0 ? [12, 28] : [-12, -26],
+			animate(sticker, {
+				rotate: idx % 2 === 0 ? [-4, 14] : [3, -14],
+				scale: [1, 1.15],
 				ease: "linear",
 				autoplay: onScroll({
 					target: heroSection as HTMLElement,
 					enter: "top top",
 					leave: "bottom top",
+					sync: 0.2,
+				}),
+			});
+		});
+
+		// 3. Scroll-linked lateral comic-strip drift on section headers
+		document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) h2").forEach((heading, idx) => {
+			animate(heading, {
+				translateX: idx % 2 === 0 ? [-18, 8] : [18, -8],
+				ease: "linear",
+				autoplay: onScroll({
+					target: heading,
+					enter: "bottom bottom",
+					leave: "top top",
 					sync: 0.3,
 				}),
 			});
 		});
 
-		// 3. Scroll-triggered stepped comic panel reveals
+		// 4. Stepped "On Twos" Comic Panel Slam + CMYK Flash Reveals
 		const revealTargets = Array.from(
 			document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) .comic-card")
 		);
@@ -74,26 +103,32 @@
 						.map((e) => e.target as HTMLElement);
 
 					if (visible.length === 0) return;
-
 					visible.forEach((el) => observer.unobserve(el));
 
-					animate(visible, {
-						opacity: [0, 1],
-						translateY: [34, 0],
-						scale: [0.95, 1],
-						rotate: [-1.2, 0],
-						duration: 380,
-						delay: stagger(70),
-						ease: steps(6),
-						onComplete: () => {
-							visible.forEach((el) => {
+					visible.forEach((el, idx) => {
+						const fromLeft = idx % 2 === 0;
+						animate(el, {
+							opacity: [0, 1],
+							translateX: [fromLeft ? -28 : 28, 0],
+							translateY: [26, 0],
+							skewX: [fromLeft ? -5 : 5, 0],
+							scale: [0.92, 1],
+							rotate: [fromLeft ? -2 : 2, 0],
+							duration: 340,
+							delay: idx * 65,
+							ease: steps(4),
+							onBegin: () => {
+								el.style.boxShadow = "9px 9px 0 var(--accent-cyan), -4px -4px 0 var(--accent-magenta)";
+							},
+							onComplete: () => {
 								el.style.transform = "";
 								el.style.opacity = "";
-							});
-						},
+								el.style.boxShadow = "";
+							},
+						});
 					});
 				},
-				{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+				{ threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
 			);
 
 			revealTargets.forEach((el) => observer.observe(el));
