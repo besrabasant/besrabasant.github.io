@@ -20,7 +20,7 @@
 			"/audio/glitch-short.mp3",
 		].map((src) => {
 			const a = new Audio(src);
-			a.volume = 0.45;
+			a.volume = 0.12;
 			a.preload = "auto";
 			return a;
 		});
@@ -69,7 +69,7 @@
 				});
 
 				const clip = glitchClips[Math.floor(Math.random() * glitchClips.length)];
-				clip.volume = 0.45;
+				clip.volume = 0.12;
 				clip.currentTime = 0;
 				const p = clip.play();
 				if (p) p.catch(() => {});
