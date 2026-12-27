@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import ComicActionBurst from "../components/ComicActionBurst.astro";
+import ComicStoryScene from "../components/ComicStoryScene.astro";
 import CrosshatchCornerTape from "../components/CrosshatchCornerTape.astro";
 import Footer from "../components/Footer.astro";
 import GtmBody from "../components/GtmBody.astro";
@@ -123,12 +124,12 @@ const hobbies = [
 							The Origin Story
 						</h1>
 						<p class="text-lg text-[var(--muted)] max-w-2xl">
-							Five panels telling my story in plain language—from my first lines of code to leading cloud architecture at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>, plus life on two wheels.
+							Eight panels telling my story in plain language—from my first lines of code to leading cloud architecture at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>, plus life outside work.
 						</p>
 					</div>
 				</div>
 
-				<!-- 5-Panel Visual Comic Strip (with 2-col Splash Finale) -->
+				<!-- 8-Panel Visual Comic Strip (with 2-col Splash Finale on Desktop) -->
 				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 					<!-- Panel 1 -->
 					<article class="comic-card overflow-visible relative group flex flex-col">
@@ -222,18 +223,66 @@ const hobbies = [
 						</div>
 					</article>
 
-					<!-- Panel 5 (Splash Finale) -->
-					<article class="comic-card comic-card--yellow overflow-visible relative group flex flex-col md:col-span-2">
+					<!-- Panel 5 (Cooking SVG) -->
+					<article class="comic-card comic-card--cyan overflow-visible relative group flex flex-col">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
+							<ComicStoryScene scene="cooking" />
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 05 // KITCHEN LAB</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--cyan text-xs">SIZZLE!</span>
+						</div>
+						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
+							<div class="comic-speech-bubble comic-speech-bubble--cyan comic-speech-bubble--tail-left -mt-5 relative z-10">
+								<p class="m-0 font-semibold">
+									"Away from the keyboard, the kitchen is my favorite playground—experimenting with <span class="text-[#0284c7] font-bold">spices, heat, and new recipes</span> until every plate lands just right."
+								</p>
+							</div>
+						</div>
+					</article>
+
+					<!-- Panel 6 (Music SVG) -->
+					<article class="comic-card comic-card--yellow overflow-visible relative group flex flex-col">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
+							<ComicStoryScene scene="music" />
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 06 // SOUNDTRACK</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--yellow text-xs">VIBE!</span>
+						</div>
+						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
+							<div class="comic-speech-bubble comic-speech-bubble--yellow comic-speech-bubble--tail-right -mt-5 relative z-10">
+								<p class="m-0 font-semibold">
+									"<span class="bg-[#ffe600] px-1 font-bold">Music</span> keeps everything moving—whether I'm deep in focus solving a tricky puzzle or unwinding late at night with a fresh playlist."
+								</p>
+							</div>
+						</div>
+					</article>
+
+					<!-- Panel 7 (Open Road SVG) -->
+					<article class="comic-card overflow-visible relative group flex flex-col">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
+							<ComicStoryScene scene="road" />
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 07 // OPEN ROAD</span>
+							<span class="absolute top-3 right-3 sfx-sticker text-xs">VROOM!</span>
+						</div>
+						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
+							<div class="comic-speech-bubble comic-speech-bubble--tail-left -mt-5 relative z-10">
+								<p class="m-0 font-semibold">
+									"And when I need a true reset, nothing beats strapping on a helmet, hopping on my <span class="text-[#db1452] font-bold">motorbike</span>, and letting the open highway clear my head."
+								</p>
+							</div>
+						</div>
+					</article>
+
+					<!-- Panel 8 (Splash Finale) -->
+					<article class="comic-card comic-card--yellow overflow-visible relative group flex flex-col lg:col-span-2">
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/character-hero.jpg"
-								alt="Panel 05: Basant beside his adventure motorbike overlooking the neon skyline"
+								alt="Panel 08: Basant beside his adventure motorbike overlooking the neon skyline"
 								width={1280}
 								height={720}
-								class="w-full aspect-video md:aspect-[21/9] object-cover object-center block"
+								class="w-full aspect-video lg:aspect-[21/9] object-cover object-center block"
 								loading="lazy"
 							/>
-							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 05 // BEYOND THE SCREEN</span>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 08 // TODAY &amp; BEYOND</span>
 							<div class="hidden sm:block absolute bottom-3 right-2 z-20 scale-75">
 								<ComicActionBurst text="NOW!" />
 							</div>
@@ -241,7 +290,7 @@ const hobbies = [
 						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
 							<div class="comic-speech-bubble comic-speech-bubble--yellow comic-speech-bubble--tail-right -mt-5 relative z-10">
 								<p class="m-0 font-semibold">
-									"<span class="bg-[#ffe600] px-1 font-bold">Software Architect &amp; DevOps Engineer</span> by day—and when the laptop closes, you'll find me cooking up a new recipe, lost in music, or out on my motorbike chasing the open road."
+									"<span class="bg-[#ffe600] px-1 font-bold">Software Architect &amp; DevOps Engineer @ 40Bears Tech Corp</span>—ten years in, still curious, still building, and always ready for the next adventure."
 								</p>
 							</div>
 						</div>

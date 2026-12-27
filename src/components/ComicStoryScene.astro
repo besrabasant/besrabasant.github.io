@@ -1,0 +1,192 @@
+---
+interface Props {
+	scene: "cooking" | "music" | "road";
+}
+
+const { scene } = Astro.props;
+const uid = `comic-${scene}`;
+---
+
+<svg
+	viewBox="0 0 640 360"
+	class="w-full aspect-video block bg-[#070612]"
+	role="img"
+	aria-label={
+		scene === "cooking"
+			? "Comic illustration: Basant cooking with sizzling flames in a neon kitchen"
+			: scene === "music"
+				? "Comic illustration: Basant listening to music with headphones and neon soundwaves"
+				: "Comic illustration: Grey and red adventure motorbike speeding along a neon highway"
+	}
+>
+	<defs>
+		<pattern id={`${uid}-dots`} width="14" height="14" patternUnits="userSpaceOnUse">
+			<circle cx="3.5" cy="3.5" r="1.5" fill="#00f0ff" opacity="0.16" />
+			<circle cx="10.5" cy="10.5" r="1.3" fill="#ff007f" opacity="0.16" />
+		</pattern>
+		<linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#070612" />
+			<stop offset="55%" stop-color="#13102b" />
+			<stop offset="100%" stop-color="#1d0b24" />
+		</linearGradient>
+	</defs>
+
+	<rect width="640" height="360" fill={`url(#${uid}-sky)`} />
+	<rect width="640" height="360" fill={`url(#${uid}-dots)`} />
+
+	{scene === "cooking" && (
+		<g>
+			<!-- Warm studio glow -->
+			<circle cx="430" cy="210" r="150" fill="#ff007f" opacity="0.16" />
+			<circle cx="420" cy="225" r="95" fill="#ffe600" opacity="0.2" />
+
+			<!-- Kitchen shelf & hanging pans -->
+			<rect x="40" y="62" width="210" height="10" fill="#1b1f2a" stroke="#111318" stroke-width="3" />
+			<rect x="65" y="34" width="24" height="28" rx="3" fill="#00f0ff" stroke="#111318" stroke-width="2.5" />
+			<rect x="102" y="28" width="28" height="34" rx="3" fill="#ffe600" stroke="#111318" stroke-width="2.5" />
+			<rect x="142" y="38" width="22" height="24" rx="3" fill="#ff007f" stroke="#111318" stroke-width="2.5" />
+
+			<!-- Character silhouette (glasses, beard, charcoal zip-up jacket) -->
+			<g transform="translate(150, 74)">
+				<!-- Shoulders / jacket -->
+				<path d="M25,215 C30,150 65,130 112,130 C160,130 192,155 202,215 Z" fill="#2c313c" stroke="#111318" stroke-width="4" />
+				<path d="M98,132 L112,215 L126,132" fill="#8b93a6" stroke="#111318" stroke-width="3" />
+				<!-- Head -->
+				<rect x="76" y="42" width="72" height="86" rx="32" fill="#c78d65" stroke="#111318" stroke-width="4" />
+				<!-- Hair -->
+				<path d="M74,78 C72,38 98,26 122,28 C146,30 156,48 150,74 C140,56 96,52 74,78 Z" fill="#15171e" stroke="#111318" stroke-width="3" />
+				<!-- Beard -->
+				<path d="M78,96 C82,126 102,134 114,134 C128,134 146,124 148,96 C138,108 124,112 113,112 C100,112 86,108 78,96 Z" fill="#1a1d24" stroke="#111318" stroke-width="2.5" />
+				<!-- Glasses -->
+				<rect x="82" y="74" width="27" height="17" rx="3" fill="#00f0ff" fill-opacity="0.22" stroke="#111318" stroke-width="3.5" />
+				<rect x="116" y="74" width="27" height="17" rx="3" fill="#00f0ff" fill-opacity="0.22" stroke="#111318" stroke-width="3.5" />
+				<line x1="109" y1="81" x2="116" y2="81" stroke="#111318" stroke-width="3.5" />
+				<!-- Smile -->
+				<path d="M103,106 Q113,114 124,106" fill="none" stroke="#ffe600" stroke-width="2.5" stroke-linecap="round" />
+			</g>
+
+			<!-- Wok / Pan & Flame burst -->
+			<path d="M320,248 Q425,292 525,248 L508,278 Q425,310 342,278 Z" fill="#222633" stroke="#111318" stroke-width="4" />
+			<line x1="255" y1="262" x2="336" y2="254" stroke="#111318" stroke-width="9" stroke-linecap="round" />
+			<path d="M365,246 C355,195 395,180 412,140 C425,178 446,162 452,130 C475,168 502,190 482,246 Z" fill="#ff007f" stroke="#111318" stroke-width="3.5" />
+			<path d="M385,246 C380,210 406,198 418,168 C432,198 456,204 464,246 Z" fill="#ffe600" stroke="#111318" stroke-width="2.5" />
+			<!-- Steam & spice sparks -->
+			<path d="M405,112 Q390,88 412,68 Q432,48 416,28" fill="none" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" />
+			<path d="M452,108 Q468,84 448,64 Q432,46 448,26" fill="none" stroke="#ffe600" stroke-width="3" stroke-linecap="round" />
+			<circle cx="350" cy="175" r="4" fill="#ffe600" />
+			<circle cx="510" cy="160" r="5" fill="#00f0ff" />
+			<circle cx="485" cy="118" r="3.5" fill="#ff007f" />
+		</g>
+	)}
+
+	{scene === "music" && (
+		<g>
+			<!-- Equalizer backdrop bars -->
+			{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
+				const heights = [60, 120, 90, 165, 130, 195, 150, 180, 110, 145, 85, 65];
+				const h = heights[i];
+				const x = 44 + i * 48;
+				const color = i % 3 === 0 ? "#00f0ff" : i % 3 === 1 ? "#ff007f" : "#ffe600";
+				return (
+					<rect
+						x={x}
+						y={300 - h}
+						width="28"
+						height={h}
+						rx="4"
+						fill={color}
+						opacity="0.22"
+						stroke={color}
+						stroke-opacity="0.45"
+						stroke-width="2"
+					/>
+				);
+			})}
+
+			<!-- Glowing vinyl / waveform rings -->
+			<circle cx="320" cy="175" r="128" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="14 8" opacity="0.6" />
+			<circle cx="320" cy="175" r="154" fill="none" stroke="#ff007f" stroke-width="2" stroke-dasharray="8 12" opacity="0.5" />
+
+			<!-- Character with headphones -->
+			<g transform="translate(208, 60)">
+				<!-- Jacket -->
+				<path d="M22,240 C30,175 68,154 112,154 C156,154 194,175 202,240 Z" fill="#2c313c" stroke="#111318" stroke-width="4" />
+				<path d="M98,156 L112,240 L126,156" fill="#8b93a6" stroke="#111318" stroke-width="3" />
+				<!-- Head -->
+				<rect x="74" y="54" width="76" height="90" rx="34" fill="#c78d65" stroke="#111318" stroke-width="4" />
+				<path d="M72,90 C70,48 96,34 122,36 C146,38 158,56 152,84 C140,66 94,62 72,90 Z" fill="#15171e" stroke="#111318" stroke-width="3" />
+				<!-- Beard -->
+				<path d="M76,108 C80,138 102,146 114,146 C128,146 146,136 148,108 C138,120 124,124 113,124 C100,124 84,120 76,108 Z" fill="#1a1d24" stroke="#111318" stroke-width="2.5" />
+				<!-- Glasses -->
+				<rect x="81" y="86" width="28" height="18" rx="3" fill="#ffe600" fill-opacity="0.22" stroke="#111318" stroke-width="3.5" />
+				<rect x="116" y="86" width="28" height="18" rx="3" fill="#ffe600" fill-opacity="0.22" stroke="#111318" stroke-width="3.5" />
+				<line x1="109" y1="94" x2="116" y2="94" stroke="#111318" stroke-width="3.5" />
+				<!-- Studio Headphones -->
+				<path d="M68,94 C66,30 158,30 156,94" fill="none" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" />
+				<rect x="58" y="80" width="18" height="42" rx="8" fill="#ff007f" stroke="#111318" stroke-width="3.5" />
+				<rect x="148" y="80" width="18" height="42" rx="8" fill="#ff007f" stroke="#111318" stroke-width="3.5" />
+			</g>
+
+			<!-- Floating musical notes -->
+			<text x="110" y="108" fill="#ffe600" font-size="34" font-weight="900">♪</text>
+			<text x="505" y="100" fill="#00f0ff" font-size="38" font-weight="900">♫</text>
+			<text x="530" y="215" fill="#ff007f" font-size="30" font-weight="900">♩</text>
+		</g>
+	)}
+
+	{scene === "road" && (
+		<g>
+			<!-- Horizon skyline -->
+			<rect x="0" y="218" width="640" height="142" fill="#0b0d17" />
+			<path d="M0,218 L640,218" stroke="#00f0ff" stroke-width="3" />
+			<!-- Distant glowing buildings -->
+			<rect x="30" y="128" width="44" height="90" fill="#14182b" stroke="#111318" stroke-width="2.5" />
+			<rect x="86" y="96" width="54" height="122" fill="#191e36" stroke="#111318" stroke-width="2.5" />
+			<rect x="495" y="108" width="52" height="110" fill="#191e36" stroke="#111318" stroke-width="2.5" />
+			<rect x="558" y="138" width="48" height="80" fill="#14182b" stroke="#111318" stroke-width="2.5" />
+			<rect x="98" y="114" width="28" height="8" fill="#00f0ff" />
+			<rect x="508" y="126" width="26" height="8" fill="#ff007f" />
+
+			<!-- Perspective highway & speed lines -->
+			<polygon points="240,218 400,218 640,360 0,360" fill="#161925" stroke="#111318" stroke-width="3" />
+			<line x1="320" y1="224" x2="320" y2="352" stroke="#ffe600" stroke-width="5" stroke-dasharray="18 14" />
+			<line x1="25" y1="265" x2="175" y2="265" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" />
+			<line x1="45" y1="286" x2="155" y2="286" stroke="#ff007f" stroke-width="2.5" stroke-linecap="round" />
+
+			<!-- Signature Grey & Red-Frame Adventure Motorbike -->
+			<g transform="translate(185, 118)">
+				<!-- Headlight beam -->
+				<polygon points="236,74 445,28 445,148 236,92" fill="#ffe600" opacity="0.16" />
+				<!-- Rear & Front Spoked Wheels -->
+				<circle cx="62" cy="148" r="42" fill="#181b22" stroke="#111318" stroke-width="5" />
+				<circle cx="62" cy="148" r="24" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-dasharray="6 6" />
+				<circle cx="222" cy="148" r="42" fill="#181b22" stroke="#111318" stroke-width="5" />
+				<circle cx="222" cy="148" r="24" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-dasharray="6 6" />
+
+				<!-- Swingarm, engine & exhaust -->
+				<path d="M58,148 L128,136 L142,102 L86,102 Z" fill="#2c313c" stroke="#111318" stroke-width="3.5" />
+				<rect x="115" y="108" width="56" height="44" rx="6" fill="#3a404e" stroke="#111318" stroke-width="3.5" />
+				<path d="M32,144 L98,128 L104,142 L36,156 Z" fill="#b4bcc9" stroke="#111318" stroke-width="3" />
+
+				<!-- Grey Fuel Tank & Tank Bag -->
+				<path d="M126,76 C142,58 182,58 196,82 L182,106 L124,104 Z" fill="#9aa3b2" stroke="#111318" stroke-width="3.5" />
+				<rect x="136" y="48" width="40" height="22" rx="6" fill="#20242d" stroke="#111318" stroke-width="3" />
+
+				<!-- Signature Bright Red Crash-Guard Frame Accents -->
+				<path d="M148,84 L196,76 L202,108 L158,116 Z" fill="none" stroke="#e11d48" stroke-width="6" stroke-linejoin="round" />
+				<line x1="176" y1="62" x2="222" y2="148" stroke="#111318" stroke-width="7" stroke-linecap="round" />
+
+				<!-- Tall Windscreen & Round Headlamp -->
+				<path d="M198,28 Q214,22 216,58 L196,62 Z" fill="#00f0ff" fill-opacity="0.35" stroke="#111318" stroke-width="3" />
+				<circle cx="222" cy="76" r="14" fill="#ffe600" stroke="#111318" stroke-width="3.5" />
+
+				<!-- Rider (Charcoal Jacket, Tan Pants) -->
+				<path d="M68,94 L118,86 L138,142 L114,144 L100,106 L64,108 Z" fill="#c7ab82" stroke="#111318" stroke-width="3.5" />
+				<path d="M72,94 C78,52 112,38 148,46 L174,62 L162,74 L132,68 L112,96 Z" fill="#2c313c" stroke="#111318" stroke-width="3.5" />
+				<!-- Helmet -->
+				<circle cx="136" cy="24" r="21" fill="#1b1f2a" stroke="#111318" stroke-width="3.5" />
+				<path d="M136,14 L156,18 L154,32 L134,28 Z" fill="#00f0ff" stroke="#111318" stroke-width="2.5" />
+			</g>
+		</g>
+	)}
+</svg>
