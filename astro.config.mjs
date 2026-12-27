@@ -5,7 +5,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://besrabasant.github.io',
-  base: './',
+  site: 'https://besrabasant.com',
   integrations: [mdx(), sitemap(), tailwind()]
 });
