@@ -10,6 +10,67 @@
 
 		let audioCtx: AudioContext | null = null;
 		let noiseBuffer: AudioBuffer | null = null;
+		let audioUnlocked = false;
+
+		function ensureAudio(): AudioContext | null {
+			try {
+				const Ctx =
+					window.AudioContext ||
+					(window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+				if (!Ctx) return null;
+				if (!audioCtx) audioCtx = new Ctx();
+				if (audioCtx.state === "suspended") audioCtx.resume();
+				audioUnlocked = audioCtx.state === "running" || audioUnlocked;
+				return audioCtx;
+			} catch {
+				return null;
+			}
+		}
+
+		function playDimensionGlitchSound() {
+			if (reducedMotion || !audioUnlocked || document.visibilityState !== "visible") return;
+			const ctx = ensureAudio();
+			if (!ctx || ctx.state !== "running") return;
+
+			const now = ctx.currentTime;
+			const master = ctx.createGain();
+			master.gain.setValueAtTime(0.08, now);
+			master.connect(ctx.destination);
+
+			// 3 rapid micro-stutter bursts like a Spider-Verse dimensional glitch
+			[0, 0.045, 0.095].forEach((offset, i) => {
+				const t = now + offset;
+				const noise = ctx.createBufferSource();
+				noise.buffer = getNoiseBuffer(ctx);
+				const filter = ctx.createBiquadFilter();
+				filter.type = "bandpass";
+				filter.frequency.setValueAtTime(i === 1 ? 3200 : 1700, t);
+				filter.Q.value = 3.5;
+
+				const gain = ctx.createGain();
+				gain.gain.setValueAtTime(0.75, t);
+				gain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+
+				noise.connect(filter);
+				filter.connect(gain);
+				gain.connect(master);
+				noise.start(t);
+				noise.stop(t + 0.03);
+
+				// Subtle metallic/tape-tear pitch blip
+				const blip = ctx.createOscillator();
+				const blipGain = ctx.createGain();
+				blip.type = "triangle";
+				blip.frequency.setValueAtTime(i === 1 ? 140 : 480, t);
+				blip.frequency.exponentialRampToValueAtTime(i === 1 ? 520 : 110, t + 0.022);
+				blipGain.gain.setValueAtTime(0.35, t);
+				blipGain.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+				blip.connect(blipGain);
+				blipGain.connect(master);
+				blip.start(t);
+				blip.stop(t + 0.028);
+			});
+		}
 
 		function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
 			if (noiseBuffer) return noiseBuffer;
@@ -147,6 +208,9 @@
 		}
 
 		document.addEventListener("click", (e) => {
+			audioUnlocked = true;
+			ensureAudio();
+
 			if (window.getSelection()?.toString()) return;
 
 			const target = e.target as HTMLElement | null;
@@ -165,9 +229,24 @@
 			const x = e.clientX || rect.left + rect.width / 2;
 			const y = e.clientY || rect.top + rect.height / 2;
 
-			playMovieComicSound(word);
+			if (target.closest("#spider-sense-badge, .cmyk-drama-anim")) {
+				playDimensionGlitchSound();
+			} else {
+				playMovieComicSound(word);
+			}
 			spawnComicImpact(x, y, word);
 		});
+
+		// Sync subtle dimensional glitch sound with the hero title's cmyk-drama glitch cycle
+		const glitchTitle = document.querySelector(".cmyk-drama-anim");
+		if (glitchTitle && !reducedMotion) {
+			glitchTitle.addEventListener("animationiteration", () => {
+				const rect = glitchTitle.getBoundingClientRect();
+				if (rect.bottom > 0 && rect.top < window.innerHeight) {
+					playDimensionGlitchSound();
+				}
+			});
+		}
 	}
 
 	initSpiderVerseInteractions();
