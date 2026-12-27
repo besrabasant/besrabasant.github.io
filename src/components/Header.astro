@@ -2,49 +2,88 @@
 import HeaderLink from './HeaderLink.astro';
 import { SITE_TITLE } from '../consts';
 import SocialLinks from './SocialLinks.astro';
+import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header>
-	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
-		<div class="internal-links">
+<header class="sticky top-0 z-40 border-b-2 border-[var(--border-ink)] bg-[var(--surface)]/95 backdrop-blur-sm">
+	<nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+		<a
+			href="/"
+			class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl tracking-tight text-[var(--ink)] no-underline cmyk-hover inline-flex items-center gap-2"
+		>
+			<span class="inline-block w-3 h-3 bg-[var(--accent-magenta)] border-2 border-[var(--ink)]"></span>
+			{SITE_TITLE}
+		</a>
+
+		<div class="hidden md:flex items-center gap-1 font-[family-name:var(--font-display)] font-bold text-sm uppercase tracking-wider">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
+			<HeaderLink href="/projects">Projects</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
-		<SocialLinks hideOnMobile={true} />
-	</nav>
-</header>
-<style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
 
-	h2 a,
-	h2 a.active {
+		<div class="flex items-center gap-3">
+			<div class="hidden sm:block">
+				<SocialLinks compact={true} />
+			</div>
+			<ThemeToggle />
+			<button
+				type="button"
+				id="mobile-menu-btn"
+				class="md:hidden inline-flex items-center justify-center w-9 h-9 border-2 border-[var(--border-ink)] bg-[var(--surface)] text-[var(--ink)] shadow-[3px_3px_0_var(--shadow-ink)] cursor-pointer"
+				aria-label="Open navigation menu"
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+			>
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+					<path d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+			</button>
+		</div>
+	</nav>
+
+	<div
+		id="mobile-nav"
+		hidden
+		class="md:hidden border-t-2 border-[var(--border-ink)] bg-[var(--surface)] px-4 py-4 space-y-2 font-[family-name:var(--font-display)] font-bold uppercase tracking-wider text-sm"
+	>
+		<a href="/" class="block py-2 px-3 border border-transparent hover:border-[var(--border-ink)] hover:bg-[var(--surface-alt)]">Home</a>
+		<a href="/blog" class="block py-2 px-3 border border-transparent hover:border-[var(--border-ink)] hover:bg-[var(--surface-alt)]">Blog</a>
+		<a href="/projects" class="block py-2 px-3 border border-transparent hover:border-[var(--border-ink)] hover:bg-[var(--surface-alt)]">Projects</a>
+		<a href="/about" class="block py-2 px-3 border border-transparent hover:border-[var(--border-ink)] hover:bg-[var(--surface-alt)]">About</a>
+		<div class="pt-3 border-t border-[var(--border-ink)]">
+			<SocialLinks compact={true} />
+		</div>
+	</div>
+</header>
+
+<style>
+	header :global(nav a.active) {
+		color: var(--accent-cyan);
+		border-bottom: 3px solid var(--accent-magenta);
 		text-decoration: none;
 	}
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+	header :global(.internal-link),
+	header :global(nav div a) {
+		padding: 0.4rem 0.75rem;
+		color: var(--ink);
 		text-decoration: none;
+		border-bottom: 3px solid transparent;
+		transition: color 140ms ease, border-color 140ms ease;
 	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+	header :global(nav div a:hover) {
+		color: var(--accent-cyan);
 	}
-	
 </style>
+
+<script>
+	const btn = document.getElementById("mobile-menu-btn");
+	const menu = document.getElementById("mobile-nav");
+	if (btn && menu) {
+		btn.addEventListener("click", () => {
+			const expanded = btn.getAttribute("aria-expanded") === "true";
+			btn.setAttribute("aria-expanded", String(!expanded));
+			menu.hidden = expanded;
+		});
+	}
+</script>

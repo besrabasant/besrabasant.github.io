@@ -1,18 +1,19 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
+import { SITE_TITLE } from "../consts";
 const today = new Date();
 ---
 
-<footer>
-	&copy; {today.getFullYear()} Basant Besra. All rights reserved.
-	<SocialLinks />
+<footer class="mt-auto border-t-2 border-[var(--border-ink)] bg-[var(--surface)] halftone-bg">
+	<div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+		<div class="text-center sm:text-left">
+			<p class="font-[family-name:var(--font-display)] font-bold text-base text-[var(--ink)]">
+				&copy; {today.getFullYear()} {SITE_TITLE}
+			</p>
+			<p class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)] mt-1">
+				Built with Astro 7 · <a href="/rss.xml" class="underline hover:text-[var(--accent-cyan)]">RSS Feed</a>
+			</p>
+		</div>
+		<SocialLinks />
+	</div>
 </footer>
-<style>
-	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
-	
-</style>

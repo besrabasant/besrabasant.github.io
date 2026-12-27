@@ -1,0 +1,151 @@
+<canvas
+	id="spiderverse-hero-canvas"
+	class="absolute inset-0 w-full h-full pointer-events-none"
+	aria-hidden="true"
+></canvas>
+
+<script>
+	function initSpiderVerseCanvas() {
+		const canvas = document.getElementById("spiderverse-hero-canvas") as HTMLCanvasElement | null;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null;
+		const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+		let width = 0;
+		let height = 0;
+		let dpr = 1;
+		let pointerX = -9999;
+		let pointerY = -9999;
+		let targetX = -9999;
+		let targetY = -9999;
+		let speed = 0;
+		let time = 0;
+		let lastFrame = 0;
+
+		function isDarkMode(): boolean {
+			if (meta?.content === "dark") return true;
+			if (meta?.content === "light") return false;
+			return systemDark.matches;
+		}
+
+		function resize() {
+			const rect = canvas!.parentElement?.getBoundingClientRect();
+			width = rect ? rect.width : window.innerWidth;
+			height = rect ? rect.height : 520;
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			canvas!.width = Math.floor(width * dpr);
+			canvas!.height = Math.floor(height * dpr);
+			ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+
+		function draw(now: number) {
+			// "On twos" stepped cadence (~15fps) for authentic Spider-Verse tactile feel
+			if (!reducedMotion && now - lastFrame < 66) {
+				requestAnimationFrame(draw);
+				return;
+			}
+			lastFrame = now;
+			time += 0.08;
+
+			// Smooth pointer follow + velocity calculation
+			if (targetX > -1000) {
+				const dx = targetX - pointerX;
+				const dy = targetY - pointerY;
+				speed = Math.min(18, Math.hypot(dx, dy) * 0.28);
+				pointerX += dx * 0.22;
+				pointerY += dy * 0.22;
+			} else {
+				speed *= 0.85;
+			}
+
+			ctx!.clearRect(0, 0, width, height);
+
+			const dark = isDarkMode();
+			const baseDot = dark ? "rgba(156, 163, 175, 0.16)" : "rgba(17, 19, 24, 0.11)";
+			const cyan = dark ? "rgba(0, 240, 255, 0.55)" : "rgba(0, 158, 184, 0.42)";
+			const magenta = dark ? "rgba(255, 42, 133, 0.55)" : "rgba(224, 17, 95, 0.42)";
+
+			const spacing = 22;
+			const cols = Math.ceil(width / spacing) + 1;
+			const rows = Math.ceil(height / spacing) + 1;
+
+			for (let r = 0; r < rows; r++) {
+				for (let c = 0; c < cols; c++) {
+					const x = c * spacing + (r % 2 === 0 ? 0 : spacing * 0.5);
+					const y = r * spacing;
+
+					const wave = Math.sin(c * 0.28 + time) * Math.cos(r * 0.28 - time * 0.7);
+					let radius = 1.25 + (wave + 1) * 0.65;
+
+					const dist = Math.hypot(x - pointerX, y - pointerY);
+					const influence = dist < 170 ? 1 - dist / 170 : 0;
+
+					if (influence > 0) {
+						radius += influence * 2.4;
+						const shift = 2 + influence * (4 + speed * 0.35);
+
+						// CMYK ChromaShifter split around pointer
+						ctx!.fillStyle = cyan;
+						ctx!.beginPath();
+						ctx!.arc(x - shift, y, radius * 0.9, 0, Math.PI * 2);
+						ctx!.fill();
+
+						ctx!.fillStyle = magenta;
+						ctx!.beginPath();
+						ctx!.arc(x + shift, y, radius * 0.9, 0, Math.PI * 2);
+						ctx!.fill();
+					}
+
+					ctx!.fillStyle = baseDot;
+					ctx!.beginPath();
+					ctx!.arc(x, y, radius, 0, Math.PI * 2);
+					ctx!.fill();
+				}
+			}
+
+			if (!reducedMotion) {
+				requestAnimationFrame(draw);
+			}
+		}
+
+		function onPointerMove(e: PointerEvent) {
+			const rect = canvas!.getBoundingClientRect();
+			targetX = e.clientX - rect.left;
+			targetY = e.clientY - rect.top;
+			if (pointerX < -1000) {
+				pointerX = targetX;
+				pointerY = targetY;
+			}
+		}
+
+		function onPointerLeave() {
+			targetX = -9999;
+			targetY = -9999;
+		}
+
+		resize();
+		draw(performance.now());
+
+		window.addEventListener("resize", resize);
+		const parent = canvas.parentElement;
+		parent?.addEventListener("pointermove", onPointerMove);
+		parent?.addEventListener("pointerleave", onPointerLeave);
+
+		// Redraw immediately when theme changes
+		if (meta) {
+			const observer = new MutationObserver(() => {
+				if (reducedMotion) draw(performance.now());
+			});
+			observer.observe(meta, { attributes: true, attributeFilter: ["content"] });
+		}
+		systemDark.addEventListener("change", () => {
+			if (reducedMotion) draw(performance.now());
+		});
+	}
+
+	initSpiderVerseCanvas();
+</script>

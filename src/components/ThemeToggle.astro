@@ -1,0 +1,123 @@
+<button
+	type="button"
+	data-theme-toggle
+	class="theme-toggle inline-flex items-center justify-center w-9 h-9 border-2 border-[var(--border-ink)] bg-[var(--surface)] text-[var(--ink)] shadow-[3px_3px_0_var(--shadow-ink)] hover:border-[var(--accent-cyan)] hover:shadow-[4px_4px_0_var(--accent-magenta)] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+	aria-label="Toggle color theme"
+	title="Toggle light/dark theme"
+>
+	<!-- Sun icon (shown when currently dark -> click switches to light) -->
+	<svg
+		class="theme-icon-sun w-4 h-4"
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2.2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<circle cx="12" cy="12" r="4" />
+		<path d="M12 2v2" />
+		<path d="M12 20v2" />
+		<path d="m4.93 4.93 1.41 1.41" />
+		<path d="m17.66 17.66 1.41 1.41" />
+		<path d="M2 12h2" />
+		<path d="M20 12h2" />
+		<path d="m6.34 17.66-1.41 1.41" />
+		<path d="m19.07 4.93-1.41 1.41" />
+	</svg>
+	<!-- Moon icon (shown when currently light -> click switches to dark) -->
+	<svg
+		class="theme-icon-moon w-4 h-4"
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2.2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+	</svg>
+</button>
+
+<style>
+	/* Default light mode: show moon (switch to dark) */
+	.theme-icon-sun {
+		display: none;
+	}
+	.theme-icon-moon {
+		display: block;
+	}
+
+	/* System dark (when no explicit light override) */
+	@media (prefers-color-scheme: dark) {
+		:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+			display: block;
+		}
+		:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+			display: none;
+		}
+	}
+
+	/* Explicit dark override */
+	:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+		display: block;
+	}
+	:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+		display: none;
+	}
+
+	/* Explicit light override */
+	:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-sun {
+		display: none;
+	}
+	:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon {
+		display: block;
+	}
+</style>
+
+<script>
+	function setupThemeToggle() {
+		const meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null;
+		const btn = document.querySelector("[data-theme-toggle]");
+		if (!meta || !btn) return;
+
+		const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+		function getCurrentScheme(): "light" | "dark" {
+			if (meta!.content === "light" || meta!.content === "dark") {
+				return meta!.content;
+			}
+			return systemDarkQuery.matches ? "dark" : "light";
+		}
+
+		btn.addEventListener("click", () => {
+			const current = getCurrentScheme();
+			const target = current === "dark" ? "light" : "dark";
+			const systemScheme = systemDarkQuery.matches ? "dark" : "light";
+
+			try {
+				if (target === systemScheme) {
+					localStorage.removeItem("color-scheme");
+					meta.content = "light dark";
+				} else {
+					localStorage.setItem("color-scheme", target);
+					meta.content = target;
+				}
+			} catch {
+				meta.content = target;
+			}
+		});
+
+		window.addEventListener("storage", (e) => {
+			if (e.key === "color-scheme") {
+				meta.content = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+			}
+		});
+	}
+
+	setupThemeToggle();
+</script>

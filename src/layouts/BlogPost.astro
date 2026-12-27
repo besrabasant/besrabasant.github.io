@@ -1,99 +1,240 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
 
+type PostData = CollectionEntry<"blog">["data"];
 
-type Props = CollectionEntry<"blog">["data"];
+interface Props extends PostData {
+	headings?: MarkdownHeading[];
+	readingTime?: number;
+	prevPost?: { id: string; title: string } | null;
+	nextPost?: { id: string; title: string } | null;
+}
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	tags = [],
+	showToc = true,
+	headings = [],
+	readingTime = 1,
+	prevPost = null,
+	nextPost = null,
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const hasToc = showToc && tocHeadings.length > 0;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			.layout--blog-post .hero-image {
-				width: 100%;
-			}
-			.layout--blog-post .hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.layout--blog-post .prose {
-				max-width: calc(100% - 2em);
-				margin: auto;
-				color: rgb(var(--gray-dark));
-			}
-
-			.layout--blog-post .prose p {
-				margin-bottom: 1.5rem;
-			}
-			.layout--blog-post .title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.layout--blog-post .title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.layout--blog-post .date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.layout--blog-post .last-updated-on {
-				font-style: italic;
-			}
-
-		</style>
+		<BaseHead title={title} description={description} image={heroImage} />
 	</head>
 
 	<body>
 		<GtmBody />
 		<Header />
-		<main
-			class="w-full md:w-4/5 lg:w-1/2 mx-auto pt-16 py-6 layout--blog-post"
-		>
-			<article>
-				<div class="hero-image">
+
+		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+			<div class="mb-6">
+				<a
+					href="/blog"
+					class="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[var(--muted)] hover:text-[var(--accent-cyan)] no-underline inline-flex items-center gap-1.5"
+				>
+					← Back to all issues
+				</a>
+			</div>
+
+			<div class={`grid grid-cols-1 ${hasToc ? "xl:grid-cols-[minmax(0,1fr)_260px]" : ""} gap-10 items-start`}>
+				<article class="min-w-0 max-w-3xl w-full mx-auto">
 					{
 						heroImage && (
-							<img
-								width={1020}
-								height={510}
-								class="aspect-[2/1] object-cover"
-								src={heroImage}
-								alt=""
-							/>
+							<div class="mb-8 border-2 border-[var(--border-ink)] shadow-[6px_6px_0_var(--shadow-ink)] overflow-hidden bg-[var(--surface-alt)]">
+								<img
+									width={1020}
+									height={510}
+									class="w-full aspect-[2/1] object-cover block"
+									src={heroImage}
+									alt=""
+								/>
+							</div>
 						)
 					}
-				</div>
-				<div class="prose md:px-4 lg:px-24 py-12">
-					<div class="title">
-						<div class="date">
-							{pubDate && <FormattedDate date={pubDate} />}
+
+					<header class="mb-8 pb-6 border-b-2 border-[var(--border-ink)]">
+						<div class="flex flex-wrap items-center gap-3 mb-4">
+							<span class="caption-box">
+								<FormattedDate date={pubDate} />
+							</span>
+							<span class="font-[family-name:var(--font-mono)] text-xs font-semibold text-[var(--muted)]">
+								{readingTime} min read
+							</span>
 							{
 								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on{" "}
-										<FormattedDate date={updatedDate} />
-									</div>
+									<span class="font-[family-name:var(--font-mono)] text-xs italic text-[var(--muted)]">
+										· Updated <FormattedDate date={updatedDate} />
+									</span>
 								)
 							}
 						</div>
-						<h1 class="text-4xl md:text-6xl">{title}</h1>
-						<hr />
+
+						<h1 class="text-3xl sm:text-5xl font-bold mb-4">{title}</h1>
+
+						{
+							tags.length > 0 && (
+								<div class="flex flex-wrap gap-2">
+									{tags.map((tag) => (
+										<span class="tag-pill">{tag}</span>
+									))}
+								</div>
+							)
+						}
+					</header>
+
+					<div class="prose" id="article-prose">
+						<slot />
 					</div>
-					<slot />
-				</div>
-			</article>
+
+					{
+						(prevPost || nextPost) && (
+							<nav
+								aria-label="Adjacent issues"
+								class="mt-14 pt-8 border-t-2 border-[var(--border-ink)] grid grid-cols-1 sm:grid-cols-2 gap-4"
+							>
+								{prevPost ? (
+									<a href={`/blog/${prevPost.id}/`} class="comic-card p-4 no-underline">
+										<span class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)] block mb-1">
+											← Previous Issue
+										</span>
+										<span class="font-[family-name:var(--font-display)] font-bold text-base text-[var(--ink)]">
+											{prevPost.title}
+										</span>
+									</a>
+								) : (
+									<div />
+								)}
+								{nextPost && (
+									<a href={`/blog/${nextPost.id}/`} class="comic-card p-4 no-underline sm:text-right">
+										<span class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)] block mb-1">
+											Next Issue →
+										</span>
+										<span class="font-[family-name:var(--font-display)] font-bold text-base text-[var(--ink)]">
+											{nextPost.title}
+										</span>
+									</a>
+								)}
+							</nav>
+						)
+					}
+				</article>
+
+				{
+					hasToc && (
+						<aside class="hidden xl:block sticky top-24 border-2 border-[var(--border-ink)] bg-[var(--surface)] shadow-[4px_4px_0_var(--shadow-ink)] p-5">
+							<span class="caption-box mb-4">ON THIS PAGE</span>
+							<nav aria-label="Table of contents">
+								<ul class="space-y-2 list-none p-0 m-0 text-sm">
+									{tocHeadings.map((h) => (
+										<li class={h.depth === 3 ? "pl-3" : ""}>
+											<a
+												href={`#${h.slug}`}
+												data-toc-link={h.slug}
+												class="block py-0.5 text-[var(--muted)] hover:text-[var(--accent-cyan)] no-underline transition-colors border-l-2 border-transparent pl-2"
+											>
+												{h.text}
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						</aside>
+					)
+				}
+			</div>
 		</main>
+
 		<Footer />
+
+		<script>
+			function enhanceCodeBlocks() {
+				const pres = document.querySelectorAll<HTMLPreElement>("#article-prose pre.astro-code");
+				pres.forEach((pre) => {
+					if (pre.parentElement?.classList.contains("code-block-wrapper")) return;
+					const lang = pre.getAttribute("data-language") || "code";
+
+					const wrapper = document.createElement("div");
+					wrapper.className = "code-block-wrapper";
+
+					const header = document.createElement("div");
+					header.className = "code-block-header";
+
+					const label = document.createElement("span");
+					label.textContent = lang.toUpperCase();
+
+					const copyBtn = document.createElement("button");
+					copyBtn.type = "button";
+					copyBtn.className =
+						"px-2 py-0.5 text-xs border border-[#2e364f] bg-[#111318] text-gray-200 hover:border-[#00f0ff] hover:text-[#00f0ff] cursor-pointer transition-colors";
+					copyBtn.textContent = "Copy";
+
+					copyBtn.addEventListener("click", async () => {
+						const code = pre.textContent || "";
+						try {
+							await navigator.clipboard.writeText(code);
+							copyBtn.textContent = "Copied!";
+							setTimeout(() => {
+								copyBtn.textContent = "Copy";
+							}, 1800);
+						} catch {
+							copyBtn.textContent = "Failed";
+						}
+					});
+
+					header.appendChild(label);
+					header.appendChild(copyBtn);
+					pre.parentNode?.insertBefore(wrapper, pre);
+					wrapper.appendChild(header);
+					wrapper.appendChild(pre);
+				});
+			}
+
+			function setupTocHighlight() {
+				const links = document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]");
+				if (!links.length) return;
+
+				const headingEls = Array.from(links)
+					.map((link) => document.getElementById(link.dataset.tocLink || ""))
+					.filter((el): el is HTMLElement => Boolean(el));
+
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								links.forEach((l) => {
+									const active = l.dataset.tocLink === entry.target.id;
+									l.style.borderColor = active ? "var(--accent-magenta)" : "transparent";
+									l.style.color = active ? "var(--accent-cyan)" : "var(--muted)";
+								});
+							}
+						}
+					},
+					{ rootMargin: "-90px 0px -70% 0px" }
+				);
+
+				headingEls.forEach((el) => observer.observe(el));
+			}
+
+			enhanceCodeBlocks();
+			setupTocHighlight();
+		</script>
 	</body>
 </html>

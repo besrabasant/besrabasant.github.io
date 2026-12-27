@@ -1,0 +1,97 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import GtmBody from "../../components/GtmBody.astro";
+import Header from "../../components/Header.astro";
+import { SITE_TITLE } from "../../consts";
+
+export async function getStaticPaths() {
+	const projects = await getCollection("projects");
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
+}
+
+type Props = CollectionEntry<"projects">;
+const project = Astro.props;
+const { Content } = await render(project);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${project.data.title} · ${SITE_TITLE}`}
+			description={project.data.description}
+		/>
+	</head>
+	<body>
+		<GtmBody />
+		<Header />
+
+		<main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+			<div class="mb-6">
+				<a
+					href="/projects"
+					class="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[var(--muted)] hover:text-[var(--accent-cyan)] no-underline"
+				>
+					← Back to all projects
+				</a>
+			</div>
+
+			<article class="comic-card p-6 sm:p-10">
+				<header class="mb-8 pb-6 border-b-2 border-[var(--border-ink)]">
+					<div class="flex flex-wrap items-center gap-3 mb-4">
+						<span class="caption-box">CASE STUDY</span>
+						{project.data.year && (
+							<span class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)]">
+								{project.data.year}
+							</span>
+						)}
+					</div>
+					<h1 class="text-3xl sm:text-5xl font-bold mb-4">{project.data.title}</h1>
+					<p class="text-lg text-[var(--muted)] mb-5">{project.data.description}</p>
+
+					{project.data.techStack.length > 0 && (
+						<div class="flex flex-wrap gap-2 mb-6">
+							{project.data.techStack.map((tech) => (
+								<span class="tag-pill">{tech}</span>
+							))}
+						</div>
+					)}
+
+					<div class="flex flex-wrap gap-3">
+						{project.data.url && (
+							<a
+								href={project.data.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="comic-btn comic-btn--primary text-sm"
+							>
+								Visit Live Site ↗
+							</a>
+						)}
+						{project.data.repo && (
+							<a
+								href={project.data.repo}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="comic-btn comic-btn--secondary text-sm"
+							>
+								View Repository ↗
+							</a>
+						)}
+					</div>
+				</header>
+
+				<div class="prose">
+					<Content />
+				</div>
+			</article>
+		</main>
+
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content";
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import GtmBody from "../../components/GtmBody.astro";
+import Header from "../../components/Header.astro";
+import { SITE_TITLE } from "../../consts";
+
+const projects = (await getCollection("projects")).sort(
+	(a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0)
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Projects · ${SITE_TITLE}`}
+			description="Selected engineering projects and platforms built by Basant Besra."
+		/>
+	</head>
+	<body>
+		<GtmBody />
+		<Header />
+
+		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+			<div class="mb-10">
+				<span class="caption-box mb-3">CASE FILES</span>
+				<h1 class="text-4xl sm:text-5xl font-bold mb-3 cmyk-title">Projects</h1>
+				<p class="text-[var(--muted)] max-w-2xl">
+					Production platforms, web applications, and systems engineered across full-stack and DevOps.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{
+					projects.map((project, idx) => (
+						<article class="comic-card p-6 sm:p-8 flex flex-col justify-between">
+							<div>
+								<div class="flex items-center justify-between gap-2 mb-4">
+									<span class="caption-box text-[11px]">
+										PROJECT #{String(projects.length - idx).padStart(2, "0")}
+									</span>
+									{project.data.year && (
+										<span class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)]">
+											{project.data.year}
+										</span>
+									)}
+								</div>
+
+								<h2 class="text-2xl sm:text-3xl font-bold mb-3">
+									<a href={`/projects/${project.id}/`} class="no-underline text-[var(--ink)] hover:text-[var(--accent-cyan)]">
+										{project.data.title}
+									</a>
+								</h2>
+
+								<p class="text-[var(--muted)] mb-5">
+									{project.data.description}
+								</p>
+
+								{project.data.techStack.length > 0 && (
+									<div class="flex flex-wrap gap-2 mb-6">
+										{project.data.techStack.map((tech) => (
+											<span class="tag-pill">{tech}</span>
+										))}
+									</div>
+								)}
+							</div>
+
+							<div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-ink)]">
+								<a href={`/projects/${project.id}/`} class="comic-btn comic-btn--primary text-sm">
+									Read Case Study →
+								</a>
+								{project.data.url && (
+									<a
+										href={project.data.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="comic-btn comic-btn--secondary text-sm"
+									>
+										Live Site ↗
+									</a>
+								)}
+								{project.data.repo && (
+									<a
+										href={project.data.repo}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="font-[family-name:var(--font-mono)] text-xs underline underline-offset-4 hover:text-[var(--accent-cyan)]"
+									>
+										Source ↗
+									</a>
+								)}
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

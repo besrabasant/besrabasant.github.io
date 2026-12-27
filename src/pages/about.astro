@@ -1,56 +1,135 @@
 ---
-import Layout from '../layouts/Common.astro';
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import GtmBody from "../components/GtmBody.astro";
+import Header from "../components/Header.astro";
+import { SITE_TITLE } from "../consts";
+
+const skillGroups = [
+	{
+		category: "Frontend",
+		items: ["React.js", "Vue.js", "TypeScript", "Astro", "Tailwind CSS"],
+	},
+	{
+		category: "Backend & Data",
+		items: ["Go (Golang)", "Node.js", "Laravel / PHP", "WordPress", "Drupal", "MongoDB", "MySQL"],
+	},
+	{
+		category: "DevOps & Cloud",
+		items: ["Kubernetes", "Ansible", "Docker", "Cloudflare Workers", "CI/CD Pipelines"],
+	},
+];
+
+const hobbies = [
+	{
+		title: "Cooking",
+		tag: "CULINARY LAB",
+		description:
+			"Exploring creative recipes and refining culinary techniques, making each meal a new experiment.",
+	},
+	{
+		title: "Music",
+		tag: "SOUNDTRACK",
+		description:
+			"An essential part of everyday life—offering both deep focus and creative energy across genres.",
+	},
+	{
+		title: "Motorbiking",
+		tag: "OPEN ROAD",
+		description:
+			"An avid motorbike rider who loves the thrill and freedom of the open road to reset and recharge.",
+	},
+];
 ---
 
-<Layout
-	title="About Me"
-	description="About Basant Besra"
-	heroImage="/me.jpg"
->
-<p>
-	With 9 years of extensive experience in software development, I
-	have mastered a diverse technology stack, including Vue.js,
-	React.js for front-end development, and Node.js, Laravel for the
-	back-end, alongside significant work with WordPress, Drupal, and
-	Golang. My skill set not only covers the development of
-	intuitive, responsive user interfaces and robust, scalable web
-	solutions but also extends to the efficient application of
-	Golang for system and web applications that require high
-	performance and scalability.
-</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About · ${SITE_TITLE}`}
+			description="About Basant Besra — Full-Stack Developer & DevOps Engineer."
+			image="/me.jpg"
+		/>
+	</head>
+	<body>
+		<GtmBody />
+		<Header />
 
-<p>
-	In addition to my development expertise, I am well-versed in
-	software architecture and design patterns, enabling me to
-	construct systems that are resilient, scalable, and
-	future-proof. My proficiency with DevOps tools such as
-	Kubernetes and Ansible further amplifies my ability to
-	streamline deployment processes and ensure high availability
-	across projects, marking a significant contribution to the
-	operational efficiency and reliability of the development
-	workflow.
-</p>
-<p>
-	My career is marked by a strategic, holistic approach to web
-	development, where I leverage my technical insight and
-	innovative thinking to overcome complex challenges and deliver
-	projects that align with strategic business objectives. This
-	comprehensive blend of technical skills, strategic insight, and
-	a commitment to excellence has driven the successful completion
-	of numerous projects, underscoring my dedication to advancing
-	organizational goals and technological innovation.
-</p>
-<p>
-	Outside of my professional endeavors, my personal life is filled 
-	with engaging hobbies that provide a fulfilling counterbalance 
-	to my work. I have a passion for cooking, which allows me to explore 
-	creative recipes and refine my culinary skills, making each meal 
-	a new adventure. Music is another essential aspect of my life, offering 
-	both relaxation and stimulation through various genres that enhance 
-	my everyday experiences. Additionally, I am an avid motorbike rider, 
-	enjoying the thrill and freedom of the open road, which not only rejuvenates 
-	my spirit but also inspires a sense of adventure that permeates 
-	all areas of my life. These activities are crucial for my personal 
-	growth and well-being, enriching my life with joy and balance.
-</p>
-</Layout>
+		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
+			<!-- Origin Story Hero -->
+			<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+				<div class="lg:col-span-5">
+					<div class="border-2 border-[var(--border-ink)] shadow-[7px_7px_0_var(--accent-magenta)] bg-[var(--surface-alt)] overflow-hidden">
+						<img
+							src="/me.jpg"
+							alt="Basant Besra"
+							width={800}
+							height={600}
+							class="w-full aspect-[4/3] object-cover block"
+						/>
+					</div>
+				</div>
+
+				<div class="lg:col-span-7">
+					<span class="caption-box mb-4">ORIGIN STORY</span>
+					<h1 class="text-4xl sm:text-5xl font-bold mb-5 cmyk-title">About Me</h1>
+					<div class="space-y-4 text-[var(--muted)] leading-relaxed">
+						<p>
+							With <strong class="text-[var(--ink)]">9+ years</strong> of experience in software development, I have built across a diverse stack—including <strong class="text-[var(--ink)]">Vue.js</strong> and <strong class="text-[var(--ink)]">React.js</strong> on the front end, <strong class="text-[var(--ink)]">Node.js</strong>, <strong class="text-[var(--ink)]">Laravel</strong>, WordPress, and Drupal on the back end, and <strong class="text-[var(--ink)]">Golang</strong> for high-performance systems and services.
+						</p>
+						<p>
+							Beyond application code, I focus heavily on software architecture, design patterns, and DevOps automation with <strong class="text-[var(--ink)]">Kubernetes</strong> and <strong class="text-[var(--ink)]">Ansible</strong> to streamline deployments and keep production systems resilient and highly available.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Technical Arsenal -->
+			<section>
+				<div class="mb-6">
+					<span class="caption-box mb-3">LOADOUT</span>
+					<h2 class="text-3xl font-bold">Technical Arsenal</h2>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{
+						skillGroups.map((group) => (
+							<div class="comic-card p-6">
+								<h3 class="text-xl font-bold mb-4 text-[var(--accent-cyan)]">
+									{group.category}
+								</h3>
+								<div class="flex flex-wrap gap-2">
+									{group.items.map((item) => (
+										<span class="tag-pill">{item}</span>
+									))}
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- Off-Duty -->
+			<section>
+				<div class="mb-6">
+					<span class="caption-box mb-3">OFF-DUTY</span>
+					<h2 class="text-3xl font-bold">Outside the Terminal</h2>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{
+						hobbies.map((hobby) => (
+							<div class="comic-card p-6">
+								<span class="font-[family-name:var(--font-mono)] text-xs font-semibold text-[var(--accent-magenta)] block mb-2">
+									// {hobby.tag}
+								</span>
+								<h3 class="text-xl font-bold mb-2">{hobby.title}</h3>
+								<p class="text-sm text-[var(--muted)]">{hobby.description}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>

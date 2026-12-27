@@ -1,6 +1,4 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
 import "../styles/global.css";
 
 interface Props {
@@ -10,9 +8,20 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
+const { title, description, image = "/blog-placeholder-1.png" } = Astro.props;
 ---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+	try {
+		var saved = localStorage.getItem("color-scheme");
+		if (saved === "light" || saved === "dark") {
+			document.querySelector('meta[name="color-scheme"]').content = saved;
+		}
+	} catch (e) {}
+</script>
 
 <!-- Google Tag Manager -->
 <script is:inline>
@@ -27,13 +36,12 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 		f.parentNode.insertBefore(j, f);
 	})(window, document, "script", "dataLayer", "GTM-TC3L2Q6H");
 </script>
-<!-- End Google Tag Manager --><!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<!-- End Google Tag Manager -->
+
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
+<!-- Fonts -->
 <link
 	rel="preload"
 	href="/fonts/atkinson-regular.woff"
@@ -47,6 +55,12 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 	as="font"
 	type="font/woff"
 	crossorigin
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+	rel="stylesheet"
 />
 
 <!-- Canonical URL -->
@@ -62,11 +76,11 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={new URL(image, Astro.site)} />

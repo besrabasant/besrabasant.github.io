@@ -4,23 +4,29 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
-	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
-		// Transform string to Date object
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		heroImage: z.string().optional(),
+		tags: z.array(z.string()).default([]),
+		showToc: z.boolean().optional(),
 	}),
 });
 
 const projects = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),
-	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		pubDate: z.coerce.date().optional(),
+		year: z.string().optional(),
+		techStack: z.array(z.string()).default([]),
+		url: z.string().optional(),
+		repo: z.string().optional(),
+		featured: z.boolean().default(false),
+		showToc: z.boolean().optional(),
 	}),
 });
 
