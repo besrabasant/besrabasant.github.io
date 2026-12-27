@@ -1,0 +1,104 @@
+<div
+	id="scroll-progress-bar"
+	aria-hidden="true"
+	class="fixed top-0 left-0 right-0 h-[3px] z-[9995] origin-left scale-x-0 pointer-events-none bg-gradient-to-r from-[var(--accent-cyan)] via-[var(--accent-magenta)] to-[var(--accent-yellow)]"
+></div>
+
+<script>
+	import { animate, onScroll, stagger, steps } from "animejs";
+
+	function initScrollAnimations() {
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const progressBar = document.getElementById("scroll-progress-bar");
+
+		// 1. Scroll-linked top CMYK progress bar
+		if (progressBar) {
+			const updateBar = () => {
+				const max = document.documentElement.scrollHeight - window.innerHeight;
+				const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+				progressBar.style.transform = `scaleX(${pct})`;
+			};
+			updateBar();
+			window.addEventListener("scroll", updateBar, { passive: true });
+			window.addEventListener("resize", updateBar, { passive: true });
+		}
+
+		if (reducedMotion) return;
+
+		// 2. Scroll-linked Hero Parallax (Anime.js v5 onScroll sync)
+		const heroSection = document.querySelector("[data-hero-section]");
+		const heroPanel = document.querySelector("[data-hero-parallax]");
+		if (heroSection && heroPanel) {
+			animate(heroPanel, {
+				translateY: [0, -48],
+				rotate: [1, -1.5],
+				ease: "linear",
+				autoplay: onScroll({
+					target: heroSection as HTMLElement,
+					enter: "top top",
+					leave: "bottom top",
+					sync: 0.25,
+				}),
+			});
+		}
+
+		document.querySelectorAll<HTMLElement>("[data-hero-shard]").forEach((shard, idx) => {
+			if (!heroSection) return;
+			animate(shard, {
+				translateY: [0, idx % 2 === 0 ? -70 : 60],
+				rotate: idx % 2 === 0 ? [12, 28] : [-12, -26],
+				ease: "linear",
+				autoplay: onScroll({
+					target: heroSection as HTMLElement,
+					enter: "top top",
+					leave: "bottom top",
+					sync: 0.3,
+				}),
+			});
+		});
+
+		// 3. Scroll-triggered stepped comic panel reveals
+		const revealTargets = Array.from(
+			document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) .comic-card")
+		);
+
+		if (revealTargets.length > 0) {
+			revealTargets.forEach((el) => {
+				el.style.opacity = "0";
+			});
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const visible = entries
+						.filter((e) => e.isIntersecting)
+						.map((e) => e.target as HTMLElement);
+
+					if (visible.length === 0) return;
+
+					visible.forEach((el) => observer.unobserve(el));
+
+					animate(visible, {
+						opacity: [0, 1],
+						translateY: [34, 0],
+						scale: [0.95, 1],
+						rotate: [-1.2, 0],
+						duration: 380,
+						delay: stagger(70),
+						ease: steps(6),
+						onComplete: () => {
+							visible.forEach((el) => {
+								el.style.transform = "";
+								el.style.opacity = "";
+							});
+						},
+					});
+				},
+				{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+			);
+
+			revealTargets.forEach((el) => observer.observe(el));
+		}
+	}
+
+	initScrollAnimations();
+</script>

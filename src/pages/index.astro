@@ -39,16 +39,18 @@ const stack = [
 
 		<main class="flex-1">
 			<!-- Hero Section: Cinematic Spider-Verse Splash Frame -->
-			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)] comic-panel-cut min-h-[82vh] flex items-center">
+			<section data-hero-section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)] comic-panel-cut min-h-[82vh] flex items-center">
 				<div aria-hidden="true" class="absolute inset-0 hero-atmosphere pointer-events-none"></div>
 				<div aria-hidden="true" class="absolute inset-0 speed-lines pointer-events-none"></div>
 				<div aria-hidden="true" class="absolute inset-0 halftone-vignette opacity-80 pointer-events-none"></div>
 				<!-- Dramatic Dimensional Shards -->
 				<div
+					data-hero-shard
 					aria-hidden="true"
 					class="hidden md:block absolute -top-10 -left-10 w-44 h-44 bg-[var(--accent-magenta)]/20 border-2 border-[var(--accent-magenta)]/50 rotate-12 pointer-events-none"
 				></div>
 				<div
+					data-hero-shard
 					aria-hidden="true"
 					class="hidden md:block absolute bottom-6 right-12 w-28 h-28 bg-[var(--accent-cyan)]/15 border-2 border-[var(--accent-cyan)]/50 -rotate-12 pointer-events-none"
 				></div>
@@ -108,7 +110,7 @@ const stack = [
 						</div>
 
 						<!-- Right: Layered Spider-Verse Comic Cover Panel -->
-						<div class="lg:col-span-5 relative">
+						<div data-hero-parallax class="lg:col-span-5 relative">
 							<!-- Neon Rim-Light Glow -->
 							<div
 								aria-hidden="true"
