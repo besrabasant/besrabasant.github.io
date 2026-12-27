@@ -453,6 +453,84 @@ h1, h2, h3, h4, h5, h6 {
 	box-shadow: 3px 3px 0 #111318;
 }
 
+.comic-speech-bubble {
+	position: relative;
+	background-color: #fffdf7;
+	color: #111318;
+	border: 2.5px solid #111318;
+	border-radius: 1.15rem;
+	padding: 0.85rem 1.1rem;
+	box-shadow: 4px 4px 0 #111318;
+	font-family: var(--font-display);
+	font-size: 0.92rem;
+	line-height: 1.42;
+	transition: transform 120ms steps(2), box-shadow 120ms steps(2);
+}
+
+.group:hover .comic-speech-bubble {
+	transform: translate(-1px, -2px);
+	box-shadow: 5px 6px 0 var(--accent-magenta);
+}
+
+.comic-speech-bubble--cyan {
+	box-shadow: 4px 4px 0 var(--accent-cyan), 4px 4px 0 2px #111318;
+}
+
+.group:hover .comic-speech-bubble--cyan {
+	box-shadow: 5px 6px 0 var(--accent-cyan);
+}
+
+.comic-speech-bubble--yellow {
+	background-color: #fffbeb;
+}
+
+.group:hover .comic-speech-bubble--yellow {
+	box-shadow: 5px 6px 0 var(--accent-yellow);
+}
+
+/* Triangular comic tail pointing up into the panel artwork */
+.comic-speech-bubble::before,
+.comic-speech-bubble::after {
+	content: "";
+	position: absolute;
+	width: 0;
+	height: 0;
+	border-style: solid;
+}
+
+.comic-speech-bubble--tail-left::before {
+	top: -15px;
+	left: 26px;
+	border-width: 0 11px 15px 4px;
+	border-color: transparent transparent #111318 transparent;
+}
+
+.comic-speech-bubble--tail-left::after {
+	top: -11px;
+	left: 28px;
+	border-width: 0 9px 12px 3px;
+	border-color: transparent transparent #fffdf7 transparent;
+}
+
+.comic-speech-bubble--yellow.comic-speech-bubble--tail-left::after,
+.comic-speech-bubble--yellow.comic-speech-bubble--tail-right::after {
+	border-bottom-color: #fffbeb;
+}
+
+.comic-speech-bubble--tail-right::before {
+	top: -15px;
+	right: 26px;
+	border-width: 0 4px 15px 11px;
+	border-color: transparent transparent #111318 transparent;
+}
+
+.comic-speech-bubble--tail-right::after {
+	top: -11px;
+	right: 28px;
+	border-width: 0 3px 12px 9px;
+	border-color: transparent transparent #fffdf7 transparent;
+}
+
 .tag-pill {
 	display: inline-flex;
 	align-items: center;
