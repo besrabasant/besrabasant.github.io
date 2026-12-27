@@ -86,6 +86,16 @@ const { Content } = await render(project);
 					</div>
 				</header>
 
+				{project.data.image && (
+					<img
+						src={project.data.image}
+						alt={project.data.imageAlt}
+						width={1280}
+						height={800}
+						class="w-full h-auto block mb-8 border-2 border-[var(--border-ink)]"
+					/>
+				)}
+
 				<div class="prose">
 					<Content />
 				</div>

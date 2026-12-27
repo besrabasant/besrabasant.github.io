@@ -25,6 +25,8 @@ const projects = defineCollection({
 		techStack: z.array(z.string()).default([]),
 		url: z.string().optional(),
 		repo: z.string().optional(),
+		image: z.string().optional(),
+		imageAlt: z.string().default(''),
 		featured: z.boolean().default(false),
 		showToc: z.boolean().optional(),
 	}),

@@ -23,7 +23,9 @@ const allPosts = (await getCollection("blog")).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 const featuredPosts = allPosts.slice(0, 3);
-const projects = await getCollection("projects");
+const projects = (await getCollection("projects")).sort(
+	(a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0)
+);
 const featuredProject = projects.find((p) => p.data.featured) ?? projects[0];
 
 const stack = [
@@ -306,6 +308,16 @@ const stack = [
 								<ComicActionBurst text="LIVE!" />
 							</div>
 							<span class="caption-box mb-4">FEATURED PROJECT</span>
+							{featuredProject.data.image && (
+								<img
+									src={featuredProject.data.image}
+									alt={featuredProject.data.imageAlt}
+									width={1280}
+									height={800}
+									class="w-full aspect-[16/10] object-cover block mb-5 border-2 border-[var(--border-ink)]"
+									loading="lazy"
+								/>
+							)}
 							<div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
 								<h2 class="text-2xl sm:text-3xl font-bold">{featuredProject.data.title}</h2>
 								{featuredProject.data.year && (
@@ -325,8 +337,13 @@ const stack = [
 								</div>
 							)}
 							<div class="flex flex-wrap gap-3">
-								<a href={`/projects/${featuredProject.id}/`} class="comic-btn comic-btn--primary text-sm">
-									View Case Study →
+								{featuredProject.data.url && (
+									<a href={featuredProject.data.url} target="_blank" rel="noopener noreferrer" class="comic-btn comic-btn--primary text-sm">
+										Try It Live ↗
+									</a>
+								)}
+								<a href={`/projects/${featuredProject.id}/`} class="comic-btn comic-btn--secondary text-sm">
+									How It Works
 								</a>
 								<a href="/projects" class="comic-btn comic-btn--secondary text-sm">
 									All Projects

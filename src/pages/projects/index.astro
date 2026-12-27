@@ -56,6 +56,17 @@ const projects = (await getCollection("projects")).sort(
 									)}
 								</div>
 
+								{project.data.image && (
+									<img
+										src={project.data.image}
+										alt={project.data.imageAlt}
+										width={1280}
+										height={800}
+										class="w-full aspect-[16/10] object-cover block mb-5 border-2 border-[var(--border-ink)]"
+										loading="lazy"
+									/>
+								)}
+
 								<h2 class="text-2xl sm:text-3xl font-bold mb-3">
 									<a href={`/projects/${project.id}/`} class="no-underline text-[var(--ink)] hover:text-[var(--accent-cyan)]">
 										{project.data.title}

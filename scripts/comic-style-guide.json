@@ -27,8 +27,8 @@
   "artDirection": [
     "one frame of a modern stylised 3D animated feature film: sculpted forms, cinematic lighting, no outlines",
     "painterly, blocky backgrounds that fade into pale haze with distance",
-    "two main hues, muted colour, about a third of the frame near black",
-    "crisp gloss on steel, glass, cars and wet ground; satin or matte skin and clothes",
+    "two main hues, one strong key light, deep cool shadow over at least a third of the frame, with faces and key objects still clearly readable at small size",
+    "mostly matte surfaces, with a small amount of crisp gloss only on metal, glass and wet surfaces; skin, hair, clothes, walls, wood and cardboard stay matte",
     "mostly wide shots with a small figure in a big detailed place, with occasional close-ups",
     "a large dark foreground shape for depth",
     "understated, thoughtful acting, mouth closed, no grin",
@@ -36,6 +36,7 @@
   ],
   "constraints": [
     "NO text, letters, numbers, speech bubbles, or watermarks inside the image",
+    "NO heavy gloss: no mirror floors, shiny skin, bloom or lens flare",
     "NO neon magenta wash, bloom, lens blur, or holograms",
     "NO flat 2D illustration or heavy ink outlines",
     "NO posters, masks, superheroes, spiders or web patterns",

@@ -24,8 +24,9 @@ for c in range(3):
     f=gaussian_filter(im[...,c]*wt,14)/np.maximum(gaussian_filter(wt,14),1e-3); bg[...,c]=im[...,c]*wt+f*m
 lum=bg@np.array([.3,.59,.11])
 hi=np.clip((lum-.10)/.9,0,1)
-red=shift(hi,(1,-6))[...,None]*np.array([1.,.10,.22]); cyan=shift(hi,(-1,6))[...,None]*np.array([.04,.72,1.])
-split=np.maximum(bg,np.maximum(red,cyan)*.88)
+# ghosts appear only where the shifted light differs, so flat bright areas keep their colour
+red=np.clip(shift(hi,(1,-6))-hi,0,1)[...,None]*np.array([1.,.10,.22]); cyan=np.clip(shift(hi,(-1,6))-hi,0,1)[...,None]*np.array([.04,.72,1.])
+split=np.clip(bg+np.maximum(red,cyan)*.8,0,1)
 sub=im.copy(); sub[...,0]=shift(im[...,0],(0,-1),order=1,mode='nearest'); sub[...,2]=shift(im[...,2],(0,1),order=1,mode='nearest')
 o=sub*m[...,None]+split*(1-m[...,None])
 L=gaussian_filter(o@np.array([.3,.59,.11]),2.5)
@@ -34,8 +35,8 @@ dot=(np.cos(2*np.pi*u)+np.cos(2*np.pi*v))/2
 hat=np.cos(2*np.pi*(X*np.cos(np.deg2rad(62))+Y*np.sin(np.deg2rad(62)))/6.)
 band=lambda x,lo,hi,s:1/(1+np.exp(-(x-lo)/s))*1/(1+np.exp((x-hi)/s))
 gy,gx=np.gradient(gaussian_filter(L,5)); edge=np.clip(np.hypot(gx,gy)/.008,0,1); edge=gaussian_filter(edge,5)
-wd=band(L,.36,.9,.05); wh=band(L,.09,.36,.04)*edge
-k=(.6*m+1.0*(1-m))
+wd=band(L,.5,.92,.04); wh=band(L,.09,.36,.04)*edge
+kd=1-m; kh=.25*m+1.0*(1-m)  # no dots on the subject, so skin stays clean
 d=np.clip(dot*3,-1,1); g=np.clip(hat*2.5,-1,1)
-o=o*(1+(.055*k*wd*d+.17*k*wh*g)[...,None])
+o=o*(1+(.07*kd*wd*d+.15*kh*wh*g)[...,None])
 Image.fromarray((np.clip(o,0,1)*255).astype('uint8')).save(out,quality=92)

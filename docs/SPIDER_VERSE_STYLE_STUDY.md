@@ -2,7 +2,7 @@
 
 **This is the base visual reference for besrabasant.com.** Both the comic panels and the website design follow it. If another file disagrees with it on style, this one wins.
 
-**Status (2026-12-27):** Basant asked for the full strip after seeing four test panels. All nine panels, the hero and the OG card were redrawn this way and he approved publishing them. The wider website has not been restyled yet.
+**Status (2026-12-27):** the relit version of the strip (deep shadows, a little gloss) follows three test panels Basant approved, and he approved publishing it. The wider website has not been restyled yet.
 
 Based on published crew interviews and on close viewing of 11 official frames (10 from *Into*, 1 from *Across*). "Observed" marks our own reading of the frames, not a crew statement.
 
@@ -42,7 +42,7 @@ Basant supplied the trailer as the main reference (local file in the repo root, 
 - **Framing layers:** big dark foreground shapes (car, shoulder, door) push the eye to the middle.
 - **Empty space:** some shots place the figure on one flat sky colour with nothing else.
 - **Air:** distant buildings fade to pale haze; painted, blocky brush shapes simplify with distance.
-- **Gloss:** wet streets, cars and glass carry it; skin and clothes are satin or matte.
+- **Gloss in the film:** wet streets, cars and glass carry it; skin and clothes are satin or matte. Our panels use only a little of this (see the light and finish rule below).
 - **Acting:** understated. Worry, tiredness and thought far more than grins.
 - **Captions:** small yellow boxes, black border, slanted black capitals, placed beside the head like an object in the scene.
 - **Alarm moment:** the scene's natural colours drain into pure red and blue in about a quarter of a second, with a few small wiggles and short lines from the frame edge.
@@ -75,7 +75,7 @@ The title starts as one word printed several times in pink, white and periwinkle
 ### What this means for the nine panels
 | Panel | Shot | Light |
 | --- | --- | --- |
-| Where it started | Wide bedroom, small figure at desk | Hazy late afternoon |
+| Where it started | Wide bedroom, small figure at desk | Late night, one warm lamp |
 | Both sides | Cutaway machine, tiny figure for scale | Teal against orange |
 | Fast & calm | High wide view of a sorting hall | Pale morning haze |
 | Cloud & AI | Medium, over a robot's shoulder | Cool server blue, warm lamp |
@@ -90,17 +90,17 @@ The title starts as one word printed several times in pink, white and periwinkle
 
 1. **References:** attach the 3D character sheet and both style frames in `scripts/comic/`. `public/comic/character-hero.jpg` is a flat drawing and pulls results back to 2D.
 2. **Clean scene:** vary shot size and time of day across the strip, with understated acting and simple painted backgrounds that fade with distance. Use simplified sculpted planes, expressive eyes and hands, a warm or cool key light with a contrasting second light, near-black shadows, wide lens, everything in focus.
-3. **Gloss:** crisp, hard-edged highlights on metal, glass, lenses, cars and wet surfaces; satin or matte skin and clothes. No bloom.
-4. **Print pass:** fine dots in the lights, fine hatching where light turns to shadow, and red/cyan/blue offset in the background only. The face stays clean.
+3. **Light and finish:** one strong key light and deep cool shadow over at least a third of the frame, but keep faces and key objects readable at 350px wide. Surfaces are mostly matte, with a little crisp gloss only on metal, glass and wet surfaces. Skin, hair, clothes, walls and wood stay matte.
+4. **Print pass:** dots only in the bright parts of the background, never on skin; fine hatching where light turns to shadow; red/cyan offset only at background edges, so white light stays white.
 5. **Graphic accents:** one or two at most.
 
-**Pipeline (`scripts/comic/draw-panel.sh`):** image model renders a clean 3D scene from the 3D character sheet; image model makes a white-on-black matte of the subject; `printpass.py` adds the print effects in code (red/cyan ghosts 6px either side on the background only, faint 5px dots in the lights, hatching only at shadow edges). Working files are kept locally, not in git, in `public/_references/panels-final/`.
+**Pipeline (`scripts/comic/draw-panel.sh`):** image model renders a clean 3D scene from the 3D character sheet; image model makes a white-on-black matte of the subject; `printpass.py` adds the print effects in code (red/cyan ghosts 6px either side on the background only, faint 5px dots in the bright background only, hatching only at shadow edges). Working files are kept locally, not in git, in `public/_references/panels-relit/`.
 
 **Basant's decisions so far**
 - Neon art looked too AI-generated; beige newsprint and flat magenta/cyan art did not feel like Spider-Verse.
 - One consistent look for the whole strip. A Mumbattan-style test panel looked out of place.
 - A neon magenta kitchen close-up with a big grin also looked out of place beside the calmer trailer-based panels. Draw new panels with approved ones attached as style references (`scripts/comic/style-ref-*.jpg`), so they all look like one film.
-- Add some glossiness.
+- Gloss went back and forth: full gloss was too much and fully matte was too flat. **Approved balance: deep shadows with a small amount of gloss on metal, glass and wet surfaces only.**
 - No panel numbers in captions.
 - No Spider-Man characters, masks, webs or phrasing in the art. Dialogue stays in HTML, never in the image.
 

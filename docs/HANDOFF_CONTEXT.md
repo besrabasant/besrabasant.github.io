@@ -44,7 +44,7 @@ This document captures the full architecture, design system, comic illustration 
 - **Site hero:** `public/comic/hero-ink.jpg` (same style as the panels; the filename is historical) is used on the homepage, About page and OG card.
 - **Panel style:** frames from one stylised 3D animated film, with print effects added afterwards by `scripts/comic/printpass.py`. Run the whole process with `scripts/comic/draw-panel.sh`. Rules: `docs/SPIDER_VERSE_STYLE_STUDY.md` and `scripts/comic-style-guide.json`.
 - **Current Comic Strip (`src/pages/about.astro`):** 9 illustrated panels (`3x3` desktop), `public/comic/panel-1.jpg` to `panel-9.jpg`:
-  1. Afternoon bedroom desk. 2. Shop screen and the machine hall behind it. 3. Parcel sorting hall. 4. Server room with robots. 5. Long staircase. 6. Kitchen close-up. 7. Armchair and headphones. 8. Ride in the rain. 9. Rooftop chai at dawn.
+  1. Late-night bedroom desk. 2. Shop screen and the machine hall behind it. 3. Parcel sorting hall. 4. Server room with robots. 5. Long staircase. 6. Kitchen close-up. 7. Armchair and headphones. 8. Ride in the rain. 9. Rooftop chai at dawn.
   - Captions carry titles only, with no panel numbers.
 
 ## 5. Key Files Map
