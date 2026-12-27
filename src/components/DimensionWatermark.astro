@@ -1,0 +1,21 @@
+---
+interface Props {
+	code?: string;
+	universe?: string;
+}
+
+const { code = "E-40B", universe = "ARCHITECT-VERSE" } = Astro.props;
+---
+
+<div
+	class="dimension-watermark pointer-events-none select-none inline-flex items-center gap-2.5 px-3 py-1.5 border-2 border-[var(--border-ink)] bg-[var(--surface)]/85 backdrop-blur-sm shadow-[4px_4px_0_var(--accent-magenta)]"
+	aria-hidden="true"
+>
+	<span class="font-[family-name:var(--font-comic)] text-xl tracking-wider text-[var(--accent-cyan)] drop-shadow-[-1.5px_0_var(--accent-magenta)]">
+		{code}
+	</span>
+	<span class="w-[2px] h-4 bg-[var(--border-ink)]"></span>
+	<span class="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest text-[var(--muted)]">
+		{universe}
+	</span>
+</div>
