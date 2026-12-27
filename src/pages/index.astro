@@ -41,46 +41,100 @@ const stack = [
 			<!-- Hero Section -->
 			<section class="relative overflow-hidden border-b-2 border-[var(--border-ink)] bg-[var(--surface)]">
 				<SpiderVerseHeroBg />
-				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
-					<div class="max-w-3xl">
-						<div class="flex flex-wrap items-center gap-3 mb-6">
-							<button
-								type="button"
-								id="spider-sense-badge"
-								class="caption-box cursor-pointer hover:bg-[var(--accent-cyan)] transition-colors"
-								title="Click to cycle dimension status"
-							>
-								EARTH-40BEARS // FULL-STACK &amp; DEVOPS
-							</button>
-							<span class="sfx-sticker playful-wiggle">THWIP!</span>
+				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
+					<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+						<!-- Left: Headline & CTAs -->
+						<div class="lg:col-span-7">
+							<div class="flex flex-wrap items-center gap-3 mb-6">
+								<button
+									type="button"
+									id="spider-sense-badge"
+									class="caption-box cursor-pointer hover:bg-[var(--accent-cyan)] transition-colors"
+									title="Click to cycle dimension status"
+								>
+									EARTH-40BEARS // FULL-STACK &amp; DEVOPS
+								</button>
+								<span class="sfx-sticker playful-wiggle">THWIP!</span>
+							</div>
+
+							<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 cmyk-title leading-[1.05]">
+								Hello, I am <br />
+								<span class="relative inline-block">
+									<span class="relative z-10">Basant Besra.</span>
+									<span
+										aria-hidden="true"
+										class="absolute left-0 right-0 bottom-1 h-3 sm:h-4 bg-[var(--accent-yellow)]/75 -z-0 -rotate-1"
+									></span>
+								</span>
+							</h1>
+
+							<p class="text-lg sm:text-2xl text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
+								Full-stack developer &amp; DevOps engineer crafting fast, resilient web systems — currently building at{" "}
+								<a
+									href="https://40bears.com"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="font-bold text-[var(--accent-cyan)] underline decoration-2 underline-offset-4 hover:text-[var(--accent-magenta)]"
+								>
+									40Bears Tech Corp
+								</a>.
+							</p>
+
+							<div class="flex flex-wrap items-center gap-4">
+								<a href="/blog" class="comic-btn comic-btn--primary">
+									Read the Blog <span aria-hidden="true">→</span>
+								</a>
+								<a href="/projects" class="comic-btn comic-btn--secondary">
+									Explore Projects
+								</a>
+								<a href="/about" class="font-[family-name:var(--font-mono)] text-sm font-semibold underline underline-offset-4 hover:text-[var(--accent-cyan)] px-2 py-2">
+									Origin Story
+								</a>
+							</div>
 						</div>
 
-						<h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 cmyk-title">
-							Hello, I am <br class="hidden sm:inline" />Basant Besra.
-						</h1>
+						<!-- Right: Layered Comic Dossier Card -->
+						<div class="lg:col-span-5 relative">
+							<!-- Offset Cyan/Magenta Backdrop Layer -->
+							<div
+								aria-hidden="true"
+								class="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)]"
+							></div>
+							<div class="relative comic-card p-4 sm:p-5 rotate-1 hover:rotate-0 transition-transform">
+								<div class="flex items-center justify-between gap-2 mb-3">
+									<span class="caption-box text-[11px]">PROFILE // 10+ YRS XP</span>
+									<span class="sfx-sticker sfx-sticker--cyan text-xs">ZAP!</span>
+								</div>
 
-						<p class="text-lg sm:text-2xl text-[var(--muted)] mb-8 max-w-2xl leading-relaxed">
-							A full-stack developer and DevOps engineer building resilient web systems, currently at{" "}
-							<a
-								href="https://40bears.com"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="font-bold text-[var(--accent-cyan)] underline decoration-2 underline-offset-4 hover:text-[var(--accent-magenta)]"
-							>
-								40Bears Tech Corp
-							</a>.
-						</p>
+								<div class="relative border-2 border-[var(--border-ink)] overflow-hidden bg-[var(--surface-alt)] mb-4">
+									<img
+										src="/me.jpg"
+										alt="Basant Besra"
+										width={640}
+										height={420}
+										class="w-full aspect-[16/10] object-cover block"
+									/>
+									<div
+										aria-hidden="true"
+										class="absolute inset-0 halftone-bg opacity-35 pointer-events-none"
+									></div>
+								</div>
 
-						<div class="flex flex-wrap items-center gap-4">
-							<a href="/blog" class="comic-btn comic-btn--primary">
-								Read the Blog <span aria-hidden="true">→</span>
-							</a>
-							<a href="/projects" class="comic-btn comic-btn--secondary">
-								Explore Projects
-							</a>
-							<a href="/about" class="font-[family-name:var(--font-mono)] text-sm font-semibold underline underline-offset-4 hover:text-[var(--accent-cyan)] px-2 py-2">
-								Origin Story
-							</a>
+								<div class="grid grid-cols-2 gap-2 font-[family-name:var(--font-mono)] text-xs">
+									<div class="p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)]">
+										<span class="text-[var(--muted)] block text-[10px]">ROLE</span>
+										<strong class="text-[var(--ink)]">Full-Stack &amp; DevOps</strong>
+									</div>
+									<div class="p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)]">
+										<span class="text-[var(--muted)] block text-[10px]">UNIVERSE</span>
+										<strong class="text-[var(--accent-magenta)]">40Bears Tech</strong>
+									</div>
+									<div class="col-span-2 p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)] flex items-center justify-between">
+										<span class="text-[var(--muted)]">LOADOUT</span>
+										<strong class="text-[var(--accent-cyan)]">Go · TS · React · K8s</strong>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
