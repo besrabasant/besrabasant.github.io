@@ -4,6 +4,7 @@ import BaseHead from "../../components/BaseHead.astro";
 import Footer from "../../components/Footer.astro";
 import GtmBody from "../../components/GtmBody.astro";
 import Header from "../../components/Header.astro";
+import SpiderWebCorner from "../../components/SpiderWebCorner.astro";
 import { SITE_TITLE } from "../../consts";
 
 const projects = (await getCollection("projects")).sort(
@@ -23,7 +24,10 @@ const projects = (await getCollection("projects")).sort(
 		<GtmBody />
 		<Header />
 
-		<main class="flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+		<main class="relative flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+			<div class="hidden md:block absolute top-0 right-4 pointer-events-none opacity-80">
+				<SpiderWebCorner />
+			</div>
 			<div class="mb-10">
 				<span class="caption-box mb-3">CASE FILES</span>
 				<h1 class="text-4xl sm:text-5xl font-bold mb-3 cmyk-title">Projects</h1>

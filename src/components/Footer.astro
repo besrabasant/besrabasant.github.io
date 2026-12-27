@@ -1,4 +1,5 @@
 ---
+import ComicBarcodeStamp from "./ComicBarcodeStamp.astro";
 import SocialLinks from "./SocialLinks.astro";
 import { SITE_TITLE } from "../consts";
 const today = new Date();
@@ -14,6 +15,9 @@ const today = new Date();
 				Built with Astro 7 · <a href="/rss.xml" class="underline hover:text-[var(--accent-cyan)]">RSS Feed</a>
 			</p>
 		</div>
-		<SocialLinks />
+		<div class="flex flex-wrap items-center justify-center gap-5">
+			<ComicBarcodeStamp />
+			<SocialLinks />
+		</div>
 	</div>
 </footer>

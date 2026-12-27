@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 import GtmBody from "../../components/GtmBody.astro";
 import Header from "../../components/Header.astro";
+import SpiderWebCorner from "../../components/SpiderWebCorner.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 import { getReadingTime } from "../../lib/readingTime";
 
@@ -26,7 +27,10 @@ const allTags = Array.from(
 		<GtmBody />
 		<Header />
 
-		<main class="flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+		<main class="relative flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+			<div class="hidden md:block absolute top-0 right-4 pointer-events-none opacity-80">
+				<SpiderWebCorner />
+			</div>
 			<div class="mb-10">
 				<div class="flex flex-wrap items-center gap-3 mb-3">
 					<span class="caption-box">ENGINEERING LOG</span>

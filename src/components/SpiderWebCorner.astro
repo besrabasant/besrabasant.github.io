@@ -1,0 +1,40 @@
+---
+interface Props {
+	flip?: boolean;
+}
+
+const { flip = false } = Astro.props;
+---
+
+<svg
+	class={`spider-web-corner pointer-events-none select-none ${flip ? "-scale-x-100" : ""}`}
+	viewBox="0 0 180 180"
+	fill="none"
+	xmlns="http://www.w3.org/2000/svg"
+	aria-hidden="true"
+>
+	<!-- Cyan & Magenta CMYK offset webs -->
+	<g opacity="0.45" transform="translate(-2,-1)" stroke="var(--accent-cyan)" stroke-width="1.5">
+		<path d="M180 0 L0 0 M180 0 L15 55 M180 0 L55 110 M180 0 L115 155 M180 0 L180 180" />
+		<path d="M130 0 Q135 28 118 48 Q95 72 68 78" />
+		<path d="M85 0 Q92 48 68 82 Q42 115 10 128" />
+	</g>
+	<g opacity="0.45" transform="translate(2,1)" stroke="var(--accent-magenta)" stroke-width="1.5">
+		<path d="M180 0 L0 0 M180 0 L15 55 M180 0 L55 110 M180 0 L115 155 M180 0 L180 180" />
+		<path d="M130 0 Q135 28 118 48 Q95 72 68 78" />
+		<path d="M85 0 Q92 48 68 82 Q42 115 10 128" />
+	</g>
+	<!-- Core ink web -->
+	<g stroke="var(--border-ink)" stroke-width="2">
+		<path d="M180 0 L0 0 M180 0 L15 55 M180 0 L55 110 M180 0 L115 155 M180 0 L180 180" />
+		<path d="M130 0 Q135 28 118 48 Q95 72 68 78" />
+		<path d="M85 0 Q92 48 68 82 Q42 115 10 128" />
+	</g>
+</svg>
+
+<style>
+	.spider-web-corner {
+		width: 140px;
+		height: 140px;
+	}
+</style>
