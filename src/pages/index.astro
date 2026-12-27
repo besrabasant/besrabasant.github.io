@@ -39,12 +39,21 @@ const stack = [
 
 		<main class="flex-1">
 			<!-- Hero Section: Cinematic Spider-Verse Splash Frame -->
-			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)] comic-panel-cut">
+			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)] comic-panel-cut min-h-[82vh] flex items-center">
 				<div aria-hidden="true" class="absolute inset-0 hero-atmosphere pointer-events-none"></div>
 				<div aria-hidden="true" class="absolute inset-0 speed-lines pointer-events-none"></div>
-				<div aria-hidden="true" class="absolute inset-0 halftone-vignette opacity-70 pointer-events-none"></div>
+				<div aria-hidden="true" class="absolute inset-0 halftone-vignette opacity-80 pointer-events-none"></div>
+				<!-- Dramatic Dimensional Shards -->
+				<div
+					aria-hidden="true"
+					class="hidden md:block absolute -top-10 -left-10 w-44 h-44 bg-[var(--accent-magenta)]/20 border-2 border-[var(--accent-magenta)]/50 rotate-12 pointer-events-none"
+				></div>
+				<div
+					aria-hidden="true"
+					class="hidden md:block absolute bottom-6 right-12 w-28 h-28 bg-[var(--accent-cyan)]/15 border-2 border-[var(--accent-cyan)]/50 -rotate-12 pointer-events-none"
+				></div>
 				<SpiderVerseHeroBg />
-				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-24 sm:pb-28">
+				<div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pt-20 sm:pb-28">
 					<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 						<!-- Left: Movie Title Card & Narrative Box -->
 						<div class="lg:col-span-7">
@@ -60,7 +69,7 @@ const stack = [
 								<span class="sfx-sticker playful-wiggle cursor-pointer">THWIP!</span>
 							</div>
 
-							<h1 class="text-5xl sm:text-6xl lg:text-[5rem] font-bold uppercase tracking-tight mb-6 cmyk-title leading-[0.98] -skew-x-2">
+							<h1 class="text-5xl sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-tight mb-6 cmyk-title cmyk-drama-anim leading-[0.96] -skew-x-3">
 								Hello, I am <br />
 								<span class="relative inline-block">
 									<span class="relative z-10">Basant Besra.</span>
