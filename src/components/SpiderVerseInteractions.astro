@@ -1,4 +1,6 @@
 <script>
+	import { animate } from "animejs";
+
 	function initSpiderVerseInteractions() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const sfxWords = ["THWIP!", "POW!", "SNAP!", "BOOM!", "KRAK!", "WHOOSH!"];
@@ -19,62 +21,21 @@
 					(window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
 				if (!Ctx) return null;
 				if (!audioCtx) audioCtx = new Ctx();
-				if (audioCtx.state === "suspended") audioCtx.resume();
-				audioUnlocked = audioCtx.state === "running" || audioUnlocked;
+				if (audioCtx.state === "suspended") {
+					audioCtx.resume().then(() => {
+						if (audioCtx && audioCtx.state === "running") audioUnlocked = true;
+					});
+				}
+				if (audioCtx.state === "running") audioUnlocked = true;
 				return audioCtx;
 			} catch {
 				return null;
 			}
 		}
 
-		function playDimensionGlitchSound() {
-			if (reducedMotion || !audioUnlocked || document.visibilityState !== "visible") return;
-			const ctx = ensureAudio();
-			if (!ctx || ctx.state !== "running") return;
-
-			const now = ctx.currentTime;
-			const master = ctx.createGain();
-			master.gain.setValueAtTime(0.08, now);
-			master.connect(ctx.destination);
-
-			// 3 rapid micro-stutter bursts like a Spider-Verse dimensional glitch
-			[0, 0.045, 0.095].forEach((offset, i) => {
-				const t = now + offset;
-				const noise = ctx.createBufferSource();
-				noise.buffer = getNoiseBuffer(ctx);
-				const filter = ctx.createBiquadFilter();
-				filter.type = "bandpass";
-				filter.frequency.setValueAtTime(i === 1 ? 3200 : 1700, t);
-				filter.Q.value = 3.5;
-
-				const gain = ctx.createGain();
-				gain.gain.setValueAtTime(0.75, t);
-				gain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
-
-				noise.connect(filter);
-				filter.connect(gain);
-				gain.connect(master);
-				noise.start(t);
-				noise.stop(t + 0.03);
-
-				// Subtle metallic/tape-tear pitch blip
-				const blip = ctx.createOscillator();
-				const blipGain = ctx.createGain();
-				blip.type = "triangle";
-				blip.frequency.setValueAtTime(i === 1 ? 140 : 480, t);
-				blip.frequency.exponentialRampToValueAtTime(i === 1 ? 520 : 110, t + 0.022);
-				blipGain.gain.setValueAtTime(0.35, t);
-				blipGain.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
-				blip.connect(blipGain);
-				blipGain.connect(master);
-				blip.start(t);
-				blip.stop(t + 0.028);
-			});
-		}
-
 		function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
 			if (noiseBuffer) return noiseBuffer;
-			const length = Math.floor(ctx.sampleRate * 0.25);
+			const length = Math.floor(ctx.sampleRate * 0.3);
 			const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
 			const data = buffer.getChannelData(0);
 			for (let i = 0; i < length; i++) {
@@ -84,100 +45,139 @@
 			return buffer;
 		}
 
-		function playMovieComicSound(word: string) {
-			try {
-				const Ctx =
-					window.AudioContext ||
-					(window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-				if (!Ctx) return;
-				if (!audioCtx) audioCtx = new Ctx();
-				if (audioCtx.state === "suspended") audioCtx.resume();
+		function playDimensionGlitchSound() {
+			if (reducedMotion || document.visibilityState !== "visible") return;
+			const ctx = ensureAudio();
+			if (!ctx || !audioUnlocked) return;
 
-				const ctx = audioCtx;
-				const now = ctx.currentTime;
-				const master = ctx.createGain();
-				master.gain.setValueAtTime(0.24, now);
-				master.connect(ctx.destination);
+			const now = ctx.currentTime;
+			const master = ctx.createGain();
+			master.gain.setValueAtTime(0.26, now);
+			master.connect(ctx.destination);
 
-				// Noise source for physical paper/air/web texture
+			// 4 crisp tape-tear / dimensional stutter bursts over ~180ms
+			const bursts = [
+				{ offset: 0, freq: 2400, dur: 0.038, pitch: 440 },
+				{ offset: 0.048, freq: 950, dur: 0.032, pitch: 180 },
+				{ offset: 0.092, freq: 3400, dur: 0.042, pitch: 620 },
+				{ offset: 0.145, freq: 1400, dur: 0.035, pitch: 120 },
+			];
+
+			bursts.forEach((b) => {
+				const t = now + b.offset;
 				const noise = ctx.createBufferSource();
 				noise.buffer = getNoiseBuffer(ctx);
+
 				const filter = ctx.createBiquadFilter();
-				const noiseGain = ctx.createGain();
+				filter.type = "bandpass";
+				filter.frequency.setValueAtTime(b.freq, t);
+				filter.Q.value = 2.4;
+
+				const gain = ctx.createGain();
+				gain.gain.setValueAtTime(0.95, t);
+				gain.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
+
 				noise.connect(filter);
-				filter.connect(noiseGain);
-				noiseGain.connect(master);
+				filter.connect(gain);
+				gain.connect(master);
+				noise.start(t);
+				noise.stop(t + b.dur + 0.005);
 
-				if (word === "THWIP!" || word === "WHOOSH!") {
-					// Physical web-shooter snap: tight pressurized air/silk burst + subtle mechanical click
-					filter.type = "bandpass";
-					filter.frequency.setValueAtTime(1400, now);
-					filter.frequency.exponentialRampToValueAtTime(4200, now + 0.045);
-					filter.Q.value = 1.8;
+				// Crunchy low-mid pitch tear
+				const osc = ctx.createOscillator();
+				const oscGain = ctx.createGain();
+				osc.type = "sawtooth";
+				osc.frequency.setValueAtTime(b.pitch, t);
+				osc.frequency.exponentialRampToValueAtTime(b.pitch * 0.45, t + b.dur);
+				oscGain.gain.setValueAtTime(0.28, t);
+				oscGain.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
+				osc.connect(oscGain);
+				oscGain.connect(master);
+				osc.start(t);
+				osc.stop(t + b.dur + 0.005);
+			});
+		}
 
-					noiseGain.gain.setValueAtTime(0.01, now);
-					noiseGain.gain.linearRampToValueAtTime(0.95, now + 0.008);
-					noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+		function playMovieComicSound(word: string) {
+			const ctx = ensureAudio();
+			if (!ctx) return;
 
-					noise.start(now);
-					noise.stop(now + 0.1);
+			const now = ctx.currentTime;
+			const master = ctx.createGain();
+			master.gain.setValueAtTime(0.26, now);
+			master.connect(ctx.destination);
 
-					// Subtle mechanical click transient
-					const clickOsc = ctx.createOscillator();
-					const clickGain = ctx.createGain();
-					clickOsc.type = "sine";
-					clickOsc.frequency.setValueAtTime(320, now);
-					clickOsc.frequency.exponentialRampToValueAtTime(95, now + 0.025);
-					clickGain.gain.setValueAtTime(0.45, now);
-					clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-					clickOsc.connect(clickGain);
-					clickGain.connect(master);
-					clickOsc.start(now);
-					clickOsc.stop(now + 0.035);
-				} else if (word === "POW!" || word === "BOOM!" || word === "KRAK!") {
-					// Movie punch / comic impact: deep sub-bass body thud + crisp leather/paper crack
-					const sub = ctx.createOscillator();
-					const subGain = ctx.createGain();
-					sub.type = "sine";
-					sub.frequency.setValueAtTime(135, now);
-					sub.frequency.exponentialRampToValueAtTime(36, now + 0.14);
-					subGain.gain.setValueAtTime(1.0, now);
-					subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-					sub.connect(subGain);
-					subGain.connect(master);
-					sub.start(now);
-					sub.stop(now + 0.17);
+			const noise = ctx.createBufferSource();
+			noise.buffer = getNoiseBuffer(ctx);
+			const filter = ctx.createBiquadFilter();
+			const noiseGain = ctx.createGain();
+			noise.connect(filter);
+			filter.connect(noiseGain);
+			noiseGain.connect(master);
 
-					filter.type = "lowpass";
-					filter.frequency.setValueAtTime(1800, now);
-					filter.frequency.exponentialRampToValueAtTime(320, now + 0.09);
-					noiseGain.gain.setValueAtTime(0.85, now);
-					noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-					noise.start(now);
-					noise.stop(now + 0.11);
-				} else {
-					// Crisp comic page / ink SNAP!
-					filter.type = "highpass";
-					filter.frequency.setValueAtTime(1600, now);
-					noiseGain.gain.setValueAtTime(0.8, now);
-					noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-					noise.start(now);
-					noise.stop(now + 0.045);
+			if (word === "THWIP!" || word === "WHOOSH!") {
+				filter.type = "bandpass";
+				filter.frequency.setValueAtTime(1400, now);
+				filter.frequency.exponentialRampToValueAtTime(4200, now + 0.045);
+				filter.Q.value = 1.8;
 
-					const tap = ctx.createOscillator();
-					const tapGain = ctx.createGain();
-					tap.type = "sine";
-					tap.frequency.setValueAtTime(210, now);
-					tap.frequency.exponentialRampToValueAtTime(75, now + 0.03);
-					tapGain.gain.setValueAtTime(0.5, now);
-					tapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-					tap.connect(tapGain);
-					tapGain.connect(master);
-					tap.start(now);
-					tap.stop(now + 0.04);
-				}
-			} catch {
-				// Ignore audio errors if blocked by browser policy
+				noiseGain.gain.setValueAtTime(0.01, now);
+				noiseGain.gain.linearRampToValueAtTime(0.95, now + 0.008);
+				noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+				noise.start(now);
+				noise.stop(now + 0.1);
+
+				const clickOsc = ctx.createOscillator();
+				const clickGain = ctx.createGain();
+				clickOsc.type = "sine";
+				clickOsc.frequency.setValueAtTime(320, now);
+				clickOsc.frequency.exponentialRampToValueAtTime(95, now + 0.025);
+				clickGain.gain.setValueAtTime(0.45, now);
+				clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+				clickOsc.connect(clickGain);
+				clickGain.connect(master);
+				clickOsc.start(now);
+				clickOsc.stop(now + 0.035);
+			} else if (word === "POW!" || word === "BOOM!" || word === "KRAK!") {
+				const sub = ctx.createOscillator();
+				const subGain = ctx.createGain();
+				sub.type = "sine";
+				sub.frequency.setValueAtTime(135, now);
+				sub.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+				subGain.gain.setValueAtTime(1.0, now);
+				subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+				sub.connect(subGain);
+				subGain.connect(master);
+				sub.start(now);
+				sub.stop(now + 0.17);
+
+				filter.type = "lowpass";
+				filter.frequency.setValueAtTime(1800, now);
+				filter.frequency.exponentialRampToValueAtTime(320, now + 0.09);
+				noiseGain.gain.setValueAtTime(0.85, now);
+				noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+				noise.start(now);
+				noise.stop(now + 0.11);
+			} else {
+				filter.type = "highpass";
+				filter.frequency.setValueAtTime(1600, now);
+				noiseGain.gain.setValueAtTime(0.8, now);
+				noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+				noise.start(now);
+				noise.stop(now + 0.045);
+
+				const tap = ctx.createOscillator();
+				const tapGain = ctx.createGain();
+				tap.type = "sine";
+				tap.frequency.setValueAtTime(210, now);
+				tap.frequency.exponentialRampToValueAtTime(75, now + 0.03);
+				tapGain.gain.setValueAtTime(0.5, now);
+				tapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+				tap.connect(tapGain);
+				tapGain.connect(master);
+				tap.start(now);
+				tap.stop(now + 0.04);
 			}
 		}
 
@@ -186,7 +186,6 @@
 			const palette = colors[Math.floor(Math.random() * colors.length)];
 			const tilt = Math.floor(Math.random() * 28) - 14;
 
-			// 1. Expanding CMYK impact ring
 			const ring = document.createElement("span");
 			ring.className = "sfx-impact-ring";
 			ring.style.left = `${x}px`;
@@ -194,7 +193,6 @@
 			document.body.appendChild(ring);
 			setTimeout(() => ring.remove(), 420);
 
-			// 2. Jagged comic starburst + SFX word
 			const el = document.createElement("span");
 			el.textContent = word;
 			el.className = "sfx-burst-popup";
@@ -206,6 +204,14 @@
 			document.body.appendChild(el);
 			setTimeout(() => el.remove(), 560);
 		}
+
+		// Unlock audio on first user gesture
+		const unlock = () => {
+			audioUnlocked = true;
+			ensureAudio();
+		};
+		window.addEventListener("pointerdown", unlock, { once: true });
+		window.addEventListener("keydown", unlock, { once: true });
 
 		document.addEventListener("click", (e) => {
 			audioUnlocked = true;
@@ -230,22 +236,59 @@
 			const y = e.clientY || rect.top + rect.height / 2;
 
 			if (target.closest("#spider-sense-badge, .cmyk-drama-anim")) {
-				playDimensionGlitchSound();
+				triggerGlitch();
 			} else {
 				playMovieComicSound(word);
 			}
 			spawnComicImpact(x, y, word);
 		});
 
-		// Sync subtle dimensional glitch sound with the hero title's cmyk-drama glitch cycle
-		const glitchTitle = document.querySelector(".cmyk-drama-anim");
+		// Synced visual + audio dimensional glitch on hero title
+		const glitchTitle = document.querySelector<HTMLElement>(".cmyk-drama-anim");
+		function triggerGlitch() {
+			if (!glitchTitle || reducedMotion) return;
+			glitchTitle.classList.add("is-glitching");
+			playDimensionGlitchSound();
+			setTimeout(() => glitchTitle.classList.remove("is-glitching"), 110);
+			setTimeout(() => glitchTitle.classList.add("is-glitching"), 180);
+			setTimeout(() => glitchTitle.classList.remove("is-glitching"), 270);
+		}
+
 		if (glitchTitle && !reducedMotion) {
-			glitchTitle.addEventListener("animationiteration", () => {
+			glitchTitle.addEventListener("mouseenter", triggerGlitch);
+			setInterval(() => {
 				const rect = glitchTitle.getBoundingClientRect();
 				if (rect.bottom > 0 && rect.top < window.innerHeight) {
-					playDimensionGlitchSound();
+					triggerGlitch();
 				}
-			});
+			}, 4800);
+		}
+
+		// Magnetic field generators on buttons & stickers
+		if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+			document
+				.querySelectorAll<HTMLElement>(".comic-btn, .sfx-sticker, #spider-sense-badge")
+				.forEach((el) => {
+					el.addEventListener("pointermove", (e) => {
+						const rect = el.getBoundingClientRect();
+						const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.25;
+						const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.25;
+						animate(el, {
+							translateX: dx,
+							translateY: dy,
+							duration: 180,
+							ease: "outQuad",
+						});
+					});
+					el.addEventListener("pointerleave", () => {
+						animate(el, {
+							translateX: 0,
+							translateY: 0,
+							duration: 320,
+							ease: "outElastic(1, .6)",
+						});
+					});
+				});
 		}
 	}
 

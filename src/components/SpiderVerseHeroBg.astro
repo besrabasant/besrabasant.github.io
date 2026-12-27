@@ -79,12 +79,12 @@
 			const yellow = dark ? "rgba(255, 230, 0, 0.78)" : "rgba(255, 212, 0, 0.72)";
 			const ink = dark ? "#070612" : "#111318";
 
-			// 1. Perspective Spider-Verse Web / Skyline Grid Lines
+			// 1. Perspective Spider-Verse Web + Magnetic Field Flux Lines
 			ctx!.save();
-			ctx!.lineWidth = 1;
-			ctx!.strokeStyle = dark ? "rgba(0, 240, 255, 0.08)" : "rgba(17, 19, 24, 0.06)";
-			const vanishX = width * 0.72;
-			const vanishY = height * 0.48;
+			ctx!.lineWidth = 1.2;
+			ctx!.strokeStyle = dark ? "rgba(0, 240, 255, 0.1)" : "rgba(17, 19, 24, 0.07)";
+			const vanishX = width * 0.72 + (pointerX > -1000 ? (pointerX - width * 0.5) * 0.04 : 0);
+			const vanishY = height * 0.48 + (pointerY > -1000 ? (pointerY - height * 0.5) * 0.04 : 0);
 			for (let a = 0; a < 14; a++) {
 				const angle = (Math.PI * 2 * a) / 14 + Math.sin(time * 0.15) * 0.02;
 				ctx!.beginPath();
@@ -94,6 +94,21 @@
 					vanishY + Math.sin(angle) * Math.max(width, height)
 				);
 				ctx!.stroke();
+			}
+
+			// Magnetic dipole field arcs around pointer
+			if (pointerX > -1000) {
+				for (let ring = 1; ring <= 3; ring++) {
+					const rx = 55 * ring + Math.sin(time * 2 + ring) * 6;
+					const ry = 34 * ring + Math.cos(time * 2 + ring) * 5;
+					ctx!.strokeStyle = ring % 2 === 0 ? magenta : cyan;
+					ctx!.globalAlpha = 0.28 / ring;
+					ctx!.lineWidth = 1.6;
+					ctx!.beginPath();
+					ctx!.ellipse(pointerX, pointerY, rx, ry, time * 0.25 + ring * 0.4, 0, Math.PI * 2);
+					ctx!.stroke();
+				}
+				ctx!.globalAlpha = 1;
 			}
 			ctx!.restore();
 
@@ -196,6 +211,9 @@
 			}
 		}
 
+		const heroPanel = document.querySelector<HTMLElement>("[data-hero-parallax]");
+		const heroShards = document.querySelectorAll<HTMLElement>("[data-hero-shard]");
+
 		function onPointerMove(e: PointerEvent) {
 			const rect = canvas!.getBoundingClientRect();
 			targetX = e.clientX - rect.left;
@@ -204,11 +222,27 @@
 				pointerX = targetX;
 				pointerY = targetY;
 			}
+
+			if (!reducedMotion && rect.width > 0 && rect.height > 0) {
+				const nx = targetX / rect.width - 0.5;
+				const ny = targetY / rect.height - 0.5;
+				if (heroPanel) {
+					heroPanel.style.transform = `translate3d(${nx * -18}px, ${ny * -14}px, 0)`;
+				}
+				heroShards.forEach((s, i) => {
+					const factor = i % 2 === 0 ? 28 : -24;
+					s.style.transform = `translate3d(${nx * factor}px, ${ny * factor}px, 0) rotate(${i % 2 === 0 ? 12 : -12}deg)`;
+				});
+			}
 		}
 
 		function onPointerLeave() {
 			targetX = -9999;
 			targetY = -9999;
+			if (heroPanel) heroPanel.style.transform = "";
+			heroShards.forEach((s) => {
+				s.style.transform = "";
+			});
 		}
 
 		function onPointerDown(e: PointerEvent) {

@@ -236,31 +236,16 @@ h1, h2, h3, h4, h5, h6 {
 	transform: translate(-4px, -4px) rotate(-0.8deg) scale(1.01);
 }
 
-@keyframes cmyk-drama {
-	0%, 90%, 100% {
-		text-shadow:
-			-4px -1px 0 var(--accent-cyan),
-			4px 1px 0 var(--accent-magenta),
-			0 10px 30px light-dark(rgba(17, 19, 24, 0.2), rgba(0, 0, 0, 0.9));
-	}
-	93% {
-		text-shadow:
-			-7px -2px 0 var(--accent-cyan),
-			7px 2px 0 var(--accent-magenta),
-			0 10px 30px rgba(255, 0, 127, 0.45);
-	}
-	96% {
-		text-shadow:
-			4px 2px 0 var(--accent-cyan),
-			-4px -2px 0 var(--accent-magenta),
-			0 10px 30px rgba(0, 240, 255, 0.45);
-	}
+.cmyk-drama-anim {
+	transition: text-shadow 60ms steps(2, end), transform 60ms steps(2, end);
 }
 
-.cmyk-drama-anim {
-	@media (prefers-reduced-motion: no-preference) {
-		animation: cmyk-drama 5.5s steps(2, end) infinite;
-	}
+.cmyk-drama-anim.is-glitching {
+	text-shadow:
+		-8px -3px 0 var(--accent-cyan),
+		8px 3px 0 var(--accent-magenta),
+		0 10px 30px rgba(255, 0, 127, 0.55) !important;
+	transform: skewX(-6deg) translate(2px, -1px);
 }
 
 .sfx-sticker {
