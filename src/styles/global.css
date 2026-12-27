@@ -101,18 +101,26 @@ body {
 	position: relative;
 }
 
-/* Subtle cinematic comic-print vignette across viewport */
+/* Subtle cinematic comic-print vignette + film scanline texture across viewport */
 body::after {
 	content: "";
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
 	z-index: 9000;
-	background: radial-gradient(
-		ellipse at 50% 45%,
-		transparent 58%,
-		light-dark(rgba(17, 19, 24, 0.09), rgba(0, 0, 0, 0.55)) 100%
-	);
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0px,
+			transparent 3px,
+			light-dark(rgba(17, 19, 24, 0.015), rgba(255, 255, 255, 0.02)) 3px,
+			light-dark(rgba(17, 19, 24, 0.015), rgba(255, 255, 255, 0.02)) 4px
+		),
+		radial-gradient(
+			ellipse at 50% 45%,
+			transparent 52%,
+			light-dark(rgba(17, 19, 24, 0.14), rgba(0, 0, 0, 0.72)) 100%
+		);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -167,9 +175,32 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-atmosphere {
 	background:
-		radial-gradient(circle at 75% 45%, light-dark(rgba(0, 168, 204, 0.18), rgba(0, 240, 255, 0.22)) 0%, transparent 48%),
-		radial-gradient(circle at 22% 75%, light-dark(rgba(230, 0, 103, 0.14), rgba(255, 0, 127, 0.24)) 0%, transparent 52%),
-		radial-gradient(circle at 50% 10%, light-dark(rgba(255, 212, 0, 0.12), rgba(110, 40, 255, 0.18)) 0%, transparent 55%);
+		linear-gradient(122deg, transparent 18%, light-dark(rgba(0, 168, 204, 0.1), rgba(0, 240, 255, 0.14)) 32%, transparent 46%),
+		linear-gradient(238deg, transparent 22%, light-dark(rgba(230, 0, 103, 0.08), rgba(255, 0, 127, 0.15)) 38%, transparent 52%),
+		radial-gradient(circle at 75% 45%, light-dark(rgba(0, 168, 204, 0.2), rgba(0, 240, 255, 0.26)) 0%, transparent 48%),
+		radial-gradient(circle at 20% 78%, light-dark(rgba(230, 0, 103, 0.16), rgba(255, 0, 127, 0.28)) 0%, transparent 52%),
+		radial-gradient(circle at 50% 10%, light-dark(rgba(255, 212, 0, 0.14), rgba(110, 40, 255, 0.24)) 0%, transparent 55%);
+}
+
+.section-stage-glow {
+	background:
+		radial-gradient(circle at 15% 20%, light-dark(rgba(0, 168, 204, 0.08), rgba(0, 240, 255, 0.12)) 0%, transparent 45%),
+		radial-gradient(circle at 85% 80%, light-dark(rgba(230, 0, 103, 0.08), rgba(255, 0, 127, 0.14)) 0%, transparent 45%);
+}
+
+.comic-gutter-ribbon {
+	height: 8px;
+	background: repeating-linear-gradient(
+		-55deg,
+		var(--accent-cyan) 0 18px,
+		#111318 18px 22px,
+		var(--accent-magenta) 22px 40px,
+		#111318 40px 44px,
+		var(--accent-yellow) 44px 62px,
+		#111318 62px 66px
+	);
+	border-top: 2px solid #111318;
+	border-bottom: 2px solid #111318;
 }
 
 .comic-panel-cut {
