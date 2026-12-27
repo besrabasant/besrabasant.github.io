@@ -14,12 +14,40 @@ const skillGroups = [
 		items: ["React.js", "Vue.js", "TypeScript", "Astro", "Tailwind CSS"],
 	},
 	{
-		category: "Backend & Data",
-		items: ["Go (Golang)", "Node.js", "Laravel / PHP", "WordPress", "Drupal", "MongoDB", "MySQL"],
+		category: "Backend & AI",
+		items: ["Go (Golang)", "Node.js", "Laravel / PHP", "AI / LLM Engineering", "Automation & Agents"],
 	},
 	{
-		category: "DevOps & Cloud",
-		items: ["Kubernetes", "Ansible", "Docker", "Cloudflare Workers", "CI/CD Pipelines"],
+		category: "Data & Messaging",
+		items: ["TDengine", "PostgreSQL", "Redis", "Kafka", "MongoDB", "MySQL"],
+	},
+	{
+		category: "Cloud & DevOps",
+		items: ["Kubernetes", "Terraform", "AWS", "GCP", "Cloudflare", "Ansible", "Linux", "Docker", "CI/CD"],
+	},
+];
+
+const milestones = [
+	{
+		era: "2023 — PRESENT",
+		badge: "CURRENT ARC",
+		title: "Software Architect & DevOps Engineer @ 40Bears Tech Corp",
+		summary:
+			"Architecting resilient distributed services, high-throughput data pipelines (TDengine, Kafka, PostgreSQL, Redis), cloud infrastructure (AWS, GCP, Kubernetes, Terraform), and AI/LLM automation.",
+	},
+	{
+		era: "2019 — 2022",
+		badge: "SCALE & CLOUD",
+		title: "Senior Full-Stack & Cloud Infrastructure Engineer",
+		summary:
+			"Transitioned into system architecture, Golang microservices, containerized deployments with Kubernetes and Ansible, and automated CI/CD workflows.",
+	},
+	{
+		era: "2016 — 2018",
+		badge: "ORIGIN ISSUE",
+		title: "Full-Stack Engineering & NESecure",
+		summary:
+			"Built production web platforms including NESecure using Laravel, Vue.js, MySQL, and Linux — laying the foundation for clean architecture and reliable operations.",
 	},
 ];
 
@@ -50,7 +78,7 @@ const hobbies = [
 	<head>
 		<BaseHead
 			title={`About · ${SITE_TITLE}`}
-			description="About Basant Besra — Software Architect & DevOps Engineer."
+			description="About Basant Besra — Software Architect & DevOps Engineer at 40Bears Tech Corp."
 			image="/me.jpg"
 		/>
 	</head>
@@ -58,10 +86,11 @@ const hobbies = [
 		<GtmBody />
 		<Header />
 
-		<main class="relative flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
+		<main class="relative flex-1 max-w-6xl 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
 			<div class="hidden md:block absolute top-0 right-4 pointer-events-none opacity-80">
 				<SpiderWebCorner />
 			</div>
+
 			<!-- Origin Story Hero -->
 			<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 				<div class="lg:col-span-5 relative">
@@ -87,12 +116,34 @@ const hobbies = [
 					<h1 class="text-4xl sm:text-5xl font-bold mb-5 cmyk-title">About Me</h1>
 					<div class="space-y-4 text-[var(--muted)] leading-relaxed">
 						<p>
-							With <strong class="text-[var(--ink)]">10+ years</strong> of experience in software development, I have built across a diverse stack—including <strong class="text-[var(--ink)]">Vue.js</strong> and <strong class="text-[var(--ink)]">React.js</strong> on the front end, <strong class="text-[var(--ink)]">Node.js</strong>, <strong class="text-[var(--ink)]">Laravel</strong>, WordPress, and Drupal on the back end, and <strong class="text-[var(--ink)]">Golang</strong> for high-performance systems and services.
+							With <strong class="text-[var(--ink)]">10+ years</strong> in software engineering, I am a <strong class="text-[var(--ink)]">Software Architect &amp; DevOps Engineer</strong> at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>. I design and ship end-to-end systems across <strong class="text-[var(--ink)]">Go</strong>, <strong class="text-[var(--ink)]">TypeScript</strong>, <strong class="text-[var(--ink)]">React</strong>, <strong class="text-[var(--ink)]">Vue.js</strong>, <strong class="text-[var(--ink)]">Node.js</strong>, and <strong class="text-[var(--ink)]">Laravel</strong>.
 						</p>
 						<p>
-							Beyond application code, I focus heavily on software architecture, design patterns, and DevOps automation with <strong class="text-[var(--ink)]">Kubernetes</strong> and <strong class="text-[var(--ink)]">Ansible</strong> to streamline deployments and keep production systems resilient and highly available.
+							On the data and infrastructure side, I architect high-throughput pipelines and cloud-native platforms using <strong class="text-[var(--ink)]">TDengine</strong>, <strong class="text-[var(--ink)]">PostgreSQL</strong>, <strong class="text-[var(--ink)]">Redis</strong>, <strong class="text-[var(--ink)]">Kafka</strong>, and <strong class="text-[var(--ink)]">MongoDB</strong>, orchestrated across <strong class="text-[var(--ink)]">Kubernetes</strong>, <strong class="text-[var(--ink)]">Terraform</strong>, <strong class="text-[var(--ink)]">AWS</strong>, <strong class="text-[var(--ink)]">GCP</strong>, <strong class="text-[var(--ink)]">Cloudflare</strong>, and <strong class="text-[var(--ink)]">Ansible</strong> — alongside <strong class="text-[var(--ink)]">AI &amp; LLM automation</strong>.
 						</p>
 					</div>
+				</div>
+			</section>
+
+			<!-- Career Timeline / Milestones -->
+			<section>
+				<div class="mb-6">
+					<span class="caption-box mb-3">CHRONICLES</span>
+					<h2 class="text-3xl font-bold">Career Milestones</h2>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{
+						milestones.map((m, idx) => (
+							<div class={`comic-card ${idx === 1 ? "comic-card--cyan" : idx === 2 ? "comic-card--yellow" : ""} p-6 flex flex-col`}>
+								<div class="flex items-center justify-between gap-2 mb-3">
+									<span class="caption-box text-[10px]">{m.badge}</span>
+									<span class="font-[family-name:var(--font-mono)] text-xs text-[var(--muted)]">{m.era}</span>
+								</div>
+								<h3 class="text-lg font-bold mb-2 text-[var(--ink)]">{m.title}</h3>
+								<p class="text-sm text-[var(--muted)] m-0">{m.summary}</p>
+							</div>
+						))
+					}
 				</div>
 			</section>
 
@@ -102,10 +153,10 @@ const hobbies = [
 					<span class="caption-box mb-3">LOADOUT</span>
 					<h2 class="text-3xl font-bold">Technical Arsenal</h2>
 				</div>
-				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 					{
-						skillGroups.map((group) => (
-							<div class="comic-card p-6">
+						skillGroups.map((group, idx) => (
+							<div class={`comic-card ${idx % 3 === 1 ? "comic-card--cyan" : idx % 3 === 2 ? "comic-card--yellow" : ""} p-6`}>
 								<h3 class="text-xl font-bold mb-4 text-[var(--accent-cyan)]">
 									{group.category}
 								</h3>
