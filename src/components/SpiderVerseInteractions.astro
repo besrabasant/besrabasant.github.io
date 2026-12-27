@@ -25,6 +25,7 @@
 			return a;
 		});
 		let activeGlitchTimer: number | undefined;
+		let lastGlitchIdx = -1;
 
 		function ensureAudio(): AudioContext | null {
 			try {
@@ -68,7 +69,15 @@
 					a.currentTime = 0;
 				});
 
-				const clip = glitchClips[Math.floor(Math.random() * glitchClips.length)];
+				let nextIdx: number;
+				if (lastGlitchIdx === -1 || glitchClips.length <= 1) {
+					nextIdx = Math.floor(Math.random() * glitchClips.length);
+				} else {
+					nextIdx = Math.floor(Math.random() * (glitchClips.length - 1));
+					if (nextIdx >= lastGlitchIdx) nextIdx += 1;
+				}
+				lastGlitchIdx = nextIdx;
+				const clip = glitchClips[nextIdx];
 				clip.volume = 0.12;
 				clip.currentTime = 0;
 				const p = clip.play();
