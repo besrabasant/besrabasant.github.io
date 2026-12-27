@@ -10,6 +10,8 @@ const blog = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		heroImage: z.string().optional(),
+		// Only needed when heroImage is an SVG, which social apps don't show
+		shareImage: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 		showToc: z.boolean().optional(),
 	}),

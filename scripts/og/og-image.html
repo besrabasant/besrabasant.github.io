@@ -9,22 +9,40 @@
 <meta charset="utf-8" />
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet" />
 <style>
+	/* Same look as the homepage hero: dotted paper, cyan/pink headline, yellow labels, taped picture card */
 	* { box-sizing: border-box; margin: 0; }
-	body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #070612; color: #f8f7ff; font-family: "Space Grotesk", sans-serif; }
-	.art { position: absolute; inset: 0 0 0 480px; background: url("../../public/comic/hero-ink.jpg") -386px 0 / 1120px 630px no-repeat; }
-	.edge, .panel { position: absolute; inset: 0; }
-	.edge { background: #ffb45e; clip-path: polygon(0 0, 604px 0, 514px 100%, 0 100%); }
-	.panel { background: #1b1830; clip-path: polygon(0 0, 596px 0, 506px 100%, 0 100%); }
-	.copy { position: absolute; left: 60px; top: 0; height: 630px; width: 470px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-	h1 { font: 400 132px/0.94 "Bangers"; letter-spacing: 2px; text-shadow: -4px -2px 0 #6f7fe8, 5px 4px 0 #e8447a; }
-	.role { margin-top: 30px; font-weight: 700; font-size: 33px; line-height: 1.22; }
-	.url { margin-top: 34px; padding: 9px 16px; background: #ffb45e; color: #111318; border: 3px solid #111318; box-shadow: 5px 5px 0 #6f7fe8; font: 600 24px "JetBrains Mono"; }
+	body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #f4eedd; color: #111318; font-family: "Space Grotesk", sans-serif; }
+	.rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 4deg at 73% 50%, rgb(230 0 103 / 0.09) 0 5deg, transparent 5deg 15deg, rgb(0 168 204 / 0.1) 15deg 20deg, transparent 20deg 30deg); }
+	.dots { position: absolute; inset: 0; background: radial-gradient(circle, rgb(17 19 24 / 0.16) 1.6px, transparent 2px) 0 0 / 14px 14px; }
+	.copy { position: absolute; left: 56px; top: 0; height: 630px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+	.label { padding: 9px 16px; background: #ffd400; border: 3px solid #111318; box-shadow: 5px 5px 0 #111318; font: 600 23px "JetBrains Mono"; transform: skewX(-6deg); }
+	h1 { position: relative; margin: 34px 0 40px; font-weight: 700; font-size: 124px; line-height: 0.94; letter-spacing: -4px; text-transform: uppercase; transform: skewX(-2deg); }
+	h1 span { position: relative; text-shadow: -5px 0 0 #00a8cc, 5px 3px 0 #e60067; }
+	h1::before { content: ""; position: absolute; left: -10px; width: 392px; bottom: -4px; height: 28px; background: #ffd400; border: 3px solid #111318; transform: rotate(-1deg); }
+	.role { padding: 16px 22px; background: #fffef9; border: 3px solid #111318; box-shadow: 7px 7px 0 #e60067; font-weight: 700; font-size: 32px; line-height: 1.22; transform: rotate(-0.6deg); }
+	.stage { position: absolute; left: 622px; top: 66px; width: 520px; height: 498px; transform: rotate(1.5deg); }
+	.layer, .card { position: absolute; inset: 0; border: 3px solid #111318; }
+	.layer--cyan { background: #00a8cc; transform: translate(-16px, -14px) rotate(-1.5deg); }
+	.layer--pink { background: #e60067; transform: translate(16px, 16px); }
+	.card { background: #fffef9; padding: 18px; }
+	.art { width: 100%; height: 100%; border: 3px solid #111318; background: url("../../public/comic/hero-ink.jpg") -304px 0 / auto 100% no-repeat; }
+	.tape { position: absolute; width: 104px; height: 32px; background: #ffd400; border: 2px solid #111318; transform: rotate(45deg); }
+	.tape--a { right: -44px; top: 2px; }
+	.tape--b { left: -44px; bottom: 2px; }
+	.pow { position: absolute; left: -26px; top: 24px; padding: 6px 18px; background: #e60067; color: #fff; border: 3px solid #111318; box-shadow: 5px 5px 0 #111318; font: 400 38px "Bangers"; letter-spacing: 1px; transform: rotate(-7deg); }
 </style>
-<div class="art"></div>
-<div class="edge"></div>
-<div class="panel"></div>
+<div class="rays"></div>
+<div class="dots"></div>
 <div class="copy">
-	<h1>Basant<br />Besra</h1>
+	<p class="label">besrabasant.com</p>
+	<h1><span>Basant<br />Besra</span></h1>
 	<p class="role">Software Architect<br />&amp; DevOps Engineer</p>
-	<p class="url">besrabasant.com</p>
+</div>
+<div class="stage">
+	<div class="layer layer--cyan"></div>
+	<div class="layer layer--pink"></div>
+	<div class="card"><div class="art"></div></div>
+	<div class="tape tape--a"></div>
+	<div class="tape tape--b"></div>
+	<div class="pow">POW!</div>
 </div>

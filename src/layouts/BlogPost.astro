@@ -22,6 +22,7 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	shareImage,
 	tags = [],
 	showToc = true,
 	headings = [],
@@ -40,7 +41,7 @@ const hasToc = showToc && tocHeadings.length > 0;
 		<BaseHead
 			title={title}
 			description={description}
-			image={heroImage}
+			image={shareImage ?? heroImage}
 			type="article"
 			publishedTime={pubDate}
 			modifiedTime={updatedDate}

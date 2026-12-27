@@ -55,7 +55,7 @@ This document captures the full architecture, design system, comic illustration 
 - `scripts/comic-style-guide.json` & `scripts/comic-panel-prompt.mjs` — Comic panel consistency tool.
 
 ## 6. Social Share (Open Graph)
-- Default card: `public/og-image.jpg` (1200x630), rendered from `scripts/og/og-image.html` (command in the file header). Blog posts use their `heroImage` instead.
+- Default card: `public/og-image.jpg` (1200x630), rendered from `scripts/og/og-image.html` (command in the file header). It follows the homepage comic-card look; raise `?v=` in `src/consts.ts` when the picture changes. Blog posts use their `heroImage` instead, or `shareImage` when the cover is an SVG (social apps don't show SVGs).
 - Tags live in `src/components/BaseHead.astro`; default copy lives in `src/consts.ts`.
 
 ## 7. Notes
