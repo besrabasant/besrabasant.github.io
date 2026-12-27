@@ -8,6 +8,21 @@
     "magenta": "#ff007f",
     "yellow": "#ffe600"
   },
+  "character": {
+    "name": "Basant (Software Architect)",
+    "referenceImage": "public/comic/character-hero.jpg",
+    "appearance": "South Asian man in his early 30s, medium-short dark hair, neat short beard and mustache, rectangular dark-rimmed glasses",
+    "wardrobe": "charcoal dark zip-up technical jacket with subtle chest triangle emblem over a grey crew-neck tee, tan khaki cargo pants, dark sneakers",
+    "signatureProps": [
+      "red-accented grey adventure motorbike (for road/outro scenes)",
+      "glowing Spider-Sense golden lightning arcs around shoulders during breakthroughs"
+    ],
+    "consistencyRules": [
+      "ALWAYS attach public/comic/character-hero.jpg as the character reference image",
+      "Keep identical facial likeness, rectangular glasses, neat short beard, and charcoal zip-up jacket across every panel",
+      "Basant is the active protagonist and storyteller in every panel"
+    ]
+  },
   "artDirection": [
     "bold black comic ink outlines",
     "Ben-Day halftone dot gradients and shading",
