@@ -39,7 +39,8 @@ const stack = [
 
 		<main class="flex-1">
 			<!-- Hero Section -->
-			<section class="relative overflow-hidden border-b-2 border-[var(--border-ink)] bg-[var(--surface)]">
+			<section class="relative overflow-hidden border-b-4 border-[var(--border-ink)] bg-[var(--surface)]">
+				<div aria-hidden="true" class="absolute inset-0 speed-lines pointer-events-none"></div>
 				<SpiderVerseHeroBg />
 				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
 					<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -49,7 +50,7 @@ const stack = [
 								<button
 									type="button"
 									id="spider-sense-badge"
-									class="caption-box cursor-pointer hover:bg-[var(--accent-cyan)] transition-colors"
+									class="caption-box -skew-x-6 cursor-pointer hover:bg-[var(--accent-cyan)] transition-colors"
 									title="Click to cycle dimension status"
 								>
 									EARTH-40BEARS // FULL-STACK &amp; DEVOPS
@@ -57,28 +58,30 @@ const stack = [
 								<span class="sfx-sticker playful-wiggle">THWIP!</span>
 							</div>
 
-							<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 cmyk-title leading-[1.05]">
+							<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight mb-6 cmyk-title leading-[1.02]">
 								Hello, I am <br />
 								<span class="relative inline-block">
 									<span class="relative z-10">Basant Besra.</span>
 									<span
 										aria-hidden="true"
-										class="absolute left-0 right-0 bottom-1 h-3 sm:h-4 bg-[var(--accent-yellow)]/75 -z-0 -rotate-1"
+										class="absolute -left-1 -right-1 bottom-1 h-4 sm:h-5 bg-[var(--accent-yellow)]/85 -z-0 -rotate-1 border border-[#111318]"
 									></span>
 								</span>
 							</h1>
 
-							<p class="text-lg sm:text-2xl text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
-								Full-stack developer &amp; DevOps engineer crafting fast, resilient web systems — currently building at{" "}
-								<a
-									href="https://40bears.com"
-									target="_blank"
-									rel="noopener noreferrer"
-									class="font-bold text-[var(--accent-cyan)] underline decoration-2 underline-offset-4 hover:text-[var(--accent-magenta)]"
-								>
-									40Bears Tech Corp
-								</a>.
-							</p>
+							<div class="relative bg-[var(--surface)]/90 border-2 border-[var(--border-ink)] shadow-[5px_5px_0_var(--accent-magenta)] p-4 sm:p-5 mb-8 max-w-xl -rotate-[0.5deg]">
+								<p class="text-base sm:text-xl text-[var(--ink)] leading-relaxed m-0">
+									Full-stack developer &amp; DevOps engineer crafting fast, resilient web systems — currently shipping at{" "}
+									<a
+										href="https://40bears.com"
+										target="_blank"
+										rel="noopener noreferrer"
+										class="font-bold text-[var(--accent-cyan)] underline decoration-2 underline-offset-4 hover:text-[var(--accent-magenta)]"
+									>
+										40Bears Tech Corp
+									</a>.
+								</p>
+							</div>
 
 							<div class="flex flex-wrap items-center gap-4">
 								<a href="/blog" class="comic-btn comic-btn--primary">
@@ -93,17 +96,21 @@ const stack = [
 							</div>
 						</div>
 
-						<!-- Right: Layered Comic Dossier Card -->
+						<!-- Right: Layered Spider-Verse Comic Cover Panel -->
 						<div class="lg:col-span-5 relative">
-							<!-- Offset Cyan/Magenta Backdrop Layer -->
+							<!-- Cross-hatched Magenta + Cyan Offset Layers -->
 							<div
 								aria-hidden="true"
-								class="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)]"
+								class="hidden sm:block absolute inset-0 translate-x-4 translate-y-4 bg-[var(--accent-magenta)] crosshatch-bg border-2 border-[var(--border-ink)] rotate-2"
+							></div>
+							<div
+								aria-hidden="true"
+								class="hidden sm:block absolute inset-0 -translate-x-2 -translate-y-2 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)] -rotate-1"
 							></div>
 							<div class="relative comic-card p-4 sm:p-5 rotate-1 hover:rotate-0 transition-transform">
 								<div class="flex items-center justify-between gap-2 mb-3">
-									<span class="caption-box text-[11px]">PROFILE // 10+ YRS XP</span>
-									<span class="sfx-sticker sfx-sticker--cyan text-xs">ZAP!</span>
+									<span class="caption-box text-[11px] -skew-x-6">ISSUE #10 // 10+ YRS XP</span>
+									<span class="sfx-sticker sfx-sticker--yellow text-xs">POW!</span>
 								</div>
 
 								<div class="relative border-2 border-[var(--border-ink)] overflow-hidden bg-[var(--surface-alt)] mb-4">
@@ -112,24 +119,24 @@ const stack = [
 										alt="Basant Besra"
 										width={640}
 										height={420}
-										class="w-full aspect-[16/10] object-cover block"
+										class="w-full aspect-[16/10] object-cover block contrast-110 saturate-110"
 									/>
 									<div
 										aria-hidden="true"
-										class="absolute inset-0 halftone-bg opacity-35 pointer-events-none"
+										class="absolute inset-0 halftone-bg opacity-45 pointer-events-none"
 									></div>
 								</div>
 
 								<div class="grid grid-cols-2 gap-2 font-[family-name:var(--font-mono)] text-xs">
-									<div class="p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)]">
+									<div class="p-2 border-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
 										<span class="text-[var(--muted)] block text-[10px]">ROLE</span>
 										<strong class="text-[var(--ink)]">Full-Stack &amp; DevOps</strong>
 									</div>
-									<div class="p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)]">
+									<div class="p-2 border-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
 										<span class="text-[var(--muted)] block text-[10px]">UNIVERSE</span>
 										<strong class="text-[var(--accent-magenta)]">40Bears Tech</strong>
 									</div>
-									<div class="col-span-2 p-2 border border-[var(--border-ink)] bg-[var(--surface-alt)] flex items-center justify-between">
+									<div class="col-span-2 p-2 border-2 border-[var(--border-ink)] bg-[var(--surface-alt)] flex items-center justify-between">
 										<span class="text-[var(--muted)]">LOADOUT</span>
 										<strong class="text-[var(--accent-cyan)]">Go · TS · React · K8s</strong>
 									</div>

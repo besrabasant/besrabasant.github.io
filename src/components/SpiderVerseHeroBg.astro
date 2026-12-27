@@ -26,6 +26,14 @@
 		let time = 0;
 		let lastFrame = 0;
 
+		// Kirby Krackle clusters (static seeded positions normalized 0..1)
+		const krackles = [
+			{ x: 0.12, y: 0.2, r: 22, color: "magenta" },
+			{ x: 0.88, y: 0.18, r: 28, color: "cyan" },
+			{ x: 0.78, y: 0.82, r: 24, color: "yellow" },
+			{ x: 0.45, y: 0.88, r: 18, color: "magenta" },
+		];
+
 		function isDarkMode(): boolean {
 			if (meta?.content === "dark") return true;
 			if (meta?.content === "light") return false;
@@ -35,7 +43,7 @@
 		function resize() {
 			const rect = canvas!.parentElement?.getBoundingClientRect();
 			width = rect ? rect.width : window.innerWidth;
-			height = rect ? rect.height : 520;
+			height = rect ? rect.height : 560;
 			dpr = Math.min(window.devicePixelRatio || 1, 2);
 			canvas!.width = Math.floor(width * dpr);
 			canvas!.height = Math.floor(height * dpr);
@@ -43,21 +51,20 @@
 		}
 
 		function draw(now: number) {
-			// "On twos" stepped cadence (~15fps) for authentic Spider-Verse tactile feel
-			if (!reducedMotion && now - lastFrame < 66) {
+			// Stepped "on twos" cadence (~14fps)
+			if (!reducedMotion && now - lastFrame < 70) {
 				requestAnimationFrame(draw);
 				return;
 			}
 			lastFrame = now;
-			time += 0.08;
+			time += 0.1;
 
-			// Smooth pointer follow + velocity calculation
 			if (targetX > -1000) {
 				const dx = targetX - pointerX;
 				const dy = targetY - pointerY;
-				speed = Math.min(18, Math.hypot(dx, dy) * 0.28);
-				pointerX += dx * 0.22;
-				pointerY += dy * 0.22;
+				speed = Math.min(20, Math.hypot(dx, dy) * 0.3);
+				pointerX += dx * 0.25;
+				pointerY += dy * 0.25;
 			} else {
 				speed *= 0.85;
 			}
@@ -65,12 +72,14 @@
 			ctx!.clearRect(0, 0, width, height);
 
 			const dark = isDarkMode();
-			const baseDot = dark ? "rgba(156, 163, 175, 0.2)" : "rgba(17, 19, 24, 0.12)";
-			const cyan = dark ? "rgba(0, 240, 255, 0.72)" : "rgba(0, 158, 184, 0.55)";
-			const magenta = dark ? "rgba(255, 42, 133, 0.72)" : "rgba(224, 17, 95, 0.55)";
-			const yellow = dark ? "rgba(255, 230, 0, 0.55)" : "rgba(255, 214, 10, 0.6)";
+			const baseDot = dark ? "rgba(179, 176, 204, 0.22)" : "rgba(17, 19, 24, 0.14)";
+			const cyan = dark ? "rgba(0, 240, 255, 0.8)" : "rgba(0, 168, 204, 0.6)";
+			const magenta = dark ? "rgba(255, 0, 127, 0.8)" : "rgba(230, 0, 103, 0.6)";
+			const yellow = dark ? "rgba(255, 230, 0, 0.7)" : "rgba(255, 212, 0, 0.7)";
+			const ink = dark ? "#070612" : "#111318";
 
-			const spacing = 22;
+			// 1. Multi-scale Ben-Day halftone gradient field
+			const spacing = 20;
 			const cols = Math.ceil(width / spacing) + 1;
 			const rows = Math.ceil(height / spacing) + 1;
 
@@ -79,31 +88,32 @@
 					const x = c * spacing + (r % 2 === 0 ? 0 : spacing * 0.5);
 					const y = r * spacing;
 
-					const wave = Math.sin(c * 0.28 + time) * Math.cos(r * 0.28 - time * 0.7);
-					let radius = 1.35 + (wave + 1) * 0.75;
+					// Diagonal comic-shading gradient (larger dots toward corners)
+					const cornerBias = Math.max(0, (x / width - 0.35) * 0.9 + (y / height - 0.4) * 0.6);
+					const wave = Math.sin(c * 0.3 + time) * Math.cos(r * 0.3 - time * 0.8);
+					let radius = 1.2 + cornerBias * 2.4 + (wave + 1) * 0.7;
 
 					const dist = Math.hypot(x - pointerX, y - pointerY);
-					const influence = dist < 190 ? 1 - dist / 190 : 0;
+					const influence = dist < 210 ? 1 - dist / 210 : 0;
 
 					if (influence > 0) {
-						radius += influence * 2.9;
-						const shift = 2.5 + influence * (5 + speed * 0.4);
+						radius += influence * 3.4;
+						const shift = 3 + influence * (6 + speed * 0.45);
 
-						// CMYK ChromaShifter split around pointer
 						ctx!.fillStyle = cyan;
 						ctx!.beginPath();
-						ctx!.arc(x - shift, y, radius * 0.95, 0, Math.PI * 2);
+						ctx!.arc(x - shift, y - shift * 0.3, radius * 0.95, 0, Math.PI * 2);
 						ctx!.fill();
 
 						ctx!.fillStyle = magenta;
 						ctx!.beginPath();
-						ctx!.arc(x + shift, y, radius * 0.95, 0, Math.PI * 2);
+						ctx!.arc(x + shift, y + shift * 0.3, radius * 0.95, 0, Math.PI * 2);
 						ctx!.fill();
 
-						if (influence > 0.45) {
+						if (influence > 0.5) {
 							ctx!.fillStyle = yellow;
 							ctx!.beginPath();
-							ctx!.arc(x, y - shift * 0.6, radius * 0.65, 0, Math.PI * 2);
+							ctx!.arc(x, y - shift * 0.7, radius * 0.65, 0, Math.PI * 2);
 							ctx!.fill();
 						}
 					}
@@ -114,6 +124,32 @@
 					ctx!.fill();
 				}
 			}
+
+			// 2. Kirby Krackle energy clusters
+			krackles.forEach((k, idx) => {
+				const cx = k.x * width;
+				const cy = k.y * height;
+				const pulse = 1 + Math.sin(time * 1.4 + idx) * 0.14;
+				const glowColor = k.color === "cyan" ? cyan : k.color === "yellow" ? yellow : magenta;
+
+				for (let i = 0; i < 6; i++) {
+					const angle = (Math.PI * 2 * i) / 6 + time * 0.25 + idx;
+					const dist = k.r * 0.65 * pulse;
+					const bx = cx + Math.cos(angle) * dist;
+					const by = cy + Math.sin(angle) * dist;
+					const br = (4 + (i % 3) * 2.5) * pulse;
+
+					ctx!.fillStyle = glowColor;
+					ctx!.beginPath();
+					ctx!.arc(bx, by, br + 2, 0, Math.PI * 2);
+					ctx!.fill();
+
+					ctx!.fillStyle = ink;
+					ctx!.beginPath();
+					ctx!.arc(bx, by, br * 0.75, 0, Math.PI * 2);
+					ctx!.fill();
+				}
+			});
 
 			if (!reducedMotion) {
 				requestAnimationFrame(draw);
@@ -143,7 +179,6 @@
 		parent?.addEventListener("pointermove", onPointerMove);
 		parent?.addEventListener("pointerleave", onPointerLeave);
 
-		// Redraw immediately when theme changes
 		if (meta) {
 			const observer = new MutationObserver(() => {
 				if (reducedMotion) draw(performance.now());
