@@ -18,8 +18,9 @@ Options:
   --mood="..."         Atmosphere/mood (default: "cinematic, dramatic, kinetic")
   --expression="..."   Character facial expression/pose cue
   --panel=<n>          Panel number label for metadata
-  --no-character       Omit the canonical character block (for pure establishing shots)
-  --validate           Verify reference character image and public/comic/panel-*.jpg assets
+  --no-character       Omit the canonical character lock
+  --no-bike            Omit the canonical motorbike lock
+  --validate           Verify reference character+bike image and public/comic/panel-*.jpg assets
   --json               Output structured JSON including referenceImage path`);
 	process.exit(0);
 }
@@ -33,7 +34,7 @@ if (args.includes('--validate')) {
 		: [];
 
 	console.log(`Style: ${guide.styleName} (${guide.aspectRatio})`);
-	console.log(`Character Reference (${guide.character.referenceImage}): ${refExists ? 'OK' : 'MISSING'}`);
+	console.log(`Character & Bike Reference (${guide.character.referenceImage}): ${refExists ? 'OK' : 'MISSING'}`);
 	console.log(`Comic Panels Found (${panels.length}): ${panels.join(', ') || 'none'}`);
 
 	if (!refExists || panels.length === 0) {
@@ -44,6 +45,7 @@ if (args.includes('--validate')) {
 
 const jsonMode = args.includes('--json');
 const includeCharacter = !args.includes('--no-character');
+const includeBike = !args.includes('--no-bike');
 const moodArg = args.find((a) => a.startsWith('--mood='));
 const expressionArg = args.find((a) => a.startsWith('--expression='));
 const panelArg = args.find((a) => a.startsWith('--panel='));
@@ -68,6 +70,12 @@ if (includeCharacter) {
 	);
 }
 
+if (includeBike) {
+	parts.push(
+		`Bike Consistency Lock (match attached reference ${guide.bike.referenceImage}): ${guide.bike.appearance}.`
+	);
+}
+
 parts.push(
 	`Scene: ${scene}.`,
 	`Mood: ${mood}.`,
@@ -84,7 +92,7 @@ if (jsonMode) {
 				panel: panelNumber,
 				style: guide.styleName,
 				aspectRatio: guide.aspectRatio,
-				referenceImage: includeCharacter ? guide.character.referenceImage : null,
+				referenceImage: includeCharacter || includeBike ? guide.character.referenceImage : null,
 				prompt,
 			},
 			null,

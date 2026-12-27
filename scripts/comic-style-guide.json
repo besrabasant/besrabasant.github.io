@@ -13,14 +13,18 @@
     "referenceImage": "public/comic/character-hero.jpg",
     "appearance": "South Asian man in his early 30s, medium-short dark hair, neat short beard and mustache, rectangular dark-rimmed glasses",
     "wardrobe": "charcoal dark zip-up technical jacket with subtle chest triangle emblem over a grey crew-neck tee, tan khaki cargo pants, dark sneakers",
-    "signatureProps": [
-      "red-accented grey adventure motorbike (for road/outro scenes)",
-      "glowing Spider-Sense golden lightning arcs around shoulders during breakthroughs"
-    ],
     "consistencyRules": [
-      "ALWAYS attach public/comic/character-hero.jpg as the character reference image",
+      "ALWAYS attach public/comic/character-hero.jpg as the visual reference for both the character and the motorbike",
       "Keep identical facial likeness, rectangular glasses, neat short beard, and charcoal zip-up jacket across every panel",
       "Basant is the active protagonist and storyteller in every panel"
+    ]
+  },
+  "bike": {
+    "name": "Signature Adventure Motorbike",
+    "referenceImage": "public/comic/character-hero.jpg",
+    "appearance": "grey Royal Enfield Himalayan-style adventure motorbike with bright red tubular crash-guard frame accents, single round headlamp, tall clear windscreen, black tank bag, spoked wheels, and rear rack",
+    "consistencyRules": [
+      "Keep the exact grey-and-red-frame adventure motorbike silhouette, round headlamp, windscreen, and tank bag consistent whenever the bike appears (riding, parked outside a studio window, or in the foreground)"
     ]
   },
   "artDirection": [
@@ -28,7 +32,7 @@
     "Ben-Day halftone dot gradients and shading",
     "subtle cyan (#00f0ff) and magenta (#ff007f) CMYK chromatic aberration edge splitting",
     "deep midnight indigo (#070612) shadows with electric cyan, neon magenta, and golden yellow (#ffe600) rim lighting",
-    "Jack Kirby Krackle ink-and-energy accents where energy or data flows"
+    "cinematic dramatic lighting with ink-and-energy accents where data flows"
   ],
   "constraints": [
     "NO text, letters, numbers, speech bubbles, or watermarks inside the image"
