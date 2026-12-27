@@ -13,9 +13,18 @@
 		let audioCtx: AudioContext | null = null;
 		let noiseBuffer: AudioBuffer | null = null;
 		let audioUnlocked = false;
-		const glitchAudio = new Audio("/audio/glitch.mp3");
-		glitchAudio.volume = 0.45;
-		glitchAudio.preload = "auto";
+		const GLITCH_DURATION_MS = 270;
+		const glitchClips = [
+			"/audio/glitch-cinematic.mp3",
+			"/audio/glitch-robot.mp3",
+			"/audio/glitch-short.mp3",
+		].map((src) => {
+			const a = new Audio(src);
+			a.volume = 0.45;
+			a.preload = "auto";
+			return a;
+		});
+		let activeGlitchTimer: number | undefined;
 
 		function ensureAudio(): AudioContext | null {
 			try {
@@ -53,13 +62,23 @@
 			if (!audioUnlocked) return;
 
 			try {
-				glitchAudio.currentTime = 0;
-				const p = glitchAudio.play();
-				if (p) {
-					p.catch(() => {
-						// Fallback if browser blocks HTMLAudio
-					});
-				}
+				clearTimeout(activeGlitchTimer);
+				glitchClips.forEach((a) => {
+					a.pause();
+					a.currentTime = 0;
+				});
+
+				const clip = glitchClips[Math.floor(Math.random() * glitchClips.length)];
+				clip.volume = 0.45;
+				clip.currentTime = 0;
+				const p = clip.play();
+				if (p) p.catch(() => {});
+
+				// Match audio duration strictly to the 270ms visual glitch animation
+				activeGlitchTimer = window.setTimeout(() => {
+					clip.pause();
+					clip.currentTime = 0;
+				}, GLITCH_DURATION_MS);
 			} catch {
 				// Ignore audio errors
 			}
