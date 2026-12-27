@@ -101,6 +101,7 @@ The title starts as one word printed several times in pink, white and periwinkle
 - One consistent look for the whole strip. A Mumbattan-style test panel looked out of place.
 - A neon magenta kitchen close-up with a big grin also looked out of place beside the calmer trailer-based panels. Draw new panels with approved ones attached as style references (`scripts/comic/style-ref-*.jpg`), so they all look like one film.
 - Gloss went back and forth: full gloss was too much and fully matte was too flat. **Approved balance: deep shadows with a small amount of gloss on metal, glass and wet surfaces only.**
+- Homepage: he prefers the existing comic-card hero (bright accents, stickers, framed picture). A full-width sunrise hero in indigo and orange was tried and rejected. Do not restyle the homepage this way again. He also prefers the original intro text ("crafting fast, resilient web systems") over a plainer rewrite.
 - No panel numbers in captions.
 - No Spider-Man characters, masks, webs or phrasing in the art. Dialogue stays in HTML, never in the image.
 

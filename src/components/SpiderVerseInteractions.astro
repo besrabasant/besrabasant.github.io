@@ -235,7 +235,8 @@
 			} else {
 				playMovieComicSound(word);
 			}
-			spawnComicImpact(x, y, word);
+			// Sound only here: the popup would hide the menu icon animation
+			if (!target.closest("#mobile-menu-btn")) spawnComicImpact(x, y, word);
 		});
 
 		// Synced visual + audio dimensional glitch on hero title
