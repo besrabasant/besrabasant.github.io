@@ -128,56 +128,92 @@ const hobbies = [
 					</div>
 				</div>
 
-				<!-- 4-Panel Comic Strip -->
+				<!-- 4-Panel Visual Comic Strip -->
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 					<!-- Panel 1 -->
-					<article class="comic-card p-6 relative overflow-hidden">
-						<div class="flex items-center justify-between gap-2 mb-3">
-							<span class="caption-box text-[10px]">PANEL 01 // THE SPARK</span>
-							<span class="sfx-sticker text-xs">THWIP!</span>
+					<article class="comic-card overflow-hidden relative group">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
+							<img
+								src="/comic/panel-1.jpg"
+								alt="Panel 01: Architect sketching holographic system diagrams"
+								width={1280}
+								height={720}
+								class="w-full aspect-video object-cover block"
+								loading="lazy"
+							/>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 01 // THE SPARK</span>
+							<span class="absolute top-3 right-3 sfx-sticker text-xs">THWIP!</span>
 						</div>
-						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">From Full-Stack to Systems</h2>
-						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
-							10+ years ago it started with shipping full-stack web apps. Today, that craft spans end-to-end distributed systems in <strong class="text-[var(--ink)]">Go</strong>, <strong class="text-[var(--ink)]">TypeScript</strong>, <strong class="text-[var(--ink)]">React</strong>, <strong class="text-[var(--ink)]">Vue.js</strong>, <strong class="text-[var(--ink)]">Node.js</strong>, and <strong class="text-[var(--ink)]">Laravel</strong>.
-						</p>
+						<div class="px-5 py-3.5 bg-[var(--surface)] flex items-center justify-between gap-3">
+							<p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[var(--ink)] m-0">
+								10+ yrs: Full-Stack → Distributed Systems (Go · TS · React · Vue · Laravel)
+							</p>
+						</div>
 					</article>
 
 					<!-- Panel 2 -->
-					<article class="comic-card comic-card--cyan p-6 relative overflow-hidden">
-						<div class="flex items-center justify-between gap-2 mb-3">
-							<span class="caption-box text-[10px]">PANEL 02 // DATA VELOCITY</span>
-							<span class="sfx-sticker sfx-sticker--cyan text-xs">WHOOSH!</span>
+					<article class="comic-card comic-card--cyan overflow-hidden relative group">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
+							<img
+								src="/comic/panel-2.jpg"
+								alt="Panel 02: High-velocity telemetry and data pipelines"
+								width={1280}
+								height={720}
+								class="w-full aspect-video object-cover block"
+								loading="lazy"
+							/>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 02 // DATA VELOCITY</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--cyan text-xs">WHOOSH!</span>
 						</div>
-						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Pipelines Under Heavy Load</h2>
-						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
-							Clarity and fault tolerance first: high-throughput messaging and time-series analytics powered by <strong class="text-[var(--ink)]">TDengine</strong>, <strong class="text-[var(--ink)]">Kafka</strong>, <strong class="text-[var(--ink)]">PostgreSQL</strong>, <strong class="text-[var(--ink)]">Redis</strong>, <strong class="text-[var(--ink)]">MongoDB</strong>, and <strong class="text-[var(--ink)]">MySQL</strong>.
-						</p>
+						<div class="px-5 py-3.5 bg-[var(--surface)] flex items-center justify-between gap-3">
+							<p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[var(--ink)] m-0">
+								Time-Series &amp; Pipelines (TDengine · Kafka · PostgreSQL · Redis)
+							</p>
+						</div>
 					</article>
 
 					<!-- Panel 3 -->
-					<article class="comic-card comic-card--yellow p-6 relative overflow-hidden">
-						<div class="flex items-center justify-between gap-2 mb-3">
-							<span class="caption-box text-[10px]">PANEL 03 // CLOUD &amp; AI</span>
-							<span class="sfx-sticker sfx-sticker--yellow text-xs">ZAP!</span>
+					<article class="comic-card comic-card--yellow overflow-hidden relative group">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
+							<img
+								src="/comic/panel-3.jpg"
+								alt="Panel 03: Orbital cloud clusters and AI neural core"
+								width={1280}
+								height={720}
+								class="w-full aspect-video object-cover block"
+								loading="lazy"
+							/>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 03 // CLOUD &amp; AI</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--yellow text-xs">ZAP!</span>
 						</div>
-						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Zero-Downtime &amp; AI Agents</h2>
-						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
-							Automated from bare metal to edge using <strong class="text-[var(--ink)]">Kubernetes</strong>, <strong class="text-[var(--ink)]">Terraform</strong>, <strong class="text-[var(--ink)]">AWS</strong>, <strong class="text-[var(--ink)]">GCP</strong>, <strong class="text-[var(--ink)]">Cloudflare</strong>, <strong class="text-[var(--ink)]">Ansible</strong>, and <strong class="text-[var(--ink)]">Linux</strong> — plus <strong class="text-[var(--ink)]">AI &amp; LLM automation</strong>.
-						</p>
+						<div class="px-5 py-3.5 bg-[var(--surface)] flex items-center justify-between gap-3">
+							<p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[var(--ink)] m-0">
+								Cloud-Native &amp; AI Agents (K8s · Terraform · AWS · GCP · Cloudflare)
+							</p>
+						</div>
 					</article>
 
 					<!-- Panel 4 -->
-					<article class="comic-card p-6 relative overflow-hidden">
-						<div class="hidden sm:block absolute -top-5 -right-4 z-20">
-							<ComicActionBurst text="NOW!" />
+					<article class="comic-card overflow-hidden relative group">
+						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)]">
+							<img
+								src="/comic/panel-4.jpg"
+								alt="Panel 04: Architect and motorbike overlooking neon skyline"
+								width={1280}
+								height={720}
+								class="w-full aspect-video object-cover block"
+								loading="lazy"
+							/>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">PANEL 04 // EARTH-40BEARS</span>
+							<div class="hidden sm:block absolute -bottom-3 right-2 z-20 scale-75">
+								<ComicActionBurst text="NOW!" />
+							</div>
 						</div>
-						<div class="flex items-center justify-between gap-2 mb-3">
-							<span class="caption-box text-[10px]">PANEL 04 // EARTH-40BEARS</span>
+						<div class="px-5 py-3.5 bg-[var(--surface)] flex items-center justify-between gap-3">
+							<p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[var(--ink)] m-0">
+								Software Architect &amp; DevOps @ 40Bears Tech Corp — Open Road Ready
+							</p>
 						</div>
-						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Shipping at 40Bears Tech Corp</h2>
-						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
-							Whether untangling production bottlenecks, mentoring engineers, or sketching system boundaries, the mission stays simple: build software that is easy to observe, scale, and evolve.
-						</p>
 					</article>
 				</div>
 			</section>

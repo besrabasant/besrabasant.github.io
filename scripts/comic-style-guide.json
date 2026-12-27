@@ -1,0 +1,21 @@
+{
+  "styleName": "Spider-Verse Cinematic Comic",
+  "aspectRatio": "16:9",
+  "palette": {
+    "background": "#070612",
+    "ink": "#111318",
+    "cyan": "#00f0ff",
+    "magenta": "#ff007f",
+    "yellow": "#ffe600"
+  },
+  "artDirection": [
+    "bold black comic ink outlines",
+    "Ben-Day halftone dot gradients and shading",
+    "subtle cyan (#00f0ff) and magenta (#ff007f) CMYK chromatic aberration edge splitting",
+    "deep midnight indigo (#070612) shadows with electric cyan, neon magenta, and golden yellow (#ffe600) rim lighting",
+    "Jack Kirby Krackle ink-and-energy accents where energy or data flows"
+  ],
+  "constraints": [
+    "NO text, letters, numbers, speech bubbles, or watermarks inside the image"
+  ]
+}
