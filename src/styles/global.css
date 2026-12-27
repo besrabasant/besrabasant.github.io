@@ -204,7 +204,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .comic-panel-cut {
-	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%);
+}
+
+.comic-panel-cut-both {
+	clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+}
+
+.cinema-portal-glow {
+	background:
+		radial-gradient(circle at 50% 50%, rgba(255, 0, 127, 0.35) 0%, rgba(0, 240, 255, 0.22) 38%, transparent 70%);
+}
+
+.poster-headline {
+	-webkit-text-stroke: 1.5px #111318;
+	paint-order: stroke fill;
 }
 
 /* Chromatic Aberration / CMYK Split Portrait */
