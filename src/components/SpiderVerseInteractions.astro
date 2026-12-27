@@ -1,0 +1,53 @@
+<script>
+	function initSpiderVerseInteractions() {
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const sfxWords = ["THWIP!", "ZAP!", "POW!", "SNAP!", "BOOM!", "WHOOSH!"];
+		const colors = [
+			{ bg: "var(--accent-magenta)", fg: "#ffffff" },
+			{ bg: "var(--accent-cyan)", fg: "#111318" },
+			{ bg: "var(--accent-yellow)", fg: "#111318" },
+		];
+
+		function spawnSfxBurst(x: number, y: number) {
+			if (reducedMotion) return;
+			const word = sfxWords[Math.floor(Math.random() * sfxWords.length)];
+			const palette = colors[Math.floor(Math.random() * colors.length)];
+			const tilt = Math.floor(Math.random() * 24) - 12;
+
+			const el = document.createElement("span");
+			el.textContent = word;
+			el.className = "sfx-burst-popup";
+			el.style.left = `${x}px`;
+			el.style.top = `${y}px`;
+			el.style.backgroundColor = palette.bg;
+			el.style.color = palette.fg;
+			el.style.setProperty("--tilt", `${tilt}deg`);
+
+			document.body.appendChild(el);
+			setTimeout(() => el.remove(), 550);
+		}
+
+		document.addEventListener("click", (e) => {
+			const target = e.target as HTMLElement | null;
+			if (!target) return;
+
+			const interactive = target.closest(
+				".comic-btn, .sfx-sticker, .caption-box, .tag-pill, .theme-toggle"
+			);
+			if (!interactive) return;
+
+			// Cycle sticker text if user clicked an sfx-sticker
+			if (interactive.classList.contains("sfx-sticker")) {
+				const current = interactive.textContent?.trim() || "";
+				const idx = sfxWords.indexOf(current);
+				interactive.textContent = sfxWords[(idx + 1) % sfxWords.length];
+			}
+
+			const x = e.clientX || interactive.getBoundingClientRect().left + interactive.getBoundingClientRect().width / 2;
+			const y = e.clientY || interactive.getBoundingClientRect().top;
+			spawnSfxBurst(x, y);
+		});
+	}
+
+	initSpiderVerseInteractions();
+</script>

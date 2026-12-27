@@ -200,6 +200,35 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
+@keyframes sfx-pop {
+	0% {
+		opacity: 1;
+		transform: translate(-50%, -50%) rotate(var(--tilt, -6deg)) scale(0.6);
+	}
+	45% {
+		opacity: 1;
+		transform: translate(-50%, -115%) rotate(var(--tilt, -6deg)) scale(1.15);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-50%, -165%) rotate(var(--tilt, -6deg)) scale(0.95);
+	}
+}
+
+.sfx-burst-popup {
+	position: fixed;
+	z-index: 9999;
+	pointer-events: none;
+	font-family: var(--font-comic);
+	font-size: 1.15rem;
+	letter-spacing: 0.08em;
+	line-height: 1;
+	padding: 0.3rem 0.65rem;
+	border: 2px solid #111318;
+	box-shadow: 3px 3px 0 #111318;
+	animation: sfx-pop 520ms steps(5, end) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.comic-card {
 		transition: border-color 160ms ease, box-shadow 160ms ease;
