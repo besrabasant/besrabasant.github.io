@@ -223,12 +223,20 @@
 
 		if (glitchTitle && !reducedMotion) {
 			glitchTitle.addEventListener("mouseenter", triggerGlitch);
-			setInterval(() => {
-				const rect = glitchTitle.getBoundingClientRect();
-				if (rect.bottom > 0 && rect.top < window.innerHeight) {
-					triggerGlitch();
-				}
-			}, 4800);
+
+			const scheduleNextGlitch = () => {
+				// Randomized jitter between 2.2s and 6.8s
+				const jitterMs = 2200 + Math.random() * 4600;
+				setTimeout(() => {
+					const rect = glitchTitle.getBoundingClientRect();
+					if (rect.bottom > 0 && rect.top < window.innerHeight) {
+						triggerGlitch();
+					}
+					scheduleNextGlitch();
+				}, jitterMs);
+			};
+
+			scheduleNextGlitch();
 		}
 
 		// Magnetic field generators on buttons & stickers
