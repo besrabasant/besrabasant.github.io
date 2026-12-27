@@ -1,10 +1,12 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
+import ComicActionBurst from "../components/ComicActionBurst.astro";
 import CrosshatchCornerTape from "../components/CrosshatchCornerTape.astro";
 import Footer from "../components/Footer.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
 import SpiderPunkZineTag from "../components/SpiderPunkZineTag.astro";
+import SpiderSenseArcs from "../components/SpiderSenseArcs.astro";
 import SpiderWebCorner from "../components/SpiderWebCorner.astro";
 import { SITE_TITLE } from "../consts";
 
@@ -91,43 +93,92 @@ const hobbies = [
 				<SpiderWebCorner />
 			</div>
 
-			<!-- Origin Story Hero -->
-			<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-				<div class="lg:col-span-5 relative">
-					<CrosshatchCornerTape position="top-left" />
-					<CrosshatchCornerTape position="bottom-right" />
-					<div class="border-2 border-[var(--border-ink)] shadow-[7px_7px_0_var(--accent-magenta)] bg-[var(--surface-alt)] overflow-hidden -rotate-1 hover:rotate-0 transition-transform">
-						<img
-							src="/me.jpg"
-							alt="Basant Besra"
-							width={800}
-							height={600}
-							class="w-full aspect-[4/3] object-cover block"
-						/>
+			<!-- Origin Story: Comic-Book 4-Panel Strip -->
+			<section class="space-y-8">
+				<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+					<div class="lg:col-span-5 relative">
+						<div class="hidden sm:block absolute -top-9 -left-8 z-20 pointer-events-none">
+							<SpiderSenseArcs />
+						</div>
+						<CrosshatchCornerTape position="top-left" />
+						<CrosshatchCornerTape position="bottom-right" />
+						<div class="border-2 border-[var(--border-ink)] shadow-[7px_7px_0_var(--accent-magenta)] bg-[var(--surface-alt)] overflow-hidden -rotate-1 hover:rotate-0 transition-transform">
+							<img
+								src="/me.jpg"
+								alt="Basant Besra"
+								width={800}
+								height={600}
+								class="w-full aspect-[4/3] object-cover block"
+							/>
+						</div>
+					</div>
+
+					<div class="lg:col-span-7">
+						<div class="flex flex-wrap items-center gap-3 mb-4">
+							<span class="caption-box">ORIGIN ISSUE // #010</span>
+							<span class="sfx-sticker sfx-sticker--yellow playful-wiggle">10+ YRS XP!</span>
+							<SpiderPunkZineTag words={["SYSTEM", "ARCHITECT"]} />
+						</div>
+						<h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 cmyk-title uppercase -skew-x-2">
+							The Origin Story
+						</h1>
+						<p class="text-lg text-[var(--muted)] max-w-2xl">
+							Four panels from a decade of shipping code, breaking bottlenecks, and architecting cloud-native systems at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>.
+						</p>
 					</div>
 				</div>
 
-				<div class="lg:col-span-7">
-					<div class="flex flex-wrap items-center gap-3 mb-4">
-						<span class="caption-box">ORIGIN STORY</span>
-						<span class="sfx-sticker sfx-sticker--yellow playful-wiggle">10+ YRS XP!</span>
-						<SpiderPunkZineTag words={["SYSTEM", "ARCHITECT"]} />
-					</div>
-					<h1 class="text-4xl sm:text-5xl font-bold mb-5 cmyk-title">About Me</h1>
-					<div class="space-y-4 text-[var(--muted)] leading-relaxed">
-						<p>
-							With <strong class="text-[var(--ink)]">10+ years</strong> of hands-on experience in software engineering, I work as a <strong class="text-[var(--ink)]">Software Architect &amp; DevOps Engineer</strong> at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>. Over the past decade, I have evolved from building full-stack web products into designing resilient, end-to-end distributed systems across <strong class="text-[var(--ink)]">Go</strong>, <strong class="text-[var(--ink)]">TypeScript</strong>, <strong class="text-[var(--ink)]">React</strong>, <strong class="text-[var(--ink)]">Vue.js</strong>, <strong class="text-[var(--ink)]">Node.js</strong>, and <strong class="text-[var(--ink)]">Laravel</strong>.
+				<!-- 4-Panel Comic Strip -->
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<!-- Panel 1 -->
+					<article class="comic-card p-6 relative overflow-hidden">
+						<div class="flex items-center justify-between gap-2 mb-3">
+							<span class="caption-box text-[10px]">PANEL 01 // THE SPARK</span>
+							<span class="sfx-sticker text-xs">THWIP!</span>
+						</div>
+						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">From Full-Stack to Systems</h2>
+						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
+							10+ years ago it started with shipping full-stack web apps. Today, that craft spans end-to-end distributed systems in <strong class="text-[var(--ink)]">Go</strong>, <strong class="text-[var(--ink)]">TypeScript</strong>, <strong class="text-[var(--ink)]">React</strong>, <strong class="text-[var(--ink)]">Vue.js</strong>, <strong class="text-[var(--ink)]">Node.js</strong>, and <strong class="text-[var(--ink)]">Laravel</strong>.
 						</p>
-						<p>
-							My architecture philosophy centers on clarity, fault tolerance, and pragmatic scale—choosing the right tool for the workload rather than chasing hype. On the data and messaging layer, I build high-throughput pipelines and real-time analytics backed by <strong class="text-[var(--ink)]">TDengine</strong>, <strong class="text-[var(--ink)]">PostgreSQL</strong>, <strong class="text-[var(--ink)]">Redis</strong>, <strong class="text-[var(--ink)]">Kafka</strong>, <strong class="text-[var(--ink)]">MongoDB</strong>, and <strong class="text-[var(--ink)]">MySQL</strong>, ensuring systems stay fast and predictable even under heavy load.
+					</article>
+
+					<!-- Panel 2 -->
+					<article class="comic-card comic-card--cyan p-6 relative overflow-hidden">
+						<div class="flex items-center justify-between gap-2 mb-3">
+							<span class="caption-box text-[10px]">PANEL 02 // DATA VELOCITY</span>
+							<span class="sfx-sticker sfx-sticker--cyan text-xs">WHOOSH!</span>
+						</div>
+						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Pipelines Under Heavy Load</h2>
+						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
+							Clarity and fault tolerance first: high-throughput messaging and time-series analytics powered by <strong class="text-[var(--ink)]">TDengine</strong>, <strong class="text-[var(--ink)]">Kafka</strong>, <strong class="text-[var(--ink)]">PostgreSQL</strong>, <strong class="text-[var(--ink)]">Redis</strong>, <strong class="text-[var(--ink)]">MongoDB</strong>, and <strong class="text-[var(--ink)]">MySQL</strong>.
 						</p>
-						<p>
-							On the infrastructure side, I bridge application engineering and operations using <strong class="text-[var(--ink)]">Kubernetes</strong>, <strong class="text-[var(--ink)]">Terraform</strong>, <strong class="text-[var(--ink)]">AWS</strong>, <strong class="text-[var(--ink)]">GCP</strong>, <strong class="text-[var(--ink)]">Cloudflare</strong>, <strong class="text-[var(--ink)]">Ansible</strong>, and <strong class="text-[var(--ink)]">Linux</strong>—automating everything from infrastructure provisioning to zero-downtime CI/CD delivery. More recently, I have been actively building <strong class="text-[var(--ink)]">AI &amp; LLM-powered workflows</strong> and developer automation to help teams ship faster with higher confidence.
+					</article>
+
+					<!-- Panel 3 -->
+					<article class="comic-card comic-card--yellow p-6 relative overflow-hidden">
+						<div class="flex items-center justify-between gap-2 mb-3">
+							<span class="caption-box text-[10px]">PANEL 03 // CLOUD &amp; AI</span>
+							<span class="sfx-sticker sfx-sticker--yellow text-xs">ZAP!</span>
+						</div>
+						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Zero-Downtime &amp; AI Agents</h2>
+						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
+							Automated from bare metal to edge using <strong class="text-[var(--ink)]">Kubernetes</strong>, <strong class="text-[var(--ink)]">Terraform</strong>, <strong class="text-[var(--ink)]">AWS</strong>, <strong class="text-[var(--ink)]">GCP</strong>, <strong class="text-[var(--ink)]">Cloudflare</strong>, <strong class="text-[var(--ink)]">Ansible</strong>, and <strong class="text-[var(--ink)]">Linux</strong> — plus <strong class="text-[var(--ink)]">AI &amp; LLM automation</strong>.
 						</p>
-						<p>
-							Whether I am untangling a tricky production bottleneck, mentoring engineers, or sketching out a new system boundary, I care deeply about craftsmanship—code and infrastructure that are easy to reason about, observe, and evolve.
+					</article>
+
+					<!-- Panel 4 -->
+					<article class="comic-card p-6 relative overflow-hidden">
+						<div class="hidden sm:block absolute -top-5 -right-4 z-20">
+							<ComicActionBurst text="NOW!" />
+						</div>
+						<div class="flex items-center justify-between gap-2 mb-3">
+							<span class="caption-box text-[10px]">PANEL 04 // EARTH-40BEARS</span>
+						</div>
+						<h2 class="text-xl font-bold mb-2 text-[var(--ink)]">Shipping at 40Bears Tech Corp</h2>
+						<p class="text-sm sm:text-base text-[var(--muted)] m-0">
+							Whether untangling production bottlenecks, mentoring engineers, or sketching system boundaries, the mission stays simple: build software that is easy to observe, scale, and evolve.
 						</p>
-					</div>
+					</article>
 				</div>
 			</section>
 
