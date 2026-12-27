@@ -5,11 +5,71 @@
 ></div>
 
 <script>
-	import { animate, createTimeline } from "animejs";
+	import { animate, createTimeline, stagger, steps } from "animejs";
 
 	function initScrollAnimations() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const progressBar = document.getElementById("scroll-progress-bar");
+
+		// 0. Choreographed Hero Entrance & Ambient "On Twos" Motion
+		if (!reducedMotion) {
+			const heroItems = document.querySelectorAll<HTMLElement>("[data-hero-left] > *");
+			const heroCard = document.querySelector<HTMLElement>("[data-hero-parallax] > .comic-card");
+			const heroPortal = document.querySelector<HTMLElement>("[data-hero-portal]");
+			const heroWatermark = document.querySelector<HTMLElement>("[data-hero-section] .dimension-watermark");
+
+			if (heroItems.length > 0) {
+				animate(heroItems, {
+					opacity: [0, 1],
+					translateX: [-24, 0],
+					duration: 380,
+					delay: stagger(75),
+					ease: steps(5),
+					onComplete: () => {
+						heroItems.forEach((el) => {
+							el.style.transform = "";
+							el.style.opacity = "";
+						});
+					},
+				});
+			}
+
+			if (heroCard) {
+				animate(heroCard, {
+					opacity: [0, 1],
+					scale: [0.92, 1],
+					rotate: [-3, 1],
+					duration: 420,
+					delay: 140,
+					ease: steps(5),
+					onComplete: () => {
+						heroCard.style.transform = "";
+						heroCard.style.opacity = "";
+					},
+				});
+			}
+
+			if (heroPortal) {
+				animate(heroPortal, {
+					scale: [0.94, 1.08],
+					opacity: [0.6, 1],
+					duration: 2400,
+					alternate: true,
+					loop: true,
+					ease: "inOutSine",
+				});
+			}
+
+			if (heroWatermark) {
+				animate(heroWatermark, {
+					translateY: [-3, 3],
+					duration: 1800,
+					alternate: true,
+					loop: true,
+					ease: steps(4),
+				});
+			}
+		}
 
 		// 1. Virtual Scrubbed Anime.js Timeline driven by page scroll
 		const virtualTimeline = !reducedMotion
