@@ -1,19 +1,88 @@
 <script>
 	function initSpiderVerseInteractions() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const sfxWords = ["THWIP!", "ZAP!", "POW!", "SNAP!", "BOOM!", "WHOOSH!"];
+		const sfxWords = ["THWIP!", "ZAP!", "POW!", "SNAP!", "BOOM!", "KRAK!"];
 		const colors = [
 			{ bg: "var(--accent-magenta)", fg: "#ffffff" },
 			{ bg: "var(--accent-cyan)", fg: "#111318" },
 			{ bg: "var(--accent-yellow)", fg: "#111318" },
 		];
 
-		function spawnSfxBurst(x: number, y: number) {
-			if (reducedMotion) return;
-			const word = sfxWords[Math.floor(Math.random() * sfxWords.length)];
-			const palette = colors[Math.floor(Math.random() * colors.length)];
-			const tilt = Math.floor(Math.random() * 24) - 12;
+		let audioCtx: AudioContext | null = null;
 
+		function playComicSound(word: string) {
+			try {
+				const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+				if (!Ctx) return;
+				if (!audioCtx) audioCtx = new Ctx();
+				if (audioCtx.state === "suspended") audioCtx.resume();
+
+				const now = audioCtx.currentTime;
+				const master = audioCtx.createGain();
+				master.gain.setValueAtTime(0.12, now);
+				master.connect(audioCtx.destination);
+
+				const osc = audioCtx.createOscillator();
+				const gain = audioCtx.createGain();
+				osc.connect(gain);
+				gain.connect(master);
+
+				if (word === "THWIP!" || word === "WHOOSH!") {
+					// Snappy rising web-shoot sweep
+					osc.type = "triangle";
+					osc.frequency.setValueAtTime(220, now);
+					osc.frequency.exponentialRampToValueAtTime(1100, now + 0.09);
+					gain.gain.setValueAtTime(0.9, now);
+					gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+					osc.start(now);
+					osc.stop(now + 0.12);
+				} else if (word === "ZAP!" || word === "KRAK!") {
+					// Electric comic zap
+					osc.type = "sawtooth";
+					osc.frequency.setValueAtTime(880, now);
+					osc.frequency.exponentialRampToValueAtTime(180, now + 0.11);
+					gain.gain.setValueAtTime(0.7, now);
+					gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+					osc.start(now);
+					osc.stop(now + 0.13);
+				} else if (word === "POW!" || word === "BOOM!") {
+					// Punchy comic impact thud
+					osc.type = "sine";
+					osc.frequency.setValueAtTime(170, now);
+					osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+					gain.gain.setValueAtTime(1, now);
+					gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+					osc.start(now);
+					osc.stop(now + 0.16);
+				} else {
+					// Crisp comic SNAP!
+					osc.type = "square";
+					osc.frequency.setValueAtTime(620, now);
+					osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+					gain.gain.setValueAtTime(0.65, now);
+					gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+					osc.start(now);
+					osc.stop(now + 0.08);
+				}
+			} catch {
+				// Ignore audio errors if blocked by browser policy
+			}
+		}
+
+		function spawnComicImpact(x: number, y: number, word: string) {
+			if (reducedMotion) return;
+			const palette = colors[Math.floor(Math.random() * colors.length)];
+			const tilt = Math.floor(Math.random() * 28) - 14;
+
+			// 1. Expanding CMYK impact ring
+			const ring = document.createElement("span");
+			ring.className = "sfx-impact-ring";
+			ring.style.left = `${x}px`;
+			ring.style.top = `${y}px`;
+			document.body.appendChild(ring);
+			setTimeout(() => ring.remove(), 420);
+
+			// 2. Stepped comic SFX word burst
 			const el = document.createElement("span");
 			el.textContent = word;
 			el.className = "sfx-burst-popup";
@@ -22,30 +91,33 @@
 			el.style.backgroundColor = palette.bg;
 			el.style.color = palette.fg;
 			el.style.setProperty("--tilt", `${tilt}deg`);
-
 			document.body.appendChild(el);
 			setTimeout(() => el.remove(), 550);
 		}
 
 		document.addEventListener("click", (e) => {
+			// Skip if user is selecting text
+			if (window.getSelection()?.toString()) return;
+
 			const target = e.target as HTMLElement | null;
 			if (!target) return;
 
-			const interactive = target.closest(
-				".comic-btn, .sfx-sticker, .caption-box, .tag-pill, .theme-toggle"
-			);
-			if (!interactive) return;
-
 			// Cycle sticker text if user clicked an sfx-sticker
-			if (interactive.classList.contains("sfx-sticker")) {
-				const current = interactive.textContent?.trim() || "";
+			const sticker = target.closest(".sfx-sticker");
+			let word = sfxWords[Math.floor(Math.random() * sfxWords.length)];
+			if (sticker) {
+				const current = sticker.textContent?.trim() || "";
 				const idx = sfxWords.indexOf(current);
-				interactive.textContent = sfxWords[(idx + 1) % sfxWords.length];
+				word = sfxWords[(idx + 1) % sfxWords.length];
+				sticker.textContent = word;
 			}
 
-			const x = e.clientX || interactive.getBoundingClientRect().left + interactive.getBoundingClientRect().width / 2;
-			const y = e.clientY || interactive.getBoundingClientRect().top;
-			spawnSfxBurst(x, y);
+			const rect = target.getBoundingClientRect();
+			const x = e.clientX || rect.left + rect.width / 2;
+			const y = e.clientY || rect.top + rect.height / 2;
+
+			playComicSound(word);
+			spawnComicImpact(x, y, word);
 		});
 	}
 

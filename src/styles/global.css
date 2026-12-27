@@ -220,13 +220,36 @@ h1, h2, h3, h4, h5, h6 {
 	z-index: 9999;
 	pointer-events: none;
 	font-family: var(--font-comic);
-	font-size: 1.15rem;
+	font-size: 1.2rem;
 	letter-spacing: 0.08em;
 	line-height: 1;
 	padding: 0.3rem 0.65rem;
 	border: 2px solid #111318;
 	box-shadow: 3px 3px 0 #111318;
 	animation: sfx-pop 520ms steps(5, end) forwards;
+}
+
+@keyframes sfx-ring {
+	0% {
+		opacity: 0.95;
+		transform: translate(-50%, -50%) scale(0.25);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(1.6);
+	}
+}
+
+.sfx-impact-ring {
+	position: fixed;
+	z-index: 9998;
+	pointer-events: none;
+	width: 56px;
+	height: 56px;
+	border-radius: 9999px;
+	border: 3px solid var(--accent-cyan);
+	box-shadow: 3px 0 0 var(--accent-magenta), -3px 0 0 var(--accent-yellow);
+	animation: sfx-ring 400ms steps(4, end) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
