@@ -265,13 +265,17 @@ h1, h2, h3, h4, h5, h6 {
 	z-index: 9999;
 	pointer-events: none;
 	font-family: var(--font-comic);
-	font-size: 1.2rem;
+	font-size: 1.45rem;
 	letter-spacing: 0.08em;
 	line-height: 1;
-	padding: 0.3rem 0.65rem;
-	border: 2px solid #111318;
-	box-shadow: 3px 3px 0 #111318;
-	animation: sfx-pop 520ms steps(5, end) forwards;
+	padding: 0.55rem 0.95rem;
+	border: 2.5px solid #111318;
+	box-shadow: 4px 4px 0 #111318, -2px -2px 0 var(--accent-cyan);
+	clip-path: polygon(
+		6% 12%, 22% 0%, 38% 10%, 55% 0%, 72% 10%, 92% 2%,
+		100% 35%, 94% 58%, 100% 85%, 78% 100%, 58% 90%, 38% 100%, 16% 90%, 0% 96%, 6% 62%, 0% 35%
+	);
+	animation: sfx-pop 540ms steps(5, end) forwards;
 }
 
 @keyframes sfx-ring {
@@ -378,7 +382,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .cmyk-title {
-	text-shadow: -3px -1px 0 var(--accent-cyan), 3px 1px 0 var(--accent-magenta);
+	text-shadow:
+		-4px -1px 0 var(--accent-cyan),
+		4px 1px 0 var(--accent-magenta),
+		0 8px 28px light-dark(rgba(17, 19, 24, 0.18), rgba(0, 0, 0, 0.85));
 }
 
 .cmyk-hover:hover {
