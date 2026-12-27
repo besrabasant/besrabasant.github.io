@@ -63,7 +63,51 @@
 			});
 		}
 
-		// 2. Scroll Progress + Virtual Timeline Seek + Velocity CMYK ChromaShifter
+		// 2. Stepped Comic-Panel Slam Reveals
+		const cards = Array.from(
+			document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) .comic-card")
+		);
+		const revealed = new WeakSet<HTMLElement>();
+
+		function revealCard(el: HTMLElement, idx: number) {
+			if (revealed.has(el)) return;
+			revealed.add(el);
+			const fromLeft = idx % 2 === 0;
+
+			animate(el, {
+				opacity: [0, 1],
+				translateX: [fromLeft ? -30 : 30, 0],
+				translateY: [28, 0],
+				skewX: [fromLeft ? -5 : 5, 0],
+				scale: [0.93, 1],
+				rotate: [fromLeft ? -2 : 2, 0],
+				duration: 340,
+				delay: (idx % 3) * 70,
+				ease: steps(4),
+				onBegin: () => {
+					el.style.boxShadow = "10px 10px 0 var(--accent-cyan), -5px -5px 0 var(--accent-magenta)";
+				},
+				onComplete: () => {
+					el.style.transform = "";
+					el.style.opacity = "";
+					el.style.boxShadow = "";
+				},
+			});
+		}
+
+		if (!reducedMotion && cards.length > 0) {
+			cards.forEach((el, idx) => {
+				const rect = el.getBoundingClientRect();
+				if (rect.top < window.innerHeight * 0.95) {
+					revealed.add(el);
+				} else {
+					el.style.opacity = "0";
+					el.dataset.revealIdx = String(idx);
+				}
+			});
+		}
+
+		// 3. Scroll Progress + Virtual Timeline Seek + Velocity CMYK ChromaShifter + Reveal Check
 		let lastScrollY = window.scrollY;
 		let resetTimer: number | undefined;
 		let rafScheduled = false;
@@ -85,6 +129,16 @@
 			}
 
 			if (reducedMotion) return;
+
+			// Reveal any cards entering viewport
+			cards.forEach((el, idx) => {
+				if (!revealed.has(el)) {
+					const rect = el.getBoundingClientRect();
+					if (rect.top < window.innerHeight * 0.96) {
+						revealCard(el, idx);
+					}
+				}
+			});
 
 			// Velocity-driven CMYK Chromatic Aberration (ChromaShifter)
 			const dy = window.scrollY - lastScrollY;
@@ -122,54 +176,6 @@
 		syncScroll();
 		window.addEventListener("scroll", onScrollEvent, { passive: true });
 		window.addEventListener("resize", onScrollEvent, { passive: true });
-
-		if (reducedMotion) return;
-
-		// 3. Stepped Diagonal Comic-Panel Clip-Path Wipe on Entry
-		const cards = Array.from(
-			document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) .comic-card")
-		);
-
-		if (cards.length > 0) {
-			cards.forEach((el) => {
-				el.style.clipPath = "polygon(0 0, 0 0, 0 100%, 0 100%)";
-			});
-
-			const observer = new IntersectionObserver(
-				(entries) => {
-					const visible = entries
-						.filter((e) => e.isIntersecting)
-						.map((e) => e.target as HTMLElement);
-
-					if (visible.length === 0) return;
-					visible.forEach((el) => observer.unobserve(el));
-
-					visible.forEach((el, idx) => {
-						animate(el, {
-							clipPath: [
-								"polygon(0 0, 12% 0, 0 100%, 0 100%)",
-								"polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-							],
-							scale: [0.94, 1],
-							duration: 320,
-							delay: idx * 75,
-							ease: steps(5),
-							onBegin: () => {
-								el.style.boxShadow = "10px 10px 0 var(--accent-cyan), -5px -5px 0 var(--accent-magenta)";
-							},
-							onComplete: () => {
-								el.style.clipPath = "";
-								el.style.transform = "";
-								el.style.boxShadow = "";
-							},
-						});
-					});
-				},
-				{ threshold: 0.08, rootMargin: "0px 0px -25px 0px" }
-			);
-
-			cards.forEach((el) => observer.observe(el));
-		}
 	}
 
 	initScrollAnimations();
