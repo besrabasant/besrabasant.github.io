@@ -28,6 +28,8 @@ const featuredProject = projects.find((p) => p.data.featured) ?? projects[0];
 
 const stack = [
 	"Go",
+	"Python",
+	"FastAPI",
 	"TypeScript",
 	"React",
 	"Vue.js",
@@ -38,10 +40,13 @@ const stack = [
 	"Redis",
 	"Kafka",
 	"NATS",
+	"MQTT",
+	"EMQX",
 	"Kubernetes",
 	"Terraform",
 	"AWS / GCP",
 	"Cloudflare",
+	"Raspberry Pi",
 	"AI / LLMs",
 ];
 ---
@@ -182,7 +187,7 @@ const stack = [
 									<img
 										id="hero-portrait-img"
 										src="/comic/hero-ink.jpg"
-										alt="Basant Besra sitting on a roadside wall beside his adventure motorbike, drawn in ink"
+										alt="Basant Besra sitting on a roadside wall beside his adventure motorbike, with the city below at sunrise"
 										width={1280}
 										height={720}
 										class="w-full aspect-[16/10] object-cover block transition-all duration-150"
@@ -191,12 +196,6 @@ const stack = [
 										aria-hidden="true"
 										class="absolute inset-0 halftone-bg opacity-50 pointer-events-none"
 									></div>
-									<span
-										id="hero-shader-label"
-										class="absolute bottom-2 right-2 px-2 py-0.5 bg-[#111318]/85 text-[var(--accent-cyan)] border border-[var(--accent-cyan)] font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider"
-									>
-										SHADER: CMYK-PRINT
-									</span>
 								</div>
 
 								<div class="grid grid-cols-2 gap-2 2xl:gap-3 font-[family-name:var(--font-mono)] text-xs 2xl:text-sm">
@@ -395,8 +394,7 @@ const stack = [
 
 			const portraitFrame = document.getElementById("hero-portrait-frame");
 			const portraitImg = document.getElementById("hero-portrait-img");
-			const shaderLabel = document.getElementById("hero-shader-label");
-			if (portraitFrame && portraitImg && shaderLabel) {
+			if (portraitFrame && portraitImg) {
 				const shaders = [
 					{ name: "CMYK-PRINT", filter: "contrast(1.18) saturate(1.15)" },
 					{ name: "NOIR-1933", filter: "grayscale(1) contrast(1.45)" },
@@ -407,7 +405,6 @@ const stack = [
 				portraitFrame.addEventListener("click", () => {
 					sIdx = (sIdx + 1) % shaders.length;
 					portraitImg.style.filter = shaders[sIdx].filter;
-					shaderLabel.textContent = `SHADER: ${shaders[sIdx].name}`;
 				});
 			}
 		</script>

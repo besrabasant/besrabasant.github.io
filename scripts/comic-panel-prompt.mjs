@@ -15,7 +15,7 @@ if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
   node scripts/comic-panel-prompt.mjs --validate
 
 Options:
-  --mood="..."         Atmosphere/mood (default: "kinetic, everyday, candid")
+  --mood="..."         Atmosphere/mood (default: "quiet, everyday, cinematic")
   --expression="..."   Character facial expression/pose cue
   --panel=<n>          Panel number label for metadata
   --no-character       Omit the canonical character lock
@@ -26,15 +26,18 @@ Options:
 }
 
 if (args.includes('--validate')) {
-	const refAbs = path.join(rootDir, guide.character.referenceImage);
-	const refExists = fs.existsSync(refAbs) && fs.statSync(refAbs).size > 0;
+	const refs = [...new Set([guide.character.referenceImage, guide.bike.referenceImage, ...guide.styleReferences])];
+	const refExists = refs.every((ref) => {
+		const refAbs = path.join(rootDir, ref);
+		return fs.existsSync(refAbs) && fs.statSync(refAbs).size > 0;
+	});
 	const comicDir = path.join(rootDir, 'public', 'comic');
 	const panels = fs.existsSync(comicDir)
 		? fs.readdirSync(comicDir).filter((f) => /^panel-\d+\.(jpg|jpeg|png|webp)$/i.test(f)).sort()
 		: [];
 
 	console.log(`Style: ${guide.styleName} (${guide.aspectRatio})`);
-	console.log(`Character & Bike Reference (${guide.character.referenceImage}): ${refExists ? 'OK' : 'MISSING'}`);
+	console.log(`Reference Images (${refs.join(', ')}): ${refExists ? 'OK' : 'MISSING'}`);
 	console.log(`Comic Panels Found (${panels.length}): ${panels.join(', ') || 'none'}`);
 
 	if (!refExists || panels.length === 0) {
@@ -50,7 +53,7 @@ const moodArg = args.find((a) => a.startsWith('--mood='));
 const expressionArg = args.find((a) => a.startsWith('--expression='));
 const panelArg = args.find((a) => a.startsWith('--panel='));
 
-const mood = moodArg ? moodArg.slice('--mood='.length) : 'kinetic, everyday, candid';
+const mood = moodArg ? moodArg.slice('--mood='.length) : 'quiet, everyday, cinematic';
 const expression = expressionArg ? expressionArg.slice('--expression='.length) : 'absorbed in the task, relaxed';
 const panelNumber = panelArg ? Number(panelArg.slice('--panel='.length)) : null;
 const scene = args.filter((a) => !a.startsWith('--')).join(' ').trim();
@@ -61,7 +64,7 @@ if (!scene) {
 }
 
 const parts = [
-	`Generate a ${guide.styleName} illustration panel (${guide.aspectRatio})${panelNumber ? ` for Panel ${panelNumber}` : ''}.`,
+	`Generate a ${guide.styleName} frame (${guide.aspectRatio})${panelNumber ? ` for Panel ${panelNumber}` : ''}.`,
 ];
 
 if (includeCharacter) {
@@ -79,6 +82,7 @@ if (includeBike) {
 parts.push(
 	`Scene: ${scene}.`,
 	`Mood: ${mood}.`,
+	`Match the rendering of the attached style frames (${guide.styleReferences.join(', ')}) without copying their locations.`,
 	`Style: ${guide.artDirection.join(', ')}.`,
 	`Constraints: ${guide.constraints.join('; ')}.`
 );
@@ -93,6 +97,7 @@ if (jsonMode) {
 				style: guide.styleName,
 				aspectRatio: guide.aspectRatio,
 				referenceImage: includeCharacter || includeBike ? guide.character.referenceImage : null,
+				styleReferences: guide.styleReferences,
 				prompt,
 			},
 			null,

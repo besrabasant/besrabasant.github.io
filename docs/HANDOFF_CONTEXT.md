@@ -18,6 +18,7 @@ This document captures the full architecture, design system, comic illustration 
   ```
 
 ## 3. Visual Theme & Audio System
+- **Base style reference:** [SPIDER_VERSE_STYLE_STUDY.md](./SPIDER_VERSE_STYLE_STUDY.md) governs both the comic panels and the website design. It has the sourced film rules, how they apply here, decisions so far and known gaps.
 - **Theme:** *Spider-Man: Into the Spider-Verse* visual aesthetic (graphic novel ink, Ben-Day halftones, CMYK chromatic aberration, stepped `steps(...)` animations) paired with grounded, non-superhero, layman-friendly copy.
   - **Light mode:** Newsprint & Ink
   - **Dark mode:** Spider-Verse Night (`#070612` midnight indigo, `#00f0ff` cyan, `#ff007f` magenta, `#ffe600` yellow)
@@ -31,19 +32,19 @@ This document captures the full architecture, design system, comic illustration 
 
 ## 4. About Page Comic Strip & Consistency Tool
 - **Consistency Guide:** `scripts/comic-style-guide.json`
-  - **Canonical Reference Image:** `public/comic/character-hero.jpg` (Basant in rectangular dark-rimmed glasses, neat short beard, charcoal zip-up technical jacket with subtle chest triangle emblem over grey crew tee, tan khaki cargo pants, beside his grey Royal Enfield Himalayan-style adventure motorbike with red tubular crash-guard accents, round headlamp, tall windscreen, and black tank bag).
-  - Both `character` and `bike` blocks are locked to `public/comic/character-hero.jpg`.
+  - **References:** `scripts/comic/character-sheet.jpg` (Basant) plus the two `scripts/comic/style-ref-*.jpg` frames (film look and motorbike). Basant: rectangular dark-rimmed glasses, short beard, charcoal zip-up with triangle emblem, tan cargo pants. Bike: grey adventure motorbike, red tubular crash guards, round headlamp, windscreen.
+  - `public/comic/character-hero.jpg` is the old flat drawing. Do not attach it: it pulls results back to 2D.
 - **Prompt Builder & Validator:** `scripts/comic-panel-prompt.mjs`
   - Validate assets: `node scripts/comic-panel-prompt.mjs --validate`
   - Generate consistent panel prompt:
     ```bash
-    node scripts/comic-panel-prompt.mjs "<scene description>" --panel=5 --expression="absorbed, relaxed" --mood="kinetic, everyday" --json
+    node scripts/comic-panel-prompt.mjs "<scene description>" --panel=5 --expression="absorbed, relaxed" --mood="quiet, everyday" --json
     ```
   - Always preserves `NO text, letters, numbers, speech bubbles, or watermarks inside the image` because dialogue bubbles are rendered in HTML/CSS via `.comic-speech-bubble` in `src/styles/global.css`.
-- **Site hero:** `public/comic/hero-ink.jpg` (same style as the panels) is used on the homepage, About page and OG card. `character-hero.jpg` is kept only as the generation reference.
-- **Panel style:** Spider-Verse look made with print techniques (brush ink, halftone, hatching, out-of-register cyan/magenta, flat colour shards). It must match the site theme without looking AI-generated: no glossy glow, holograms or light ribbons, and not muted or beige either. Rules are in `scripts/comic-style-guide.json`. Use `character-hero.jpg` for likeness, clothes and bike only, not for its rendering.
+- **Site hero:** `public/comic/hero-ink.jpg` (same style as the panels; the filename is historical) is used on the homepage, About page and OG card.
+- **Panel style:** frames from one stylised 3D animated film, with print effects added afterwards by `scripts/comic/printpass.py`. Run the whole process with `scripts/comic/draw-panel.sh`. Rules: `docs/SPIDER_VERSE_STYLE_STUDY.md` and `scripts/comic-style-guide.json`.
 - **Current Comic Strip (`src/pages/about.astro`):** 9 illustrated panels (`3x3` desktop), `public/comic/panel-1.jpg` to `panel-9.jpg`:
-  1. Sketching websites at night. 2. Screen and the machinery behind it. 3. Steering parcels at a junction. 4. Tea while small robots carry parcels. 5. Bounding up a staircase. 6. Cooking with a kadai. 7. Armchair and headphones. 8. Night ride on a hill road. 9. Chai beside the parked bike.
+  1. Afternoon bedroom desk. 2. Shop screen and the machine hall behind it. 3. Parcel sorting hall. 4. Server room with robots. 5. Long staircase. 6. Kitchen close-up. 7. Armchair and headphones. 8. Ride in the rain. 9. Rooftop chai at dawn.
   - Captions carry titles only, with no panel numbers.
 
 ## 5. Key Files Map
@@ -58,5 +59,5 @@ This document captures the full architecture, design system, comic illustration 
 - Tags live in `src/components/BaseHead.astro`; default copy lives in `src/consts.ts`.
 
 ## 7. Notes
-- Comic panels were generated with `codex exec -i public/comic/character-hero.jpg` and the prompt from `scripts/comic-panel-prompt.mjs`. Check results for franchise references (posters, masks, web patterns) and regenerate if any appear.
+- Check generated panels for franchise references (posters, masks, web patterns) and stray text, and regenerate if any appear.
 - Always run `node scripts/comic-panel-prompt.mjs --validate && pnpm build` before committing and pushing to `main`.

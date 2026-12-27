@@ -1,5 +1,8 @@
 # Spider-Verse Visual Research & `besrabasant.com` Revamp Blueprint
 
+> [!IMPORTANT]
+> The base style reference is now [docs/SPIDER_VERSE_STYLE_STUDY.md](./docs/SPIDER_VERSE_STYLE_STUDY.md), which is sourced from crew interviews. This earlier blueprint is kept for its page-by-page plans; where the two differ on style, follow the study.
+
 > [!NOTE]
 > This document synthesizes the animation, shader, print-making, color, and typographic techniques of *Spider-Man: Into the Spider-Verse* (2018) and *Spider-Man: Across the Spider-Verse* (2023), and translates them into a fast, accessible, web-native design system for **besrabasant.com** (Astro 7.5 + Tailwind CSS 4).
 

@@ -17,15 +17,15 @@ const skillGroups = [
 	},
 	{
 		category: "Backend & AI",
-		items: ["Go (Golang)", "Node.js", "Laravel / PHP", "AI / LLM Engineering", "Automation & Agents"],
+		items: ["Go (Golang)", "Python", "FastAPI", "Node.js", "Laravel / PHP", "AI / LLM Engineering", "Automation & Agents"],
 	},
 	{
 		category: "Data & Messaging",
-		items: ["TDengine", "PostgreSQL", "Redis", "Kafka", "NATS", "MongoDB", "MySQL"],
+		items: ["TDengine", "PostgreSQL", "Redis", "Kafka", "NATS", "MQTT", "EMQX", "MongoDB", "MySQL"],
 	},
 	{
 		category: "Cloud & DevOps",
-		items: ["Kubernetes", "Terraform", "AWS", "GCP", "Cloudflare", "Ansible", "Linux", "Docker", "CI/CD"],
+		items: ["Kubernetes", "Terraform", "AWS", "GCP", "Cloudflare", "Ansible", "Linux", "Raspberry Pi", "Docker", "CI/CD"],
 	},
 ];
 
@@ -104,7 +104,7 @@ const hobbies = [
 						<div class="border-2 border-[var(--border-ink)] shadow-[7px_7px_0_var(--accent-magenta)] bg-[var(--surface-alt)] overflow-hidden -rotate-1 hover:rotate-0 transition-transform">
 							<img
 								src="/comic/hero-ink.jpg"
-								alt="Basant Besra sitting on a roadside wall beside his adventure motorbike, drawn in ink"
+								alt="Basant Besra sitting on a roadside wall beside his adventure motorbike, with the city below at sunrise"
 								width={1280}
 								height={720}
 								class="w-full aspect-[16/9] object-cover block"
@@ -122,7 +122,7 @@ const hobbies = [
 							The Origin Story
 						</h1>
 						<p class="text-lg text-[var(--muted)] max-w-2xl">
-							Nine panels telling my story in plain language—from my first lines of code to leading cloud architecture at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>, plus life outside work.
+							I started out building simple websites. Ten years later, I design cloud systems at <strong class="text-[var(--ink)]">40Bears Tech Corp</strong>. Here’s how I got here, and what I get up to when I’m not working.
 						</p>
 					</div>
 				</div>
@@ -134,7 +134,7 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-1.jpg"
-								alt="Basant sketching website layouts in a notebook late at night"
+								alt="Basant writing in a notebook at his bedroom desk as afternoon sun comes through the window"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
@@ -157,7 +157,7 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-2.jpg"
-								alt="A simple screen on one side, with the gears and pipes that run it behind"
+								alt="A simple shop screen, with the wall cut away to show Basant among the giant gears and pipes that run it"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
@@ -180,7 +180,7 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-3.jpg"
-								alt="Basant pulling a lever to steer parcels along busy conveyor tracks"
+								alt="Basant resting a hand on a lever above a huge hall of smoothly moving parcels"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
@@ -203,14 +203,14 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-4.jpg"
-								alt="Basant relaxing with a mug while two small robots hurry past with parcels"
+								alt="Basant holding a mug at his desk in a server room while a small robot stacks parcels"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
 								loading="lazy"
 							/>
-							<span class="absolute top-3 right-3 caption-box text-[10px]">CLOUD &amp; AI</span>
-							<span class="absolute top-3 left-3 sfx-sticker text-xs">CLANG!</span>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">CLOUD &amp; AI</span>
+							<span class="absolute top-3 right-3 sfx-sticker text-xs">CLANG!</span>
 						</div>
 						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
 							<div class="comic-speech-bubble comic-speech-bubble--tail-right -mt-5 relative z-10">
@@ -226,14 +226,14 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-5.jpg"
-								alt="Basant bounding up a steep staircase from an old desk towards the city"
+								alt="Basant climbing a long stone staircase with a backpack, towards bright sunlight"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
 								loading="lazy"
 							/>
-							<span class="absolute top-3 right-3 caption-box text-[10px]">A DECADE IN</span>
-							<span class="absolute top-3 left-3 sfx-sticker sfx-sticker--yellow text-xs">LEVEL UP!</span>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">A DECADE IN</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--yellow text-xs">LEVEL UP!</span>
 						</div>
 						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
 							<div class="comic-speech-bubble comic-speech-bubble--yellow comic-speech-bubble--tail-left -mt-5 relative z-10">
@@ -249,14 +249,14 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-6.jpg"
-								alt="Basant tossing a kadai in his kitchen, with a masala box open beside him"
+								alt="Basant sprinkling spice into a steaming kadai, with a masala box open beside him"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
 								loading="lazy"
 							/>
-							<span class="absolute top-3 right-3 caption-box text-[10px]">KITCHEN LAB</span>
-							<span class="absolute top-3 left-3 sfx-sticker sfx-sticker--cyan text-xs">SIZZLE!</span>
+							<span class="absolute top-3 left-3 caption-box text-[10px]">KITCHEN LAB</span>
+							<span class="absolute top-3 right-3 sfx-sticker sfx-sticker--cyan text-xs">SIZZLE!</span>
 						</div>
 						<div class="px-4 pb-4 pt-1 bg-[var(--surface)] flex-1">
 							<div class="comic-speech-bubble comic-speech-bubble--cyan comic-speech-bubble--tail-right -mt-5 relative z-10">
@@ -272,7 +272,7 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-7.jpg"
-								alt="Basant slouched in an armchair with headphones on, beside a record player"
+								alt="Basant leaning back in an armchair with headphones on and eyes closed, beside a record player"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
@@ -295,7 +295,7 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-8.jpg"
-								alt="Basant riding his grey and red adventure motorbike along an empty hill road at night"
+								alt="Basant riding his grey and red adventure motorbike through the rain beneath a city flyover"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover block"
@@ -318,13 +318,13 @@ const hobbies = [
 						<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 							<img
 								src="/comic/panel-9.jpg"
-								alt="Basant drinking chai beside his parked motorbike above the city at night"
+								alt="Basant sitting on a rooftop with a glass of chai, looking over the city at dawn"
 								width={1280}
 								height={720}
 								class="w-full aspect-video object-cover object-center block"
 								loading="lazy"
 							/>
-							<span class="absolute top-3 left-3 caption-box text-[10px]">TODAY &amp; BEYOND</span>
+							<span class="absolute top-3 right-3 caption-box text-[10px]">TODAY &amp; BEYOND</span>
 							<div class="hidden sm:block absolute bottom-3 right-2 z-20 scale-75">
 								<ComicActionBurst text="NOW!" />
 							</div>

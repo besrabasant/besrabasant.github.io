@@ -1,48 +1,48 @@
 {
-  "styleName": "Hand-Printed Spider-Verse Comic",
+  "styleName": "Cinematic 3D Animated Film",
   "aspectRatio": "16:9",
   "palette": {
-    "background": "#070612",
-    "ink": "#111318",
-    "cyan": "#00f0ff",
-    "magenta": "#ff007f",
-    "yellow": "#ffe600"
+    "rule": "two main hues per scene plus near-black; muted, never neon everywhere",
+    "sources": "sampled scene colours in docs/SPIDER_VERSE_STYLE_STUDY.md"
   },
   "character": {
     "name": "Basant (Software Architect)",
-    "referenceImage": "public/comic/character-hero.jpg",
+    "referenceImage": "scripts/comic/character-sheet.jpg",
     "appearance": "South Asian man in his early 30s, medium-short dark hair, neat short beard and mustache, rectangular dark-rimmed glasses",
     "wardrobe": "charcoal dark zip-up technical jacket with subtle chest triangle emblem over a grey crew-neck tee, tan khaki cargo pants, dark sneakers",
     "consistencyRules": [
-      "ALWAYS attach public/comic/character-hero.jpg as the visual reference for both the character and the motorbike (likeness, clothes and bike only; do not copy its neon rendering)",
+      "ALWAYS attach scripts/comic/character-sheet.jpg for likeness and clothes, plus both styleReferences so every panel looks like the same film",
       "Keep identical facial likeness, rectangular glasses, neat short beard, and charcoal zip-up jacket across every panel",
       "Basant is the active protagonist and storyteller in every panel"
     ]
   },
   "bike": {
     "name": "Signature Adventure Motorbike",
-    "referenceImage": "public/comic/character-hero.jpg",
+    "referenceImage": "scripts/comic/style-ref-bike.jpg",
     "appearance": "grey Royal Enfield Himalayan-style adventure motorbike with bright red tubular crash-guard frame accents, single round headlamp, tall clear windscreen, black tank bag, spoked wheels, and rear rack",
     "consistencyRules": [
       "Keep the exact grey-and-red-frame adventure motorbike silhouette, round headlamp, windscreen, and tank bag consistent whenever the bike appears (riding, parked outside a studio window, or in the foreground)"
     ]
   },
   "artDirection": [
-    "bold modern animated-comic-book look built from PRINT techniques, hand-made and slightly rough, scanned from paper",
-    "confident angular brush inks and big solid blacks",
-    "hard-edged flat cel shadows",
-    "large visible Ben-Day halftone dots and diagonal hatching for all shading",
-    "cyan and magenta colour plates visibly printed out of register around the outlines",
-    "mostly deep midnight indigo and black with two loud flat accents, hot magenta and electric cyan, and touches of golden yellow",
-    "dramatic low or tilted angle with a few hand-drawn kinetic lines",
-    "background broken into jagged flat colour shards",
-    "everyday scenes: absorbed in the task, not posing"
+    "one frame of a modern stylised 3D animated feature film: sculpted forms, cinematic lighting, no outlines",
+    "painterly, blocky backgrounds that fade into pale haze with distance",
+    "two main hues, muted colour, about a third of the frame near black",
+    "crisp gloss on steel, glass, cars and wet ground; satin or matte skin and clothes",
+    "mostly wide shots with a small figure in a big detailed place, with occasional close-ups",
+    "a large dark foreground shape for depth",
+    "understated, thoughtful acting, mouth closed, no grin",
+    "clean render: dots, hatching and colour split are added afterwards by scripts/comic/printpass.py"
   ],
   "constraints": [
     "NO text, letters, numbers, speech bubbles, or watermarks inside the image",
-    "NO soft airbrushed glow, bloom, lens flare, light ribbons, holograms, glossy 3D highlights or smooth gradients",
-    "NO clutter in every corner or stiff catalogue poses",
+    "NO neon magenta wash, bloom, lens blur, or holograms",
+    "NO flat 2D illustration or heavy ink outlines",
     "NO posters, masks, superheroes, spiders or web patterns",
-    "Keep any face near the horizontal centre with a little space above it"
+    "Keep both top corners quiet for labels, with faces well away from them"
+  ],
+  "styleReferences": [
+    "scripts/comic/style-ref-interior.jpg",
+    "scripts/comic/style-ref-bike.jpg"
   ]
 }
