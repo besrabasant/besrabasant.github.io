@@ -15,7 +15,7 @@ if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
   node scripts/comic-panel-prompt.mjs --validate
 
 Options:
-  --mood="..."         Atmosphere/mood (default: "cinematic, dramatic, kinetic")
+  --mood="..."         Atmosphere/mood (default: "kinetic, everyday, candid")
   --expression="..."   Character facial expression/pose cue
   --panel=<n>          Panel number label for metadata
   --no-character       Omit the canonical character lock
@@ -50,8 +50,8 @@ const moodArg = args.find((a) => a.startsWith('--mood='));
 const expressionArg = args.find((a) => a.startsWith('--expression='));
 const panelArg = args.find((a) => a.startsWith('--panel='));
 
-const mood = moodArg ? moodArg.slice('--mood='.length) : 'cinematic, dramatic, kinetic';
-const expression = expressionArg ? expressionArg.slice('--expression='.length) : 'focused, confident';
+const mood = moodArg ? moodArg.slice('--mood='.length) : 'kinetic, everyday, candid';
+const expression = expressionArg ? expressionArg.slice('--expression='.length) : 'absorbed in the task, relaxed';
 const panelNumber = panelArg ? Number(panelArg.slice('--panel='.length)) : null;
 const scene = args.filter((a) => !a.startsWith('--')).join(' ').trim();
 

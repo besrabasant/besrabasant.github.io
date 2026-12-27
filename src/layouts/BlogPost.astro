@@ -37,7 +37,15 @@ const hasToc = showToc && tocHeadings.length > 0;
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={heroImage}
+			type="article"
+			publishedTime={pubDate}
+			modifiedTime={updatedDate}
+			tags={tags}
+		/>
 	</head>
 
 	<body>

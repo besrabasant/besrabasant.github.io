@@ -16,7 +16,7 @@ import MultiverseTicker from "../components/MultiverseTicker.astro";
 import SpiderPunkZineTag from "../components/SpiderPunkZineTag.astro";
 import SpiderSenseArcs from "../components/SpiderSenseArcs.astro";
 import SpiderVerseHeroBg from "../components/SpiderVerseHeroBg.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { SITE_DESCRIPTION, SITE_HEADLINE } from "../consts";
 import { getReadingTime } from "../lib/readingTime";
 
 const allPosts = (await getCollection("blog")).sort(
@@ -49,7 +49,7 @@ const stack = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_HEADLINE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<GtmBody />
@@ -181,8 +181,8 @@ const stack = [
 								>
 									<img
 										id="hero-portrait-img"
-										src="/comic/character-hero.jpg"
-										alt="Basant Besra — Spider-Verse Comic Character Portrait"
+										src="/comic/hero-ink.jpg"
+										alt="Basant Besra sitting on a roadside wall beside his adventure motorbike, drawn in ink"
 										width={1280}
 										height={720}
 										class="w-full aspect-[16/10] object-cover block transition-all duration-150"

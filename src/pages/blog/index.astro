@@ -7,7 +7,7 @@ import FormattedDate from "../../components/FormattedDate.astro";
 import GtmBody from "../../components/GtmBody.astro";
 import Header from "../../components/Header.astro";
 import SpiderWebCorner from "../../components/SpiderWebCorner.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
+import { SITE_TITLE } from "../../consts";
 import { getReadingTime } from "../../lib/readingTime";
 
 const posts = (await getCollection("blog")).sort(
@@ -22,7 +22,10 @@ const allTags = Array.from(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Blog · ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={`Blog · ${SITE_TITLE}`}
+			description="Notes, tutorials, and deep-dives across Go, TypeScript, Node.js, Laravel, DevOps, and web architecture."
+		/>
 	</head>
 	<body>
 		<GtmBody />

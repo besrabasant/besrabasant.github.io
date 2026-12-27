@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Source for public/og-image.jpg (1200x630). Re-render from the repo root with:
+  google-chrome-stable --headless=new --hide-scrollbars --allow-file-access-from-files \
+    --window-size=1200,630 --virtual-time-budget=8000 \
+    --screenshot=/tmp/og.png "file://$PWD/scripts/og/og-image.html" \
+    && magick /tmp/og.png -quality 88 public/og-image.jpg
+-->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet" />
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #070612; color: #f8f7ff; font-family: "Space Grotesk", sans-serif; }
+	.art { position: absolute; inset: 0 0 0 480px; background: url("../../public/comic/hero-ink.jpg") -338px 0 / 1120px 630px no-repeat; }
+	.edge, .panel { position: absolute; inset: 0; }
+	.edge { background: #ffe600; clip-path: polygon(0 0, 604px 0, 514px 100%, 0 100%); }
+	.panel { background: #110f24; clip-path: polygon(0 0, 596px 0, 506px 100%, 0 100%); }
+	.copy { position: absolute; left: 60px; top: 0; height: 630px; width: 470px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+	h1 { font: 400 132px/0.94 "Bangers"; letter-spacing: 2px; text-shadow: -4px -2px 0 #00a8cc, 5px 4px 0 #ff007f; }
+	.role { margin-top: 30px; font-weight: 700; font-size: 33px; line-height: 1.22; }
+	.url { margin-top: 34px; padding: 9px 16px; background: #ffe600; color: #111318; border: 3px solid #111318; box-shadow: 5px 5px 0 #ff007f; font: 600 24px "JetBrains Mono"; }
+</style>
+<div class="art"></div>
+<div class="edge"></div>
+<div class="panel"></div>
+<div class="copy">
+	<h1>Basant<br />Besra</h1>
+	<p class="role">Software Architect<br />&amp; DevOps Engineer</p>
+	<p class="url">besrabasant.com</p>
+</div>

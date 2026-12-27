@@ -37,28 +37,26 @@ This document captures the full architecture, design system, comic illustration 
   - Validate assets: `node scripts/comic-panel-prompt.mjs --validate`
   - Generate consistent panel prompt:
     ```bash
-    node scripts/comic-panel-prompt.mjs "<scene description>" --panel=5 --expression="warm smile" --mood="cinematic, warm" --json
+    node scripts/comic-panel-prompt.mjs "<scene description>" --panel=5 --expression="absorbed, relaxed" --mood="kinetic, everyday" --json
     ```
   - Always preserves `NO text, letters, numbers, speech bubbles, or watermarks inside the image` because dialogue bubbles are rendered in HTML/CSS via `.comic-speech-bubble` in `src/styles/global.css`.
-- **Current Comic Strip (`src/pages/about.astro`):** 9 balanced panels (`3x3` desktop) using 100% character- and bike-consistent artwork + graphic interludes (no off-model SVG/legacy character art):
-  - Panel 1 (`public/comic/panel-1.jpg`): AI-generated consistent character portrait sketching late-night code blueprints.
-  - Panel 2 (`public/comic/panel-2.jpg`): Pure data-stream scene (`Go`, `TypeScript`, `React`, `Vue`, `Laravel`).
-  - Panel 3 (`public/comic/panel-3.jpg`): AI-generated consistent character portrait channeling high-velocity data (`Kafka`, `NATS`, `TDengine`, `PostgreSQL`, `Redis`).
-  - Panel 4 (Graphic Interlude): `40Bears Tech Corp` Kubernetes / Cloud / AI Helpers.
-  - Panel 5 (Graphic Interlude): `10+ Years Building` (`2015 WEB -> 2019 CLOUD -> ARCHITECT`).
-  - Panel 6 (Graphic Interlude): `Cooking & Craft` (Kitchen Lab).
-  - Panel 7 (Graphic Interlude): `Always On Play` (Music & Deep Focus).
-  - Panel 8 (`public/comic/character-hero.jpg` close-up crop): Grey-and-red adventure motorbike.
-  - Panel 9 (`public/comic/character-hero.jpg`): Basant + his grey-and-red adventure motorbike overlooking the skyline.
+- **Site hero:** `public/comic/hero-ink.jpg` (same style as the panels) is used on the homepage, About page and OG card. `character-hero.jpg` is kept only as the generation reference.
+- **Panel style:** Spider-Verse look made with print techniques (brush ink, halftone, hatching, out-of-register cyan/magenta, flat colour shards). It must match the site theme without looking AI-generated: no glossy glow, holograms or light ribbons, and not muted or beige either. Rules are in `scripts/comic-style-guide.json`. Use `character-hero.jpg` for likeness, clothes and bike only, not for its rendering.
+- **Current Comic Strip (`src/pages/about.astro`):** 9 illustrated panels (`3x3` desktop), `public/comic/panel-1.jpg` to `panel-9.jpg`:
+  1. Sketching websites at night. 2. Screen and the machinery behind it. 3. Steering parcels at a junction. 4. Tea while small robots carry parcels. 5. Bounding up a staircase. 6. Cooking with a kadai. 7. Armchair and headphones. 8. Night ride on a hill road. 9. Chai beside the parked bike.
+  - Captions carry titles only, with no panel numbers.
 
 ## 5. Key Files Map
-- `src/pages/index.astro` — Homepage hero (uses `/comic/character-hero.jpg` with interactive shader switcher), tech stack marquee/pills (includes `NATS`), projects, blog posts.
-- `src/pages/about.astro` — Hero portrait (`/comic/character-hero.jpg`), 8-panel comic strip with `.comic-speech-bubble` dialogue, Career Arc, Technical Arsenal (includes `NATS`), Beyond the Terminal.
+- `src/pages/index.astro` — Homepage hero (uses `/comic/hero-ink.jpg` with interactive shader switcher), tech stack marquee/pills (includes `NATS`), projects, blog posts.
+- `src/pages/about.astro` — Hero portrait (`/comic/hero-ink.jpg`), 9-panel comic strip with `.comic-speech-bubble` dialogue, Career Arc, Technical Arsenal (includes `NATS`), Beyond the Terminal.
 - `src/components/ComicStoryScene.astro` — Reusable Spider-Verse SVG panels (`cooking`, `music`, `road`).
 - `src/styles/global.css` — Theme variables, `.comic-card`, `.caption-box`, `.sfx-sticker`, `.comic-speech-bubble` (`.comic-speech-bubble--tail-left`, `--tail-right`, `--cyan`, `--yellow`).
 - `scripts/comic-style-guide.json` & `scripts/comic-panel-prompt.mjs` — Comic panel consistency tool.
 
-## 6. Pending / Optional Next Steps
-1. **Replace SVG/older panels (`panel-2.jpg`, `panel-4.jpg`, and SVG Panels 5–7) with AI-generated character+bike-consistent illustrations** once the image-generation quota resets:
-   - Run `node scripts/comic-panel-prompt.mjs ... --json` for each scene and pass `public/comic/character-hero.jpg` as the visual reference image so Basant and his grey-and-red motorbike remain identical across all 8 panels.
-2. Always run `node scripts/comic-panel-prompt.mjs --validate && pnpm build` before committing and pushing to `main`.
+## 6. Social Share (Open Graph)
+- Default card: `public/og-image.jpg` (1200x630), rendered from `scripts/og/og-image.html` (command in the file header). Blog posts use their `heroImage` instead.
+- Tags live in `src/components/BaseHead.astro`; default copy lives in `src/consts.ts`.
+
+## 7. Notes
+- Comic panels were generated with `codex exec -i public/comic/character-hero.jpg` and the prompt from `scripts/comic-panel-prompt.mjs`. Check results for franchise references (posters, masks, web patterns) and regenerate if any appear.
+- Always run `node scripts/comic-panel-prompt.mjs --validate && pnpm build` before committing and pushing to `main`.
