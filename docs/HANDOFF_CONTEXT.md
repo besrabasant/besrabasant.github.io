@@ -40,12 +40,16 @@ This document captures the full architecture, design system, comic illustration 
     node scripts/comic-panel-prompt.mjs "<scene description>" --panel=5 --expression="warm smile" --mood="cinematic, warm" --json
     ```
   - Always preserves `NO text, letters, numbers, speech bubbles, or watermarks inside the image` because dialogue bubbles are rendered in HTML/CSS via `.comic-speech-bubble` in `src/styles/global.css`.
-- **Current Comic Strip (`src/pages/about.astro`):** 5 panels using 100% character-consistent artwork + graphic interlude (no off-model SVG/legacy character art):
+- **Current Comic Strip (`src/pages/about.astro`):** 9 balanced panels (`3x3` desktop) using 100% character- and bike-consistent artwork + graphic interludes (no off-model SVG/legacy character art):
   - Panel 1 (`public/comic/panel-1.jpg`): AI-generated consistent character portrait sketching late-night code blueprints.
   - Panel 2 (`public/comic/panel-2.jpg`): Pure data-stream scene (`Go`, `TypeScript`, `React`, `Vue`, `Laravel`).
   - Panel 3 (`public/comic/panel-3.jpg`): AI-generated consistent character portrait channeling high-velocity data (`Kafka`, `NATS`, `TDengine`, `PostgreSQL`, `Redis`).
-  - Panel 4 (Graphic Novel Interlude): `40Bears Tech Corp` Kubernetes / Cloud / AI Helpers interlude.
-  - Panel 5 (`public/comic/character-hero.jpg`): 2-column splash finale on desktop showing Basant + his grey-and-red adventure motorbike.
+  - Panel 4 (Graphic Interlude): `40Bears Tech Corp` Kubernetes / Cloud / AI Helpers.
+  - Panel 5 (Graphic Interlude): `10+ Years Building` (`2015 WEB -> 2019 CLOUD -> ARCHITECT`).
+  - Panel 6 (Graphic Interlude): `Cooking & Craft` (Kitchen Lab).
+  - Panel 7 (Graphic Interlude): `Always On Play` (Music & Deep Focus).
+  - Panel 8 (`public/comic/character-hero.jpg` close-up crop): Grey-and-red adventure motorbike.
+  - Panel 9 (`public/comic/character-hero.jpg`): Basant + his grey-and-red adventure motorbike overlooking the skyline.
 
 ## 5. Key Files Map
 - `src/pages/index.astro` — Homepage hero (uses `/comic/character-hero.jpg` with interactive shader switcher), tech stack marquee/pills (includes `NATS`), projects, blog posts.
