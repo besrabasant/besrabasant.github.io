@@ -3,6 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
+import SpiderPunkZineTag from "../components/SpiderPunkZineTag.astro";
 import SpiderWebCorner from "../components/SpiderWebCorner.astro";
 import { SITE_TITLE } from "../consts";
 
@@ -78,6 +79,7 @@ const hobbies = [
 					<div class="flex flex-wrap items-center gap-3 mb-4">
 						<span class="caption-box">ORIGIN STORY</span>
 						<span class="sfx-sticker sfx-sticker--yellow playful-wiggle">10+ YRS XP!</span>
+						<SpiderPunkZineTag words={["SYSTEM", "ARCHITECT"]} />
 					</div>
 					<h1 class="text-4xl sm:text-5xl font-bold mb-5 cmyk-title">About Me</h1>
 					<div class="space-y-4 text-[var(--muted)] leading-relaxed">

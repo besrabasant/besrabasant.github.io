@@ -1,0 +1,24 @@
+---
+interface Props {
+	words?: string[];
+}
+
+const { words = ["NO", "MOTION", "BLUR"] } = Astro.props;
+const styles = [
+	"bg-[var(--accent-yellow)] text-[#111318] -rotate-2",
+	"bg-[var(--accent-magenta)] text-white rotate-2",
+	"bg-[var(--accent-cyan)] text-[#111318] -rotate-1",
+];
+---
+
+<div class="inline-flex flex-wrap items-center gap-1.5 select-none" aria-label={words.join(" ")}>
+	{
+		words.map((word, idx) => (
+			<span
+				class={`inline-block px-2 py-0.5 border-2 border-[#111318] shadow-[2px_2px_0_#111318] font-[family-name:var(--font-comic)] text-sm tracking-wider uppercase ${styles[idx % styles.length]}`}
+			>
+				{word}
+			</span>
+		))
+	}
+</div>

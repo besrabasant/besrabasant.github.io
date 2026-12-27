@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import ComicSpeechBubble from "../components/ComicSpeechBubble.astro";
 import DimensionalPortal from "../components/DimensionalPortal.astro";
+import DimensionalWatchPill from "../components/DimensionalWatchPill.astro";
 import DimensionWatermark from "../components/DimensionWatermark.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
@@ -10,6 +11,7 @@ import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
 import KirbyKrackleBurst from "../components/KirbyKrackleBurst.astro";
 import MultiverseTicker from "../components/MultiverseTicker.astro";
+import SpiderPunkZineTag from "../components/SpiderPunkZineTag.astro";
 import SpiderSenseArcs from "../components/SpiderSenseArcs.astro";
 import SpiderVerseHeroBg from "../components/SpiderVerseHeroBg.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
@@ -105,10 +107,11 @@ const stack = [
 								</p>
 							</div>
 
-							<div class="mb-7">
+							<div class="mb-7 flex flex-wrap items-center gap-4">
 								<ComicSpeechBubble label="TIP // INTERACTIVE MODE">
 									Click anywhere for comic SFX &amp; foley, or hover the dossier!
 								</ComicSpeechBubble>
+								<DimensionalWatchPill />
 							</div>
 
 							<div class="flex flex-wrap items-center gap-4 2xl:gap-5">
@@ -317,12 +320,15 @@ const stack = [
 								<span class="tag-pill">{item}</span>
 							))}
 						</div>
-						<a
-							href="/about"
-							class="font-[family-name:var(--font-mono)] text-sm font-semibold text-[var(--accent-cyan)] hover:text-[var(--accent-magenta)] underline underline-offset-4"
-						>
-							Read full origin story →
-						</a>
+						<div class="flex flex-wrap items-center justify-between gap-4">
+							<a
+								href="/about"
+								class="font-[family-name:var(--font-mono)] text-sm font-semibold text-[var(--accent-cyan)] hover:text-[var(--accent-magenta)] underline underline-offset-4"
+							>
+								Read full origin story →
+							</a>
+							<SpiderPunkZineTag words={["BUILT", "ON", "TWOS"]} />
+						</div>
 					</div>
 				</div>
 			</section>
