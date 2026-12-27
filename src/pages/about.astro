@@ -1,5 +1,6 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
+import CrosshatchCornerTape from "../components/CrosshatchCornerTape.astro";
 import Footer from "../components/Footer.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
@@ -63,7 +64,9 @@ const hobbies = [
 			</div>
 			<!-- Origin Story Hero -->
 			<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-				<div class="lg:col-span-5">
+				<div class="lg:col-span-5 relative">
+					<CrosshatchCornerTape position="top-left" />
+					<CrosshatchCornerTape position="bottom-right" />
 					<div class="border-2 border-[var(--border-ink)] shadow-[7px_7px_0_var(--accent-magenta)] bg-[var(--surface-alt)] overflow-hidden -rotate-1 hover:rotate-0 transition-transform">
 						<img
 							src="/me.jpg"

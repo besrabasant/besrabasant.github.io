@@ -1,0 +1,19 @@
+---
+interface Props {
+	position?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+}
+
+const { position = "top-right" } = Astro.props;
+
+const posClasses = {
+	"top-left": "-top-2.5 -left-6 -rotate-45",
+	"top-right": "-top-2.5 -right-6 rotate-45",
+	"bottom-left": "-bottom-2.5 -left-6 rotate-45",
+	"bottom-right": "-bottom-2.5 -right-6 -rotate-45",
+}[position];
+---
+
+<span
+	aria-hidden="true"
+	class={`pointer-events-none select-none absolute z-20 w-16 h-5 bg-[var(--accent-yellow)]/90 border-y-2 border-[#111318] shadow-[2px_2px_0_rgba(17,19,24,0.45)] crosshatch-bg ${posClasses}`}
+></span>

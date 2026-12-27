@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
+import ComicActionBurst from "../components/ComicActionBurst.astro";
 import ComicSpeechBubble from "../components/ComicSpeechBubble.astro";
+import CrosshatchCornerTape from "../components/CrosshatchCornerTape.astro";
 import DimensionalPortal from "../components/DimensionalPortal.astro";
 import DimensionalWatchPill from "../components/DimensionalWatchPill.astro";
 import DimensionWatermark from "../components/DimensionWatermark.astro";
@@ -156,6 +158,8 @@ const stack = [
 								class="hidden sm:block absolute inset-0 -translate-x-2.5 -translate-y-2.5 bg-[var(--accent-cyan)] border-2 border-[var(--border-ink)] -rotate-1"
 							></div>
 							<div class="relative comic-card p-4 sm:p-5 2xl:p-7 rotate-1 hover:rotate-0 transition-transform">
+								<CrosshatchCornerTape position="top-right" />
+								<CrosshatchCornerTape position="bottom-left" />
 								<div class="flex items-center justify-between gap-2 mb-3 2xl:mb-4">
 									<span class="caption-box text-[11px] 2xl:text-xs -skew-x-6">ISSUE #10 // 10+ YRS XP</span>
 									<span class="sfx-sticker sfx-sticker--yellow text-xs 2xl:text-sm cursor-pointer">POW!</span>
@@ -278,7 +282,10 @@ const stack = [
 				</div>
 				<div class="max-w-6xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 					{featuredProject && (
-						<div class="lg:col-span-7 comic-card p-6 sm:p-8">
+						<div class="lg:col-span-7 relative comic-card p-6 sm:p-8">
+							<div class="hidden sm:block absolute -top-7 -right-6 z-20">
+								<ComicActionBurst text="LIVE!" />
+							</div>
 							<span class="caption-box mb-4">FEATURED PROJECT</span>
 							<div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
 								<h2 class="text-2xl sm:text-3xl font-bold">{featuredProject.data.title}</h2>
