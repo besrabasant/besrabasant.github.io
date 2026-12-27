@@ -166,18 +166,29 @@ const stack = [
 									<span class="sfx-sticker sfx-sticker--yellow text-xs 2xl:text-sm cursor-pointer">POW!</span>
 								</div>
 
-								<div class="cmyk-portrait border-2 border-[var(--border-ink)] bg-[var(--surface-alt)] mb-4 2xl:mb-5">
+								<div
+									id="hero-portrait-frame"
+									class="cmyk-portrait border-2 border-[var(--border-ink)] bg-[var(--surface-alt)] mb-4 2xl:mb-5 cursor-pointer group"
+									title="Click to cycle Spider-Verse shader filter"
+								>
 									<img
+										id="hero-portrait-img"
 										src="/me.jpg"
 										alt="Basant Besra"
 										width={640}
 										height={420}
-										class="w-full aspect-[16/10] object-cover block"
+										class="w-full aspect-[16/10] object-cover block transition-all duration-150"
 									/>
 									<div
 										aria-hidden="true"
 										class="absolute inset-0 halftone-bg opacity-50 pointer-events-none"
 									></div>
+									<span
+										id="hero-shader-label"
+										class="absolute bottom-2 right-2 px-2 py-0.5 bg-[#111318]/85 text-[var(--accent-cyan)] border border-[var(--accent-cyan)] font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider"
+									>
+										SHADER: CMYK-PRINT
+									</span>
 								</div>
 
 								<div class="grid grid-cols-2 gap-2 2xl:gap-3 font-[family-name:var(--font-mono)] text-xs 2xl:text-sm">
@@ -357,6 +368,38 @@ const stack = [
 				badge.addEventListener("click", () => {
 					i = (i + 1) % states.length;
 					badge.textContent = states[i];
+				});
+			}
+
+			// Interactive 3D tilt + shader mode switcher on Hero Dossier Card
+			const dossierCard = document.querySelector<HTMLElement>("[data-hero-parallax] > .comic-card");
+			if (dossierCard && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				dossierCard.addEventListener("pointermove", (e) => {
+					const rect = dossierCard.getBoundingClientRect();
+					const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+					const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+					dossierCard.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translate(-3px, -3px)`;
+				});
+				dossierCard.addEventListener("pointerleave", () => {
+					dossierCard.style.transform = "";
+				});
+			}
+
+			const portraitFrame = document.getElementById("hero-portrait-frame");
+			const portraitImg = document.getElementById("hero-portrait-img");
+			const shaderLabel = document.getElementById("hero-shader-label");
+			if (portraitFrame && portraitImg && shaderLabel) {
+				const shaders = [
+					{ name: "CMYK-PRINT", filter: "contrast(1.18) saturate(1.15)" },
+					{ name: "NOIR-1933", filter: "grayscale(1) contrast(1.45)" },
+					{ name: "NEON-2099", filter: "hue-rotate(190deg) saturate(1.6) contrast(1.25)" },
+					{ name: "PUNK-138", filter: "saturate(2) contrast(1.35) sepia(0.25)" },
+				];
+				let sIdx = 0;
+				portraitFrame.addEventListener("click", () => {
+					sIdx = (sIdx + 1) % shaders.length;
+					portraitImg.style.filter = shaders[sIdx].filter;
+					shaderLabel.textContent = `SHADER: ${shaders[sIdx].name}`;
 				});
 			}
 		</script>

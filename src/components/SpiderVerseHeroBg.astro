@@ -26,6 +26,7 @@
 		let time = 0;
 		let lastFrame = 0;
 		const waves: { x: number; y: number; r: number; max: number }[] = [];
+		const webs: { sx: number; sy: number; ex: number; ey: number; life: number }[] = [];
 
 		// Kirby Krackle clusters
 		const krackles = [
@@ -206,6 +207,37 @@
 				if (w.r >= w.max) waves.splice(i, 1);
 			}
 
+			// 5. Interactive Web-Shooter Silk Lines on Click
+			for (let i = webs.length - 1; i >= 0; i--) {
+				const web = webs[i];
+				web.life -= 0.08;
+				if (web.life <= 0) {
+					webs.splice(i, 1);
+					continue;
+				}
+				ctx!.globalAlpha = web.life;
+				ctx!.lineWidth = 2.5;
+				ctx!.strokeStyle = cyan;
+				ctx!.beginPath();
+				ctx!.moveTo(web.sx - 2, web.sy);
+				ctx!.lineTo(web.ex - 2, web.ey);
+				ctx!.stroke();
+
+				ctx!.strokeStyle = magenta;
+				ctx!.beginPath();
+				ctx!.moveTo(web.sx + 2, web.sy);
+				ctx!.lineTo(web.ex + 2, web.ey);
+				ctx!.stroke();
+
+				ctx!.strokeStyle = dark ? "#ffffff" : "#111318";
+				ctx!.lineWidth = 1.5;
+				ctx!.beginPath();
+				ctx!.moveTo(web.sx, web.sy);
+				ctx!.lineTo(web.ex, web.ey);
+				ctx!.stroke();
+				ctx!.globalAlpha = 1;
+			}
+
 			if (!reducedMotion) {
 				requestAnimationFrame(draw);
 			}
@@ -248,12 +280,27 @@
 		function onPointerDown(e: PointerEvent) {
 			if (reducedMotion) return;
 			const rect = canvas!.getBoundingClientRect();
+			const ex = e.clientX - rect.left;
+			const ey = e.clientY - rect.top;
 			waves.push({
-				x: e.clientX - rect.left,
-				y: e.clientY - rect.top,
+				x: ex,
+				y: ey,
 				r: 12,
 				max: 320,
 			});
+
+			// Shoot 2 web strands from nearest corners to click point
+			const origins = [
+				{ x: 0, y: 0 },
+				{ x: width, y: 0 },
+				{ x: 0, y: height },
+				{ x: width, y: height },
+			].sort((a, b) => Math.hypot(a.x - ex, a.y - ey) - Math.hypot(b.x - ex, b.y - ey));
+
+			webs.push(
+				{ sx: origins[0].x, sy: origins[0].y, ex, ey, life: 1 },
+				{ sx: origins[1].x, sy: origins[1].y, ex, ey, life: 0.85 }
+			);
 		}
 
 		resize();
