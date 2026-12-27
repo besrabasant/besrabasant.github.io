@@ -5,7 +5,7 @@
 ></div>
 
 <script>
-	import { animate, createTimeline, steps } from "animejs";
+	import { animate, createTimeline } from "animejs";
 
 	function initScrollAnimations() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,7 +21,6 @@
 			const heroPanel = document.querySelector<HTMLElement>("[data-hero-parallax]");
 			const heroShards = document.querySelectorAll<HTMLElement>("[data-hero-shard]");
 			const heroStickers = document.querySelectorAll<HTMLElement>("[data-hero-section] .sfx-sticker");
-			const sectionHeadings = document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) h2");
 
 			if (heroLeft) {
 				virtualTimeline.add(heroLeft, { translateY: [0, -45], duration: 400 }, 0);
@@ -51,19 +50,9 @@
 					0
 				);
 			});
-			sectionHeadings.forEach((h2, idx) => {
-				virtualTimeline.add(
-					h2,
-					{
-						translateX: idx % 2 === 0 ? [-14, 14] : [14, -14],
-						duration: 600,
-					},
-					250 + idx * 120
-				);
-			});
 		}
 
-		// 2. Stepped Comic-Panel Slam Reveals
+		// 2. Crisp Cinematic Card Reveals
 		const cards = Array.from(
 			document.querySelectorAll<HTMLElement>("main section:not([data-hero-section]) .comic-card")
 		);
@@ -72,25 +61,17 @@
 		function revealCard(el: HTMLElement, idx: number) {
 			if (revealed.has(el)) return;
 			revealed.add(el);
-			const fromLeft = idx % 2 === 0;
 
 			animate(el, {
 				opacity: [0, 1],
-				translateX: [fromLeft ? -30 : 30, 0],
-				translateY: [28, 0],
-				skewX: [fromLeft ? -5 : 5, 0],
-				scale: [0.93, 1],
-				rotate: [fromLeft ? -2 : 2, 0],
-				duration: 340,
-				delay: (idx % 3) * 70,
-				ease: steps(4),
-				onBegin: () => {
-					el.style.boxShadow = "10px 10px 0 var(--accent-cyan), -5px -5px 0 var(--accent-magenta)";
-				},
+				translateY: [24, 0],
+				scale: [0.97, 1],
+				duration: 420,
+				delay: (idx % 3) * 80,
+				ease: "outCubic",
 				onComplete: () => {
 					el.style.transform = "";
 					el.style.opacity = "";
-					el.style.boxShadow = "";
 				},
 			});
 		}
