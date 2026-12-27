@@ -43,9 +43,17 @@ const stack = [
 				<SpiderVerseHeroBg />
 				<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
 					<div class="max-w-3xl">
-						<span class="caption-box mb-6">
-							EARTH-40BEARS // FULL-STACK &amp; DEVOPS
-						</span>
+						<div class="flex flex-wrap items-center gap-3 mb-6">
+							<button
+								type="button"
+								id="spider-sense-badge"
+								class="caption-box cursor-pointer hover:bg-[var(--accent-cyan)] transition-colors"
+								title="Click to cycle dimension status"
+							>
+								EARTH-40BEARS // FULL-STACK &amp; DEVOPS
+							</button>
+							<span class="sfx-sticker playful-wiggle">THWIP!</span>
+						</div>
 
 						<h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 cmyk-title">
 							Hello, I am <br class="hidden sm:inline" />Basant Besra.
@@ -98,8 +106,10 @@ const stack = [
 						featuredPosts.map((post, idx) => {
 							const issueNum = String(allPosts.length - idx).padStart(2, "0");
 							const readingTime = getReadingTime(post.body);
+							const cardVariants = ["", "comic-card--cyan", "comic-card--yellow"];
+							const variant = cardVariants[idx % cardVariants.length];
 							return (
-								<a href={`/blog/${post.id}/`} class="comic-card flex flex-col overflow-hidden no-underline group">
+								<a href={`/blog/${post.id}/`} class={`comic-card ${variant} flex flex-col overflow-hidden no-underline group`}>
 									{post.data.heroImage && (
 										<div class="relative border-b-2 border-[var(--border-ink)] bg-[var(--surface-alt)] overflow-hidden">
 											<img
@@ -199,5 +209,22 @@ const stack = [
 		</main>
 
 		<Footer />
+
+		<script>
+			const badge = document.getElementById("spider-sense-badge");
+			if (badge) {
+				const states = [
+					"EARTH-40BEARS // FULL-STACK & DEVOPS",
+					"SPIDER-SENSE: SHIPPING CODE",
+					"STATUS: CAFFEINATED & DEPLOYING",
+					"NEXT STOP: KUBERNETES CLUSTER",
+				];
+				let i = 0;
+				badge.addEventListener("click", () => {
+					i = (i + 1) % states.length;
+					badge.textContent = states[i];
+				});
+			}
+		</script>
 	</body>
 </html>

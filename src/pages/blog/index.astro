@@ -28,7 +28,10 @@ const allTags = Array.from(
 
 		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
 			<div class="mb-10">
-				<span class="caption-box mb-3">ENGINEERING LOG</span>
+				<div class="flex flex-wrap items-center gap-3 mb-3">
+					<span class="caption-box">ENGINEERING LOG</span>
+					<span class="sfx-sticker sfx-sticker--cyan playful-wiggle">FRESH INK!</span>
+				</div>
 				<h1 class="text-4xl sm:text-5xl font-bold mb-3 cmyk-title">All Issues</h1>
 				<p class="text-[var(--muted)] max-w-2xl">
 					Notes, tutorials, and deep-dives across Go, TypeScript, Node.js, Laravel, DevOps, and web architecture.
@@ -66,6 +69,8 @@ const allTags = Array.from(
 						const isLead = idx === 0;
 						const issueNum = String(posts.length - idx).padStart(2, "0");
 						const readingTime = getReadingTime(post.body);
+						const cardVariants = ["", "comic-card--cyan", "comic-card--yellow"];
+						const variant = cardVariants[idx % cardVariants.length];
 						return (
 							<li
 								data-post-tags={post.data.tags.join(",")}
@@ -73,7 +78,7 @@ const allTags = Array.from(
 							>
 								<a
 									href={`/blog/${post.id}/`}
-									class={`comic-card flex flex-col ${isLead ? "md:flex-row" : ""} overflow-hidden no-underline group h-full`}
+									class={`comic-card ${variant} flex flex-col ${isLead ? "md:flex-row" : ""} overflow-hidden no-underline group h-full`}
 								>
 									{post.data.heroImage && (
 										<div

@@ -44,6 +44,7 @@
 	--code-border: light-dark(#111318, #2e364f);
 
 	--font-display: 'Space Grotesk', 'Atkinson', system-ui, sans-serif;
+	--font-comic: 'Bangers', 'Space Grotesk', system-ui, sans-serif;
 	--font-body: 'Atkinson', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -102,15 +103,71 @@ h1, h2, h3, h4, h5, h6 {
 
 .comic-card {
 	background-color: var(--surface);
-	border: 2px solid var(--border-ink);
-	box-shadow: 5px 5px 0 var(--shadow-ink);
-	transition: transform 160ms steps(4, end), box-shadow 160ms steps(4, end), border-color 160ms ease;
+	border: 2.5px solid var(--border-ink);
+	box-shadow: 6px 6px 0 var(--shadow-ink);
+	transition: transform 150ms steps(4, end), box-shadow 150ms steps(4, end), border-color 150ms ease;
 }
 
 .comic-card:hover {
 	border-color: var(--accent-cyan);
-	box-shadow: 7px 7px 0 var(--accent-magenta);
-	transform: translate(-2px, -2px);
+	box-shadow: 9px 9px 0 var(--accent-magenta);
+	transform: translate(-3px, -3px) rotate(-0.8deg);
+}
+
+.comic-card--cyan:hover {
+	border-color: var(--accent-magenta);
+	box-shadow: 9px 9px 0 var(--accent-cyan);
+	transform: translate(-3px, -3px) rotate(0.8deg);
+}
+
+.comic-card--yellow:hover {
+	border-color: var(--accent-cyan);
+	box-shadow: 9px 9px 0 var(--accent-yellow);
+	transform: translate(-3px, -3px) rotate(-0.8deg);
+}
+
+.sfx-sticker {
+	display: inline-block;
+	font-family: var(--font-comic);
+	letter-spacing: 0.08em;
+	font-size: 1.05rem;
+	line-height: 1;
+	padding: 0.35rem 0.7rem;
+	background-color: var(--accent-magenta);
+	color: #ffffff;
+	border: 2px solid #111318;
+	box-shadow: 3px 3px 0 #111318;
+	transform: rotate(-4deg);
+	transition: transform 140ms steps(3, end);
+}
+
+.sfx-sticker:hover {
+	transform: rotate(3deg) scale(1.06);
+}
+
+.sfx-sticker--cyan {
+	background-color: var(--accent-cyan);
+	color: #111318;
+	transform: rotate(3deg);
+}
+
+.sfx-sticker--yellow {
+	background-color: var(--accent-yellow);
+	color: #111318;
+	transform: rotate(-3deg);
+}
+
+@keyframes comic-wiggle {
+	0%, 100% { transform: rotate(-3deg); }
+	50% { transform: rotate(3deg); }
+}
+
+.playful-wiggle {
+	@media (prefers-reduced-motion: no-preference) {
+		&:hover {
+			animation: comic-wiggle 260ms steps(2, end) infinite;
+		}
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
