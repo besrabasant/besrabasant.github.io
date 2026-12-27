@@ -1,0 +1,52 @@
+---
+const items = [
+	"EARTH-40BEARS",
+	"SOFTWARE ARCHITECT",
+	"DEVOPS ENGINEER",
+	"GOLANG",
+	"TYPESCRIPT",
+	"REACT & VUE",
+	"KUBERNETES",
+	"ANSIBLE",
+	"10+ YRS XP",
+	"THWIP!",
+];
+---
+
+<div class="relative overflow-hidden border-y-[3px] border-[#111318] bg-[var(--accent-yellow)] text-[#111318] py-2.5 select-none">
+	<div class="ticker-track flex items-center gap-6 whitespace-nowrap font-[family-name:var(--font-comic)] text-xl sm:text-2xl tracking-wider">
+		{
+			[...items, ...items].map((item, idx) => (
+				<span class="inline-flex items-center gap-6">
+					<span class={idx % 3 === 1 ? "text-[var(--accent-magenta)]" : ""}>{item}</span>
+					<span
+						aria-hidden="true"
+						class="inline-block w-2.5 h-2.5 bg-[#111318] rotate-45"
+					></span>
+				</span>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	@keyframes ticker-scroll {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+
+	.ticker-track {
+		width: max-content;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: ticker-scroll 26s linear infinite;
+		}
+	}
+
+	.ticker-track:hover {
+		animation-play-state: paused;
+	}
+</style>

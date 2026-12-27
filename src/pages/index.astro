@@ -5,6 +5,8 @@ import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import GtmBody from "../components/GtmBody.astro";
 import Header from "../components/Header.astro";
+import MultiverseTicker from "../components/MultiverseTicker.astro";
+import SpiderSenseArcs from "../components/SpiderSenseArcs.astro";
 import SpiderVerseHeroBg from "../components/SpiderVerseHeroBg.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { getReadingTime } from "../lib/readingTime";
@@ -111,6 +113,10 @@ const stack = [
 
 						<!-- Right: Layered Spider-Verse Comic Cover Panel -->
 						<div data-hero-parallax class="lg:col-span-5 relative">
+							<!-- Spider-Sense Lightning Arcs -->
+							<div class="hidden sm:block absolute -top-9 -left-9 z-20 pointer-events-none">
+								<SpiderSenseArcs />
+							</div>
 							<!-- Dramatic Dimensional Portal Halo -->
 							<div
 								aria-hidden="true"
@@ -168,6 +174,8 @@ const stack = [
 					</div>
 				</div>
 			</section>
+
+			<MultiverseTicker />
 
 			<!-- Latest Dispatches -->
 			<section class="relative section-stage-glow">
