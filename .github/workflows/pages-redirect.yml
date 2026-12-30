@@ -1,0 +1,84 @@
+name: Redirect legacy GitHub Pages links
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-redirect.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate redirects for the legacy sitemap
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { mkdirSync, writeFileSync } = require('node:fs');
+          const origin = 'https://besrabasant.com';
+          // Keep these routes even if a post is removed from the current site.
+          const paths = [
+            '/', '/about/', '/blog/',
+            '/blog/adding-multiple-tlds-to-valet/',
+            '/blog/annotation-using-doctags-in-typescript/',
+            '/blog/create-aliases-for-your-laravel-class/',
+            '/blog/extending-laravel-application-container/',
+            '/blog/import-go-package-from-private-git-repo/',
+            '/blog/mongoose-querycursors/',
+            '/blog/programming-in-nodejs/',
+            '/blog/what-is-wordpress/',
+            '/blog/the-hidden-architecture-of-subsidy/',
+            '/blog/stability-is-destabilising/',
+            '/projects/', '/projects/2026-showreel/', '/projects/nesecuretelnet/'
+          ];
+
+          function page(path) {
+            const target = origin + path;
+            return `<!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Moved to besrabasant.com</title>
+            <script>
+              const path = location.pathname.replace(/\\/index\\.html$/, '/');
+              location.replace('${origin}' + path + location.search + location.hash);
+            </script>
+            ${path ? `<link rel="canonical" href="${target}">
+            <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>` : ''}
+          </head>
+          <body><a href="${target}">Continue to besrabasant.com</a></body>
+          </html>`;
+          }
+
+          for (const path of paths) {
+            mkdirSync('redirects' + path, { recursive: true });
+            writeFileSync('redirects' + path + 'index.html', page(path));
+          }
+          // Preserve arbitrary deep links in browsers, including future posts.
+          writeFileSync('redirects/404.html', page(''));
+          NODE
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: redirects
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy redirects
+        id: deployment
+        uses: actions/deploy-pages@v5
