@@ -109,8 +109,24 @@ const hasToc = showToc && tocHeadings.length > 0;
 						}
 					</header>
 
-					<div class="prose" id="article-prose">
+					<div
+						class="prose"
+						id="article-prose"
+						data-title={title}
+						data-tags={tags.join(", ")}
+						data-reading-minutes={readingTime}
+					>
 						<slot />
+					</div>
+
+					<div class="mt-10 flex flex-wrap items-center gap-4">
+						<button type="button" style="display:none" id="article-share" class="comic-btn comic-btn--primary">
+							Share article
+						</button>
+						<button type="button" style="display:none" id="article-copy" class="comic-btn comic-btn--secondary">
+							Copy link
+						</button>
+						<span id="article-share-status" role="status" class="text-sm break-all"></span>
 					</div>
 
 					{
@@ -174,6 +190,9 @@ const hasToc = showToc && tocHeadings.length > 0;
 		<Footer />
 
 		<script>
+		import { trackArticle } from "../scripts/article-engagement";
+		trackArticle();
+
 			function enhanceCodeBlocks() {
 				const pres = document.querySelectorAll<HTMLPreElement>("#article-prose pre.astro-code");
 				pres.forEach((pre) => {
