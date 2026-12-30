@@ -595,15 +595,31 @@ h1, h2, h3, h4, h5, h6 {
 	margin-bottom: 1.35rem;
 }
 
+/* Editorial emphasis stays distinct from cyan article links. */
+#article-prose mark {
+	color: var(--on-accent);
+	background: var(--accent-yellow);
+	font-weight: 700;
+	padding-inline: 0.12em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+#article-prose u {
+	text-decoration-color: var(--accent-magenta);
+	text-decoration-thickness: 0.16em;
+	text-underline-offset: 0.18em;
+}
+
 .prose a {
-	color: var(--accent-cyan);
+	color: light-dark(#00647a, var(--accent-cyan));
 	text-decoration: underline;
 	text-underline-offset: 3px;
 	text-decoration-thickness: 2px;
 }
 
 .prose a:hover {
-	color: var(--accent-magenta);
+	color: light-dark(#a6004a, #ff76b8);
 }
 
 .prose ul,
