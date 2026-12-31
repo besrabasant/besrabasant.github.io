@@ -63,7 +63,29 @@ const hasToc = showToc && tocHeadings.length > 0;
 				</a>
 			</div>
 
-			<div class={`grid grid-cols-1 ${hasToc ? "xl:grid-cols-[minmax(0,1fr)_260px]" : ""} gap-10 items-start`}>
+			<div class={`grid grid-cols-1 ${hasToc ? "xl:grid-cols-[minmax(0,1fr)_260px]" : ""} gap-6 xl:gap-10 items-start`}>
+				{
+					hasToc && (
+						<details id="post-contents" class="min-w-0 xl:sticky xl:top-24 xl:col-start-2 xl:row-start-1 border-2 border-[var(--border-ink)] bg-[var(--surface)] shadow-[4px_4px_0_var(--shadow-ink)]">
+							<summary class="cursor-pointer p-4 font-bold"><span class="caption-box">On this page</span></summary>
+							<nav aria-label="Table of contents" class="px-4 pb-4 overflow-y-auto max-h-[min(60dvh,calc(100dvh-12rem))]">
+								<ul class="space-y-2 list-none p-0 m-0 text-sm">
+									{tocHeadings.map((h) => (
+										<li class={h.depth === 3 ? "pl-3" : ""}>
+											<a
+												href={`#${h.slug}`}
+												data-toc-link={h.slug}
+												class="block py-0.5 no-underline transition-colors border-l-2 border-transparent pl-2"
+											>
+												{h.text}
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						</details>
+					)
+				}
 				<article class="min-w-0 max-w-3xl w-full mx-auto">
 					{
 						heroImage && (
@@ -161,29 +183,6 @@ const hasToc = showToc && tocHeadings.length > 0;
 						)
 					}
 				</article>
-
-				{
-					hasToc && (
-						<aside class="hidden xl:block sticky top-24 border-2 border-[var(--border-ink)] bg-[var(--surface)] shadow-[4px_4px_0_var(--shadow-ink)] p-5">
-							<span class="caption-box mb-4">ON THIS PAGE</span>
-							<nav aria-label="Table of contents">
-								<ul class="space-y-2 list-none p-0 m-0 text-sm">
-									{tocHeadings.map((h) => (
-										<li class={h.depth === 3 ? "pl-3" : ""}>
-											<a
-												href={`#${h.slug}`}
-												data-toc-link={h.slug}
-												class="block py-0.5 text-[var(--muted)] hover:text-[var(--accent-cyan)] no-underline transition-colors border-l-2 border-transparent pl-2"
-											>
-												{h.text}
-											</a>
-										</li>
-									))}
-								</ul>
-							</nav>
-						</aside>
-					)
-				}
 			</div>
 		</main>
 
@@ -239,26 +238,35 @@ const hasToc = showToc && tocHeadings.length > 0;
 				const links = document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]");
 				if (!links.length) return;
 
-				const headingEls = Array.from(links)
-					.map((link) => document.getElementById(link.dataset.tocLink || ""))
-					.filter((el): el is HTMLElement => Boolean(el));
+				const contents = document.querySelector<HTMLDetailsElement>("#post-contents")!;
+				const desktop = matchMedia("(min-width: 80rem)");
+				const sync = () => { contents.open = desktop.matches; };
+				sync();
+				desktop.addEventListener("change", sync);
 
-				const observer = new IntersectionObserver(
-					(entries) => {
-						for (const entry of entries) {
-							if (entry.isIntersecting) {
-								links.forEach((l) => {
-									const active = l.dataset.tocLink === entry.target.id;
-									l.style.borderColor = active ? "var(--accent-magenta)" : "transparent";
-									l.style.color = active ? "var(--accent-cyan)" : "var(--muted)";
-								});
-							}
-						}
-					},
-					{ rootMargin: "-90px 0px -70% 0px" }
-				);
-
-				headingEls.forEach((el) => observer.observe(el));
+				const headings = Array.from(links, link => document.getElementById(link.dataset.tocLink!));
+				const nav = contents.querySelector("nav")!;
+				let current = -1;
+				function update() {
+					// Keep the active link visible without scrolling the article itself.
+					let index = headings.length - 1;
+					while (index >= 0 && (headings[index]?.getBoundingClientRect().top ?? Infinity) > 110) index--;
+					if (index === current) return;
+					links[current]?.removeAttribute("aria-current");
+					current = index;
+					const active = links[index];
+					if (!active) return;
+					active.setAttribute("aria-current", "location");
+					if (!desktop.matches || !contents.open) return;
+					const bounds = nav.getBoundingClientRect();
+					const rect = active.getBoundingClientRect();
+					if (rect.bottom > bounds.bottom || rect.top < bounds.top) {
+						nav.scrollTop += rect.top - bounds.top - 8;
+					}
+				}
+				update();
+				window.addEventListener("scroll", update, { passive: true });
+				window.addEventListener("resize", update);
 			}
 
 			enhanceCodeBlocks();

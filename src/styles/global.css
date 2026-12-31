@@ -701,3 +701,146 @@ h1, h2, h3, h4, h5, h6 {
 	border-top: 2px dashed var(--border-ink);
 	margin: 2rem 0;
 }
+
+/* Long articles: keep navigation separate from the reading column. */
+#post-contents {
+	width: 100%;
+	max-width: 48rem;
+	justify-self: center;
+}
+
+#post-contents a {
+	color: var(--muted);
+}
+
+#post-contents a:hover,
+#post-contents a[aria-current] {
+	color: light-dark(#00647a, var(--accent-cyan));
+	border-color: var(--accent-magenta);
+}
+
+#post-contents a[aria-current] {
+	font-weight: 700;
+}
+
+#article-prose {
+	overflow-wrap: anywhere;
+}
+
+#article-prose h2 {
+	text-wrap: balance;
+	font-size: clamp(1.45rem, 1.12rem + 1vw, 1.95rem);
+	line-height: 1.2;
+	margin-block: 2.75rem 1.1rem;
+	padding: 0;
+	border: 0;
+}
+
+#article-prose hr:has(+ h2) {
+	margin: 3rem 0 1.15rem;
+	border-top: 2px solid var(--border-ink);
+}
+
+#article-prose hr + h2 {
+	margin-top: 0;
+}
+
+#article-prose p {
+	margin-bottom: 1.05em;
+	text-wrap: pretty;
+}
+
+#article-prose .article-deck {
+	font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+#article-prose .scene-dialogue {
+	border-inline-start: 3px solid var(--accent-yellow);
+	padding-inline-start: clamp(0.85rem, 3vw, 1.5rem);
+	margin-block: 1.75rem;
+}
+
+#article-prose .scene-dialogue p {
+	margin-block: 0.45em;
+}
+
+#article-prose .story-banner {
+	width: fit-content;
+	margin: 1.75rem auto;
+	background: var(--accent-yellow);
+	color: var(--on-accent);
+	border: 2px solid var(--on-accent);
+	padding: 0.45rem 0.85rem;
+	text-align: center;
+	font-family: var(--font-display);
+	letter-spacing: 0.03em;
+}
+
+#article-prose blockquote {
+	font-size: 1.15em;
+	line-height: 1.5;
+}
+
+#article-prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+#article-prose li::marker {
+	color: light-dark(#a6004a, #ff76b8);
+	font-weight: 700;
+}
+
+#article-prose #further-reading + ol {
+	font-size: 0.94em;
+	line-height: 1.55;
+}
+
+#article-prose #further-reading + ol li {
+	margin-bottom: 0.85rem;
+}
+
+/* Let long comparisons wrap while keeping numeric columns aligned. */
+#article-prose table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 2px solid var(--border-ink);
+	margin-block: 1.5rem 2rem;
+	background: var(--surface);
+	font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.04rem);
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: normal;
+	hyphens: auto;
+}
+
+#article-prose :is(th, td) {
+	padding: clamp(0.55rem, 1.5vw, 0.85rem) clamp(0.38rem, 1.8vw, 1rem);
+	vertical-align: top;
+	border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--surface));
+}
+
+#article-prose th {
+	background: var(--ink);
+	color: var(--bg);
+	font-family: var(--font-display);
+}
+
+#article-prose th:not([align]) {
+	text-align: start;
+}
+
+#article-prose tbody tr:nth-child(even) {
+	background: var(--surface-alt);
+}
+
+@media (max-width: 23rem) {
+	#article-prose table {
+		font-size: 0.875rem;
+	}
+
+	#article-prose :is(th, td) {
+		padding-inline: 0.22rem;
+	}
+}
