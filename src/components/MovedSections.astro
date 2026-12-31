@@ -1,0 +1,25 @@
+---
+import { getEntry, render } from "astro:content";
+
+interface Props {
+	postId: string;
+}
+
+// Keep bookmarks to a published essay working after a section moves to a sequel.
+const post = await getEntry("blog", Astro.props.postId);
+if (!post) throw new Error(`Missing continuation: ${Astro.props.postId}`);
+const { headings } = await render(post);
+const slugs = headings.map(({ slug }) => slug);
+const destination = `/blog/${post.id}/`;
+---
+
+<script define:vars={{ slugs, destination }}>
+	function followBookmark() {
+		const id = location.hash.slice(1);
+		if (slugs.includes(id) && !document.getElementById(id)) {
+			location.replace(destination + location.search + location.hash);
+		}
+	}
+	document.addEventListener("DOMContentLoaded", followBookmark, { once: true });
+	window.addEventListener("hashchange", followBookmark);
+</script>
