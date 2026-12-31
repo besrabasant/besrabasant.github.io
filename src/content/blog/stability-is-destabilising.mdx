@@ -7,6 +7,8 @@ tags: ['Essays', 'Systems Thinking', 'Economics', 'Psychology']
 showToc: true
 ---
 
+import ArticleTable from "../../components/ArticleTable.astro";
+
 <p class="article-deck"><em>How the conditions of our success create the foundations of our failure</em></p>
 
 There was a time when nobody wanted to live beside the river.
@@ -147,11 +149,16 @@ Minsky classified this arrangement as **Ponzi finance**. The term describes the 
 Arun had become one of the wealthiest businessmen in Aster.
 He had also become remarkably **vulnerable to a decline in property prices**.
 
-| Financial position | How Arun manages his debt |
-| --- | --- |
-| Hedge finance | His business pays both principal and interest. |
-| Speculative finance | His business pays interest, while he depends on refinancing the principal. |
-| Ponzi finance | He depends on additional borrowing or asset sales even to meet interest obligations. |
+<ArticleTable
+  caption="How Arun’s debt changes"
+  layout="subjects"
+  columns={["Financial position", "How Arun manages his debt"]}
+  rows={[
+    ["Hedge finance", "His business pays both principal and interest."],
+    ["Speculative finance", "His business pays interest, while he depends on refinancing the principal."],
+    ["Ponzi finance", "He depends on additional borrowing or asset sales even to meet interest obligations."],
+  ]}
+/>
 
 Arun’s journey represents one possible path through a growing economy. Many businesses remain conservative throughout their existence.
 Minsky’s broader concern was what happens when an increasing proportion of the economy follows Arun’s path.
@@ -201,11 +208,16 @@ The [Financial Crisis Inquiry Commission][fcic] subsequently documented excessiv
 Consider a simplified example.
 A company owns assets worth ₹40 crore. Of this, ₹39 crore has been borrowed, while the remaining ₹1 crore belongs to its shareholders.
 
-| Financial component | Amount |
-| --- | ---: |
-| Total assets | ₹40 crore |
-| Borrowed money | ₹39 crore |
-| Shareholders’ equity | ₹1 crore |
+<ArticleTable
+  caption="Who finances the ₹40 crore in assets?"
+  layout="numbers" highlightLast
+  columns={["Financial component", "Amount"]}
+  rows={[
+    ["Total assets", "₹40 crore"],
+    ["Borrowed money", "₹39 crore"],
+    ["Shareholders’ equity", "₹1 crore"],
+  ]}
+/>
 
 If the value of those assets declines by **just 2.5%**, the company loses ₹1 crore.
 Its **entire equity disappears**, assuming its liabilities remain unchanged.
@@ -266,13 +278,17 @@ As development increases, the consequences of a future flood can become substant
 
 Consider two versions of the same city.
 
-| Before flood protection | Decades after flood protection |
-| --- | --- |
-| Frequent flooding | Infrequent flooding |
-| Limited construction | Extensive urban development |
-| Small population at risk | Large population at risk |
-| Preserved wetlands | Reduced natural drainage |
-| Lower economic exposure | Greater economic exposure |
+<ArticleTable
+  caption="How flood protection changes Aster"
+  columns={["Before flood protection", "Decades after flood protection"]}
+  rows={[
+    ["Frequent flooding", "Infrequent flooding"],
+    ["Limited construction", "Extensive urban development"],
+    ["Small population at risk", "Large population at risk"],
+    ["Preserved wetlands", "Reduced natural drainage"],
+    ["Lower economic exposure", "Greater economic exposure"],
+  ]}
+/>
 
 Flood protection may reduce <u>the likelihood of flooding</u> while encouraging development that increases <u>the damage a future flood could cause</u>.
 Both developments can occur simultaneously.
@@ -541,14 +557,19 @@ Yet similar reasoning frequently appears in human institutions.
 Suppose Aster begins reducing its maintenance expenditure.
 The following figures illustrate how such a decision might appear successful for several years.
 
-| Year | Maintenance budget | Major floods |
-| --- | ---: | ---: |
-| 1 | ₹100 crore | 0 |
-| 2 | ₹90 crore | 0 |
-| 3 | ₹80 crore | 0 |
-| 4 | ₹70 crore | 0 |
-| 5 | ₹60 crore | 0 |
-| 6 | ₹50 crore | 1 |
+<ArticleTable
+  caption="Six years of maintenance cuts"
+  layout="numbers" barColumn={1} highlightLast
+  columns={["Year", "Maintenance budget", "Major floods"]}
+  rows={[
+    ["1", "₹100 crore", "0"],
+    ["2", "₹90 crore", "0"],
+    ["3", "₹80 crore", "0"],
+    ["4", "₹70 crore", "0"],
+    ["5", "₹60 crore", "0"],
+    ["6", "₹50 crore", "1"],
+  ]}
+/>
 
 During the first five years, the administration can demonstrate considerable financial savings without any apparent decline in public safety.
 Every year strengthens confidence in the decision.
@@ -566,13 +587,18 @@ This brings us to an important distinction.
 
 **Resilience** describes its ability to withstand disruption, adapt and recover.
 
-| System | Visible stability | Underlying resilience |
-| --- | --- | --- |
-| Financial institution | Consistent profits | Ability to absorb unexpected losses |
-| City | Years without flooding | Ability to withstand extreme rainfall |
-| Software platform | High uptime | Ability to recover from infrastructure failure |
-| Organisation | Consistent performance | Ability to survive the loss of key employees |
-| Relationship | Absence of arguments | Ability to resolve meaningful disagreements |
+<ArticleTable
+  caption="What stability looks like and what resilience takes"
+  layout="subjects"
+  columns={["System", "Visible stability", "Underlying resilience"]}
+  rows={[
+    ["Financial institution", "Consistent profits", "Ability to absorb unexpected losses"],
+    ["City", "Years without flooding", "Ability to withstand extreme rainfall"],
+    ["Software platform", "High uptime", "Ability to recover from infrastructure failure"],
+    ["Organisation", "Consistent performance", "Ability to survive the loss of key employees"],
+    ["Relationship", "Absence of arguments", "Ability to resolve meaningful disagreements"],
+  ]}
+/>
 
 A system can appear increasingly stable while becoming progressively less resilient.
 
@@ -756,14 +782,18 @@ Imagine two cities that have experienced thirty-seven years without flooding.
 Both have prospered. Both possess the financial resources to prepare for the future.
 Their decisions, however, are different.
 
-| City A | City B |
-| --- | --- |
-| Reduces emergency reserves | Strengthens emergency reserves |
-| Allows unrestricted development | Controls development according to risk |
-| Postpones maintenance | Regularly upgrades infrastructure |
-| Discontinues disaster exercises | Conducts periodic emergency exercises |
-| Relies on historical success | Tests its current capabilities |
-| Forgets previous disasters | Preserves institutional knowledge |
+<ArticleTable
+  caption="Two cities prepare for the next flood"
+  columns={["City A", "City B"]}
+  rows={[
+    ["Reduces emergency reserves", "Strengthens emergency reserves"],
+    ["Allows unrestricted development", "Controls development according to risk"],
+    ["Postpones maintenance", "Regularly upgrades infrastructure"],
+    ["Discontinues disaster exercises", "Conducts periodic emergency exercises"],
+    ["Relies on historical success", "Tests its current capabilities"],
+    ["Forgets previous disasters", "Preserves institutional knowledge"],
+  ]}
+/>
 
 Both cities experience stability.
 Only one uses that stability to strengthen its ability to withstand future difficulties.
