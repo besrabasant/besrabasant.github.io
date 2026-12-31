@@ -8,3 +8,35 @@ Read `docs/SPIDER_VERSE_STYLE_STUDY.md` before any visual work. It is the base s
 - **Build & Typecheck:** `node scripts/comic-panel-prompt.mjs --validate && pnpm build`
 - **Push & Deploy:** `git push git@github.com:besrabasant/besrabasant.github.io.git main` (triggers `.github/workflows/deploy.yml` to Cloudflare Workers Static Assets)
 - **Comic Strip Workflow:** Use `scripts/comic-style-guide.json` + `scripts/comic-panel-prompt.mjs` and always attach `scripts/comic/character-sheet.jpg` (Basant) plus the two `scripts/comic/style-ref-*.jpg` frames (film look and motorbike). `scripts/comic/draw-panel.sh` runs the whole process. Render dialogue in HTML/CSS via `.comic-speech-bubble` in `src/pages/about.astro` in simple, layman-friendly language without Spider-Man phrasing.
+
+## Blog editorial guidelines
+
+Apply these rules when writing or editing posts in `src/content/blog/`. See `stability-is-destabilising.mdx` for long-form examples. Choose the elements that suit the piece. Preserve the author's voice, wording, figures and links during formatting-only edits.
+
+### Structure and emphasis
+
+- Let the layout supply the page title. Use descriptive `##` sections and `###` subsections. Empty headings create blank entries in the contents panel.
+- Keep related sentences in one paragraph. Reserve standalone lines for turning points. Use bullets for parallel examples and numbered lists for sequences.
+- Use `**bold**` for key terms or conclusions, `*italics*` for titles or subtle emphasis, and `<mark>` sparingly for a central takeaway. Use `<u>` only where readers can distinguish it from a link. Avoid stacking emphasis or relying on colour alone.
+- Reuse the theme styles in `src/styles/global.css`. An optional introductory line can use `<p class="article-deck">`.
+
+### Stories and sources
+
+- Start a new paragraph when the speaker changes. Wrap a conversation in `<div class="scene-dialogue">` with blank lines around its Markdown content. Use `story-banner` for an in-story sign or headline.
+- Give readers a clear transition from a scene to the analysis. Use blockquotes for attributed quotations and link to the original source.
+- Link unfamiliar concepts at their first useful mention. Wikipedia is suitable for background. Cite original research, official data or documentation alongside specific claims. Check that each link supports the text and label hypothetical figures clearly.
+- For source-heavy posts, collect the most useful references in a numbered list under `## Further reading`.
+
+### Tables
+
+Import `ArticleTable` from `../../components/ArticleTable.astro` in MDX for responsive comparisons and financial data. Supply a short descriptive `caption`, clear `columns` and string-valued `rows` with one cell per column. Make units explicit.
+
+- Use `layout="comparison"` for side-by-side alternatives, `layout="subjects"` when the first column names each subject, and `layout="numbers"` for row labels followed by right-aligned figures.
+- Use `highlightLast` only when the final row carries a meaningful result. Explain the takeaway in the surrounding prose.
+- Set `barColumn` to a zero-based column index only for comparable positive whole amounts in ₹ crore. The component strips non-digits, so decimals, negative values and mixed units would produce misleading bars.
+
+### Before submitting an article change
+
+- Run the validation and build command above. Preview the rendered post in light and dark themes on a narrow phone (320px) and desktop.
+- Check heading links, mobile contents, contrast, wrapping, code blocks and references. Verify that comparison cards retain their labels and numeric tables fit without clipping. Compare every figure and bar against the source.
+- Report which checks ran and flag anything left unverified.

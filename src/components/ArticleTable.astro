@@ -1,0 +1,42 @@
+---
+interface Props {
+	caption: string;
+	columns: string[];
+	rows: string[][];
+	layout?: "comparison" | "subjects" | "numbers";
+	/** Zero-based index of a column containing positive whole rupee amounts in crore. */
+	barColumn?: number;
+	highlightLast?: boolean;
+}
+
+const { caption, columns, rows, layout = "comparison", barColumn, highlightLast } = Astro.props;
+const amounts = rows.map(row => barColumn === undefined ? 0 : Number(row[barColumn].replace(/[^0-9]/g, "")));
+const maximum = Math.max(...amounts);
+const rowHeaders = layout !== "comparison";
+---
+
+<table class:list={["article-table", layout, { "highlight-last": highlightLast }]} role="table">
+	<caption>{caption}</caption>
+	<thead role="rowgroup">
+		<tr role="row">
+			{columns.map(label => <th role="columnheader" scope="col">{label}</th>)}
+		</tr>
+	</thead>
+	<tbody role="rowgroup">
+		{rows.map((row, i) => (
+			<tr role="row">
+				{row.map((value, j) => rowHeaders && j === 0 ? (
+					<th scope="row" role="rowheader">{value}</th>
+				) : (
+					<td role="cell">
+						{layout !== "numbers" && <span class="mobile-label" aria-hidden="true">{columns[j]}</span>}
+						{value}
+						{j === barColumn && maximum > 0 && (
+							<span aria-hidden="true" class="bar" style={`--amount: ${100 * amounts[i] / maximum}%`}></span>
+						)}
+					</td>
+				))}
+			</tr>
+		))}
+	</tbody>
+</table>
