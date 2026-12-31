@@ -10,6 +10,7 @@ import Header from "../components/Header.astro";
 type PostData = CollectionEntry<"blog">["data"];
 
 interface Props extends PostData {
+	shareVersion: string;
 	headings?: MarkdownHeading[];
 	readingTime?: number;
 	prevPost?: { id: string; title: string } | null;
@@ -22,6 +23,8 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	heroImageAlt,
+	shareVersion,
 	shareImage,
 	tags = [],
 	showToc = true,
@@ -42,6 +45,7 @@ const hasToc = showToc && tocHeadings.length > 0;
 			title={title}
 			description={description}
 			image={shareImage ?? heroImage}
+			imageAlt={heroImageAlt}
 			type="article"
 			publishedTime={pubDate}
 			modifiedTime={updatedDate}
@@ -95,7 +99,7 @@ const hasToc = showToc && tocHeadings.length > 0;
 									height={510}
 									class="w-full aspect-[2/1] object-cover block"
 									src={heroImage}
-									alt=""
+									alt={heroImageAlt ?? ""}
 								/>
 							</div>
 						)
@@ -135,6 +139,7 @@ const hasToc = showToc && tocHeadings.length > 0;
 						class="prose"
 						id="article-prose"
 						data-title={title}
+						data-share-version={shareVersion}
 						data-tags={tags.join(", ")}
 						data-reading-minutes={readingTime}
 					>

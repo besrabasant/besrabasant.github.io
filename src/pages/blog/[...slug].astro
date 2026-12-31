@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import { articlePreview } from "../../lib/articlePreview.mjs";
 import BlogPost from "../../layouts/BlogPost.astro";
 import { getReadingTime } from "../../lib/readingTime";
 
@@ -39,10 +40,13 @@ interface Props {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const readingTime = getReadingTime(post.body);
+const preview = articlePreview(post, Astro.site!);
 ---
 
 <BlogPost
 	{...post.data}
+	shareImage={preview.image}
+	shareVersion={preview.version}
 	headings={headings}
 	readingTime={readingTime}
 	prevPost={prevPost}
