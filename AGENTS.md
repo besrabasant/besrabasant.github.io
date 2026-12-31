@@ -17,6 +17,7 @@ Apply these rules when writing or editing posts in `src/content/blog/`. See `sta
 
 - Keep every blog post and every part of a series at **15 minutes or less**. Use `getReadingTime(post.body)` in `src/lib/readingTime.ts` with its existing rate of 200 words per minute. Include the recap, navigation and sources in the final check. Aim for 13–14 minutes to leave room for edits.
 - Tighten repetition first. If the article is still too long, split at a natural change in the story or argument. Keep the main examples, qualifications and source links. Give each part a distinct title, part number and description.
+- For parts published on the same day, use explicit ISO 8601 publication timestamps with a timezone offset. Give each successive part a later timestamp so the latest instalment appears first in the homepage, archive and RSS feed. Keep the reading links in narrative order.
 - Keep the original URL for Part 1. Preserve section IDs for existing bookmarks. For a two-part split use `MovedSections.astro` on Part 1 to forward links to moved headings.
 - Link the parts in both directions near the opening and at the end using descriptive labels. Give later parts a brief recap and link directly to earlier explanations where useful. Put each source in the part that uses it.
 - Run the build and check each displayed time, link, source list and contents panel on mobile and desktop. Verify old bookmarks and the order of the series. The blog route rejects posts over 15 minutes during the build.
