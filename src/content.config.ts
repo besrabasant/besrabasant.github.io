@@ -12,6 +12,7 @@ const blog = defineCollection({
 		heroImage: z.string().optional(),
 		// Only needed when heroImage is an SVG, which social apps don't show
 		shareImage: z.string().optional(),
+		heroImageAlt: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 		showToc: z.boolean().optional(),
 	}),

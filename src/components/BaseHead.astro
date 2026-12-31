@@ -6,6 +6,7 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	imageAlt?: string;
 	type?: "website" | "article";
 	publishedTime?: Date;
 	modifiedTime?: Date;
@@ -17,13 +18,13 @@ const {
 	title,
 	description,
 	image = OG_IMAGE,
+	imageAlt = image === OG_IMAGE ? OG_IMAGE_ALT : title,
 	type = "website",
 	publishedTime,
 	modifiedTime,
 	tags = [],
 } = Astro.props;
 const imageURL = new URL(image, Astro.site);
-const imageAlt = image === OG_IMAGE ? OG_IMAGE_ALT : title;
 ---
 
 <meta charset="utf-8" />

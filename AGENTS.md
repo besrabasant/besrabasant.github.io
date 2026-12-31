@@ -44,6 +44,12 @@ Import `ArticleTable` from `../../components/ArticleTable.astro` in MDX for resp
 - Use `highlightLast` only when the final row carries a meaningful result. Explain the takeaway in the surrounding prose.
 - Set `barColumn` to a zero-based column index only for comparable positive whole amounts in ₹ crore. The component strips non-digits, so decimals, negative values and mixed units would produce misleading bars.
 
+### Social previews
+
+- Use a distinct cover for each instalment and describe it in `heroImageAlt`. For an SVG cover supply a raster `shareImage`. Use local paths under `public/` for automatic image versioning.
+- Keep canonical, Open Graph page URLs and internal links clean. Share and Copy Link append a stable `?v=` derived from the article and preview. The build versions local OG and Twitter images by file contents. Avoid manual cache tokens and build timestamps.
+- Verify the generated tags and both sharing actions. Check that a cover replacement changes the shared link even when the filename stays the same. Existing previews in messaging apps may remain cached.
+
 ### Before submitting an article change
 
 - Run the validation and build command above. Preview the rendered post in light and dark themes on a narrow phone (320px) and desktop.

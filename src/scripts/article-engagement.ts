@@ -25,6 +25,8 @@ export function trackArticle() {
 		});
 	}
 
+	const shareURL = new URL(canonical.href);
+	if (prose.dataset.shareVersion) shareURL.searchParams.set("v", prose.dataset.shareVersion);
 	const share = document.getElementById("article-share")!;
 	const copy = document.getElementById("article-copy")!;
 	const status = document.getElementById("article-share-status")!;
@@ -32,7 +34,7 @@ export function trackArticle() {
 	share.addEventListener("click", async () => {
 		status.textContent = "";
 		try {
-			await navigator.share({ title, url: canonical.href });
+			await navigator.share({ title, url: shareURL.href });
 			send("article_share", { method: "native" });
 		} catch (error) {
 			if (!(error instanceof DOMException && error.name === "AbortError")) {
@@ -43,11 +45,11 @@ export function trackArticle() {
 	copy.style.removeProperty("display");
 	copy.addEventListener("click", async () => {
 		try {
-			await navigator.clipboard.writeText(canonical.href);
+			await navigator.clipboard.writeText(shareURL.href);
 			status.textContent = "Link copied.";
 			send("article_share", { method: "copy_link" });
 		} catch {
-			status.textContent = canonical.href;
+			status.textContent = shareURL.href;
 		}
 	});
 
