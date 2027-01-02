@@ -13,6 +13,14 @@ Read `docs/SPIDER_VERSE_STYLE_STUDY.md` before any visual work. It is the base s
 
 Apply these rules when writing or editing posts in `src/content/blog/`. See `stability-is-destabilising.mdx` for long-form examples. Choose the elements that suit the piece. Preserve the author's voice, wording, figures and links during formatting-only edits.
 
+### Shared universe and continuity (required for every story)
+
+- Every fictional story, including a narrative inside an explainer, must feel like part of a larger world. Use the site's EARTH-TRN414 setting by default. For an alternate universe, make the point of divergence clear and keep its continuity distinct.
+- Before drafting or revising, look through existing stories for relevant characters, locations, institutions and events. Check roles, relationships, chronology and what each character knows. Preserve established details within each universe.
+- Give each central character a personal motive and a life beyond the lesson. Include at least one concrete connection that affects a choice, a scene or its consequences. A returning character, a familiar place, an object changing hands or the fallout of an earlier event can do this. For a new world, establish a thread another story can pick up.
+- Keep every story understandable on its own. A label, cameo or link alone is insufficient. Let the connection emerge through the action and link an earlier story where useful. Keep fictional continuity separate from factual claims about real people and events.
+- Before submitting, identify the connection, check it against the earlier story and confirm that a first-time reader can follow the scene without prior knowledge.
+
 ### Reading time and series
 
 - Keep every blog post and every part of a series at **15 minutes or less**. Use `getReadingTime(post.body)` in `src/lib/readingTime.ts` with its existing rate of 200 words per minute. Include the recap, navigation and sources in the final check. Aim for 13–14 minutes to leave room for edits.
